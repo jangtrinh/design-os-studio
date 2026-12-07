@@ -127,7 +127,7 @@ Five short films of DESIGN:OS Studio, starting with an agent editing a `.fig` he
 - [DESIGN:OS Studio v0.6.0: a FREE Figma alternative for AI #Shorts](https://www.youtube.com/watch?v=V76BySt9WOs) (0:30): A 30-second recap of v0.6.0, a FREE Figma alternative built for AI.
 - [DESIGN:OS Studio: open and write .fig files without Figma](https://www.youtube.com/watch?v=LDzKn-GSwUk) (1:10): Why Studio exists: open and write .fig files without Figma, with a Native Terminal on the open file.
 
-More films: the [DESIGN:OS videos hub](https://jangtrinh.github.io/videos/) and the [design:os by Jang](https://www.youtube.com/@designosbyjang) channel.
+More films: the [DESIGN:OS Studio playlist](https://www.youtube.com/playlist?list=PLU7rGKiYZbRg), the [DESIGN:OS videos hub](https://jangtrinh.github.io/videos/) and the [design:os by Jang](https://www.youtube.com/@designosbyjang) channel.
 
 ---
 
