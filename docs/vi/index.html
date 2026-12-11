@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DESIGN:OS Studio là gì? Mở và ghi file .fig</title>
+<meta name="description" content="DESIGN:OS Studio miễn phí. Mở và ghi file .fig, không cần ứng dụng Figma, qua designos-mcp (39 công cụ). Source-available (PolyForm Shield). Không bán gì.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121215">
+<link rel="canonical" href="https://jangtrinh.github.io/design-os-studio/vi/">
+<link rel="alternate" hreflang="vi" href="https://jangtrinh.github.io/design-os-studio/vi/">
+<link rel="alternate" hreflang="en" href="https://jangtrinh.github.io/design-os-studio/">
+<link rel="alternate" hreflang="x-default" href="https://jangtrinh.github.io/design-os-studio/">
+<link rel="alternate" type="text/plain" href="https://jangtrinh.github.io/design-os-studio/llms.txt" title="LLM documentation">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DESIGN:OS Studio">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="DESIGN:OS Studio là gì? Mở và ghi file .fig">
+<meta property="og:description" content="DESIGN:OS Studio miễn phí. Mở và ghi file .fig, không cần ứng dụng Figma, qua designos-mcp (39 công cụ). Source-available (PolyForm Shield). Không bán gì.">
+<meta property="og:url" content="https://jangtrinh.github.io/design-os-studio/vi/">
+<meta property="og:image" content="https://jangtrinh.github.io/design-os-studio/images/og-designos-studio.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dòng chữ Own your design canvas cạnh một khối giá mà coding agent thêm vào file đang mở trong DESIGN:OS Studio.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DESIGN:OS Studio là gì? Mở và ghi file .fig">
+<meta name="twitter:description" content="DESIGN:OS Studio miễn phí. Mở và ghi file .fig, không cần ứng dụng Figma, qua designos-mcp (39 công cụ). Source-available (PolyForm Shield). Không bán gì.">
+<meta name="twitter:image" content="https://jangtrinh.github.io/design-os-studio/images/og-designos-studio.png">
+<meta name="twitter:image:alt" content="Dòng chữ Own your design canvas cạnh một khối giá mà coding agent thêm vào file đang mở trong DESIGN:OS Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://jangtrinh.github.io/design-os-studio/vi/#page",
+      "url": "https://jangtrinh.github.io/design-os-studio/vi/",
+      "name": "DESIGN:OS Studio là gì? Mở và ghi file .fig",
+      "description": "DESIGN:OS Studio miễn phí. Mở và ghi file .fig, không cần ứng dụng Figma, qua designos-mcp (39 công cụ). Source-available (PolyForm Shield). Không bán gì.",
+      "inLanguage": "vi",
+      "dateModified": "2026-12-11",
+      "isPartOf": {
+        "@id": "https://jangtrinh.github.io/design-os-studio/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jangtrinh.github.io/design-os-studio/vi/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "DESIGN:OS Studio",
+          "item": "https://jangtrinh.github.io/design-os-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tiếng Việt",
+          "item": "https://jangtrinh.github.io/design-os-studio/vi/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "DESIGN:OS Studio",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "macOS, Windows, Linux",
+      "inLanguage": "vi",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "license": "https://polyformproject.org/licenses/shield/1.0.0",
+      "url": "https://jangtrinh.github.io/design-os-studio/vi/",
+      "downloadUrl": "https://github.com/jangtrinh/design-os-studio/releases",
+      "softwareVersion": "0.7.17",
+      "dateModified": "2026-12-11",
+      "@id": "https://jangtrinh.github.io/design-os-studio/vi/#app"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "vi",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Studio là gì?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DESIGN:OS Studio là studio thiết kế giao diện trên máy bạn, viết bằng Rust. Canvas vẽ bằng GPU qua wgpu, và có bộ vẽ CPU tiny-skia cho bản chụp không cần cửa sổ. Nó mở và ghi file .fig mà không cần cài ứng dụng Figma. Coding agent sửa file qua designos-mcp (39 công cụ ở bản 0.7.17) hoặc lệnh designos. Miễn phí. Không bán gì. Giấy phép hiện tại là source-available (PolyForm Shield 1.0.0)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Studio có mở và ghi được file .fig không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có, với một lỗi đã biết. Studio đọc container .fig (DEFLATE hoặc Zstd) và ghi phiên bản 106, trong một ZIP có meta.json và images/. Issue #834 còn mở: khi ghi .fig, định dạng danh sách đánh số bị bỏ, và màu kế thừa hoặc màu gắn biến trên instance bị ghi thành giá trị cố định. Hãy giữ file .fig gốc, hoặc lưu .designos, cho đến khi lỗi này được sửa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Studio có miễn phí không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có. DESIGN:OS Studio miễn phí để dùng và sửa, kể cả cho công việc có thu nhập. Không bán gì. Giấy phép hiện tại là source-available (PolyForm Shield 1.0.0): không được bán lại sản phẩm, cũng không được dùng nó để làm sản phẩm cạnh tranh. Các bản phát hành đến 0.5.0 giữ MIT hoặc Apache-2.0. Bản 0.7.17 không dùng hai giấy phép đó."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Coding agent sửa file .fig trong DESIGN:OS Studio như thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trong cửa sổ, Agents panel chạy CLI bạn đã đăng nhập: Claude Code, Codex, Grok, Antigravity hoặc Gemini CLI. Studio không cần API key riêng. Mỗi lượt sửa là một bước undo, và bạn giữ hoặc hoàn tác. Không mở cửa sổ thì dùng designos-mcp, máy chủ stdio cục bộ với 39 công cụ, hoặc lệnh designos với --inspect-json, --export-fig, --scan-design-system và --codegen. designos-mcp không gắn vào cửa sổ Studio đang mở."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Studio chạy trên máy nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có gói cho macOS, Windows và Linux. Bản macOS được kiểm tra trên Apple Silicon. Gói Windows và Linux được build cùng quy trình phát hành nhưng chưa được kiểm tra trước khi phát hành. Metal đã được kiểm tra trên macOS. Direct3D 12 và Vulkan trên Windows và Linux chưa được kiểm tra trước khi phát hành. Trên Mac, lần mở đầu cần bấm Open Anyway một lần nếu bạn không chạy install-cli.command."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DESIGN:OS Studio có liên kết với hãng làm định dạng .fig không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. Đây là công cụ độc lập của Jang Trịnh, kỹ sư sáng tạo và kiến trúc sư hệ thống tự hành. Không liên kết, không được bảo trợ, không được tài trợ bởi Figma, Inc. Tên hãng chỉ được dùng khi nói về khả năng mở file .fig."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#121215;--panel:#18181B;--surface:#1E1E22;--hover:#232329;--border:#27272A;--line:#52525B;
+  --text:#F4F4F5;--muted:#A1A1AA;--ink:#121215;--blue:#0D99FF;
+  --r-sm:6px;--r-md:8px;--r-pill:999px;
+  --gutter:clamp(16px,4vw,40px);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:var(--r-sm)}
+a{color:var(--blue);text-underline-offset:.2em}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+.skip{position:absolute;left:var(--gutter);top:-80px;z-index:50;padding:12px 16px;background:var(--text);color:var(--ink);border-radius:var(--r-md);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:min(100% - 2 * var(--gutter),760px);margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+.topbar nav{display:flex;align-items:center;gap:8px;min-height:64px}
+.brand{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;color:var(--text);font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.navlinks{display:flex;gap:4px;padding:0;list-style:none}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);color:var(--muted);font-size:.9375rem;font-weight:500;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:var(--r-pill);background:var(--text);color:var(--ink);font:600 .9375rem/1 var(--font);text-decoration:none;white-space:nowrap}
+main{padding:clamp(28px,4vw,48px) 0 64px}
+.crumbs{margin:0 0 20px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.9375rem}
+.crumbs li{display:flex;align-items:center;gap:8px}
+.crumbs li+li::before{content:"/";color:var(--line)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(2rem,4.6vw,3.15rem);line-height:1.12;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.lede{margin-top:20px;color:var(--muted);font-size:1.125rem;line-height:1.55;text-wrap:pretty}
+.byline{margin-top:14px;color:var(--muted);font-size:.9375rem}
+h2{margin-top:48px;font-size:clamp(1.5rem,2.4vw,1.85rem);line-height:1.2;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+h3{margin-top:28px;font-size:1.125rem;line-height:1.35;font-weight:600}
+p,ul,ol{margin-top:14px}
+p,li{text-wrap:pretty}
+ul,ol{padding-left:1.25rem}
+li+li{margin-top:8px}
+code{padding:1px 6px;border-radius:var(--r-sm);background:var(--surface);font-family:var(--font);font-size:.9em;font-weight:500}
+.toc{margin-top:28px;padding:20px 22px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.toc h2{margin-top:0;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.toc ol{margin-top:12px}
+.toc a{color:var(--text);text-decoration:none}
+.table-wrap{margin-top:16px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--border)}
+th{font-weight:600}
+td{color:var(--muted)}
+figure{margin-top:24px}
+figcaption{margin-top:8px;color:var(--muted);font-size:.875rem}
+figure img{border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.qa{margin-top:8px;border-top:1px solid var(--border)}
+.qa details{border-bottom:1px solid var(--border)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;font-weight:600;cursor:pointer}
+.qa summary::-webkit-details-marker{display:none}
+.qa p{padding:0 0 18px;color:var(--muted)}
+.note{margin-top:16px;color:var(--muted)}
+.foot{border-top:1px solid var(--border);padding:28px 0 36px;color:var(--muted);font-size:.9375rem}
+.foot ul{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
+.legal{margin-top:8px;padding-top:14px;border-top:1px solid var(--border);font-size:.875rem}
+@media (hover:hover){
+  a:hover{color:#5CB8FF}
+  .brand:hover,.navlinks a:hover,.foot a:hover,.toc a:hover,.crumbs a:hover{color:var(--text)}
+  .btn:hover{background:#fff;color:var(--ink)}
+}
+@media (max-width:720px){
+  .navlinks{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung</a>
+<header class="topbar">
+  <nav class="wrap" aria-label="Chính">
+    <a class="brand" href="../">DESIGN:OS Studio</a>
+    <ul class="navlinks">
+      <li><a href="../" hreflang="en" lang="en">English</a></li>
+      <li><a href="#cai-dat">Cài đặt</a></li>
+      <li><a href="#faq">Câu hỏi</a></li>
+    </ul>
+    <a class="btn" href="https://github.com/jangtrinh/design-os-studio/releases/download/v0.7.17/designos-0.7.17-macos.dmg">Tải cho macOS</a>
+  </nav>
+</header>
+<main id="main">
+  <article class="wrap">
+    <ol class="crumbs">
+      <li><a href="../">DESIGN:OS Studio</a></li>
+      <li aria-current="page">Tiếng Việt</li>
+    </ol>
+    <h1 id="la-gi">DESIGN:OS Studio là gì?</h1>
+    <p class="lede">DESIGN:OS Studio là studio thiết kế giao diện chạy trên máy bạn, viết bằng Rust. Canvas vẽ bằng GPU qua wgpu, và có bộ vẽ CPU tiny-skia cho bản chụp không cần cửa sổ. Nó mở và ghi file <code>.fig</code> mà không cần cài ứng dụng Figma. Bạn sửa trên canvas, hoặc để coding agent sửa file khi không mở cửa sổ, qua <code>designos-mcp</code> (39 công cụ ở bản 0.7.17) và lệnh <code>designos</code>. Sản phẩm miễn phí. Không bán gì. Giấy phép hiện tại là source-available (PolyForm Shield).</p>
+    <p class="byline">Phần mềm do Jang Trịnh làm. Trang này chỉ kể những gì README, LICENSE, hướng dẫn cài và trang tiếng Anh đã ghi. Cập nhật 11/12/2026.</p>
+
+    <nav class="toc" aria-label="Mục lục">
+      <h2 id="muc-luc">Mục lục</h2>
+      <ol>
+        <li><a href="#la-gi">DESIGN:OS Studio là gì?</a></li>
+        <li><a href="#co-gi">Bản 0.7.17 đang có gì?</a></li>
+        <li><a href="#hai-cach">Trong cửa sổ và không cần cửa sổ</a></li>
+        <li><a href="#file-fig">Mở và ghi file .fig như thế nào?</a></li>
+        <li><a href="#agent">Làm việc với coding agent trong DESIGN:OS Studio</a></li>
+        <li><a href="#ma">Xuất mã và biến như thế nào?</a></li>
+        <li><a href="#mien-phi">DESIGN:OS Studio có miễn phí không?</a></li>
+        <li><a href="#cai-dat">Cài DESIGN:OS Studio như thế nào?</a></li>
+        <li><a href="#gioi-han">Giới hạn nào cần biết trước?</a></li>
+        <li><a href="#faq">Câu hỏi thường gặp</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="co-gi">Bản 0.7.17 đang có gì?</h2>
+    <p>Bản mới nhất trên trang chủ là 0.7.17. Bốn chương trình đi cùng mỗi gói: <code>designos-studio</code> (cửa sổ), <code>designos</code> (cửa sổ và lệnh không cần cửa sổ), <code>designos-mcp</code> (máy chủ MCP) và <code>designos-diff</code> (so sánh hình và cấu trúc file <code>.fig</code>).</p>
+    <ul>
+      <li>Canvas GPU bằng wgpu. Metal đã được kiểm tra trên macOS. Direct3D 12 và Vulkan trên Windows và Linux chưa được kiểm tra trước khi phát hành. README ghi rõ không đóng gói bằng Electron.</li>
+      <li>Đọc và ghi file <code>.fig</code>, container phiên bản 106. Ghi file còn issue <a href="https://github.com/jangtrinh/design-os-studio/issues/834">#834</a>.</li>
+      <li>39 công cụ MCP. Preset có sẵn cho Claude Code, Codex, Grok, Antigravity và Gemini CLI.</li>
+      <li>Dev Mode in mã cho 8 đích: CSS, Tailwind, React, SwiftUI, UIKit, Compose, Android XML và HTML. Phím tắt trong README là Shift+D.</li>
+      <li>Biến màu, số, chuỗi và boolean, theo collection và mode. Nhập và xuất JSON biến cùng W3C Design Tokens (DTCG).</li>
+      <li>Multi-Edit bằng phím Q: chọn các layer cùng kiểu.</li>
+      <li>Kiểm tra thiết kế: tương phản thấp, màu chưa gắn biến, style bị tách, instance bị tách. Có Fix cho từng lỗi và Fix all. Đây là mục trang chủ ghi cho bản 0.4.0, vẫn nằm trong phần ghi chú phát hành.</li>
+      <li>Không telemetry. Máy vẫn có vài lần ra mạng, liệt kê ở phần giới hạn bên dưới.</li>
+    </ul>
+    <p>Một con số trang chủ gắn với ảnh thật: bộ Untitled UI PRO v8.0 mở thành 207.601 node trên 113 trang. README ghi file kit đó 336 MB. Canvas vẽ ở mức zoom thấp, và sau một phần tư giây không có thay đổi thì vẽ một khung đủ chi tiết. Thời gian mở file phụ thuộc file và máy. README còn ghi một lần đo cũ, trên Metal, bản v0.6.0, máy Apple M4 Max, cùng file kit: khung đứng yên dùng 0,01 giây CPU trong 20 giây. Đó là số của bản đó, không phải lời hứa cho mọi máy ở bản 0.7.17.</p>
+    <figure>
+      <img src="../images/v0.7/studio-hero.png" width="2880" height="1800" alt="DESIGN:OS Studio đang mở bản sao bộ Untitled UI PRO v8.0: component set Page header được chọn trên canvas, bảng Pages và Layers bên trái, bảng Design bên phải" decoding="async">
+      <figcaption>Ảnh trên trang chủ: bộ Untitled UI PRO v8.0 mở trong DESIGN:OS Studio.</figcaption>
+    </figure>
+
+    <h2 id="hai-cach">Trong cửa sổ và không cần cửa sổ</h2>
+    <p>Cùng một sản phẩm, hai cách làm. Bảng này không so với công cụ khác. Nó chỉ tách việc làm trong cửa sổ Studio và việc làm khi không mở cửa sổ.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Việc</th>
+            <th scope="col">Trong cửa sổ Studio</th>
+            <th scope="col">Không mở cửa sổ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">File .fig</th>
+            <td>Mở, sửa, ghi trên canvas. Dán layer từ ứng dụng Figma desktop bằng Cmd+V. Ảnh đi theo. Layer rơi vào giữa khung nhìn, một bước undo.</td>
+            <td><code>designos</code> với <code>--inspect-json</code>, <code>--export-fig</code>, <code>--scan-design-system</code>, <code>--codegen</code>.</td>
+          </tr>
+          <tr>
+            <th scope="row">Coding agent</th>
+            <td>Agents panel chạy CLI bạn đã cài và đã đăng nhập. Preset: Claude Code, Codex, Grok, Antigravity, Gemini CLI. Studio không cần API key riêng.</td>
+            <td><code>designos-mcp</code> là máy chủ stdio cục bộ, 39 công cụ. Nó không gắn vào cửa sổ Studio đang mở.</td>
+          </tr>
+          <tr>
+            <th scope="row">Mã</th>
+            <td>Dev Mode, Shift+D. Tám đích: CSS, Tailwind, React, SwiftUI, UIKit, Compose, Android XML, HTML.</td>
+            <td><code>designos</code> với <code>--select</code> tên layer và <code>--codegen</code>, ví dụ react.</td>
+          </tr>
+          <tr>
+            <th scope="row">Giá</th>
+            <td>Miễn phí. Không bán gì.</td>
+            <td>Cùng điều kiện. Không có gói trả phí.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ghi .fig</th>
+            <td>Issue <a href="https://github.com/jangtrinh/design-os-studio/issues/834">#834</a> vẫn áp dụng.</td>
+            <td>Cùng issue #834. Trang chủ bảo nói rõ lỗi này mỗi khi ghi file.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="file-fig">Mở và ghi file .fig như thế nào?</h2>
+    <p>README nói Studio đọc container <code>.fig</code> (fig-kiwi, nén DEFLATE hoặc Zstd) và ghi phiên bản 106, trong một ZIP có <code>meta.json</code> và thư mục <code>images/</code>. Style hiệu ứng, style lưới và mode của biến đi theo file. Muốn xem số phiên bản của file vừa xuất, README đưa lệnh đọc 12 byte đầu của <code>canvas.fig</code> trong ZIP: header bắt đầu bằng <code>fig-kiwi</code> và kết thúc bằng <code>6a00 0000</code>, tức 106 theo little-endian.</p>
+    <h3>Dán từ ứng dụng Figma</h3>
+    <p>Trang chủ ghi: copy layer trong Figma desktop, rồi Cmd+V trên canvas Studio. Layer vào giữa khung nhìn, thành một bước undo, ảnh đi cùng. Đây là cách đưa một vùng chọn sang, không phải cách mở cả file.</p>
+    <h3>Ghi ngược file .fig</h3>
+    <p>Ghi được, nhưng chưa giữ hết. Issue <a href="https://github.com/jangtrinh/design-os-studio/issues/834">#834</a> mô tả hai việc trang chủ nhắc lại: danh sách đánh số mất định dạng, và màu kế thừa hoặc màu gắn biến trên instance bị viết thành giá trị cố định. Giá trị cố định không còn chạy theo mode. Trang chủ khuyên giữ file <code>.fig</code> gốc, hoặc lưu <code>.designos</code>, cho đến khi lỗi được sửa.</p>
+    <p>Các bản sau có thêm ghi chú về những gì một lần lưu giữ lại, ví dụ override của instance trên trang chưa mở sau khi main component bị sửa (mục 0.7.13 trên trang chủ). Những ghi chú đó không đóng issue #834. Đừng đọc chúng thành câu "ghi file đã đủ".</p>
+
+    <h2 id="agent">Làm việc với coding agent trong DESIGN:OS Studio</h2>
+    <p>README mô tả hai chỗ cho agent: sửa file đang mở trong Agents panel, và sửa file <code>.fig</code> khi không mở cửa sổ, qua <code>designos-mcp</code> cùng lệnh <code>designos</code>. Hai chỗ không giống hệt nhau.</p>
+    <h3>Agents panel, trong cửa sổ</h3>
+    <p>Panel mở CLI bạn đã có trên máy: Claude Code, Codex, Grok, Antigravity hoặc Gemini CLI. Mỗi CLI dùng phiên đăng nhập của chính nó, nên Studio không xin API key. Phiên của một file còn sau khi khởi động lại. Mặc định agent hỏi trước khi làm. Mỗi lượt là một bước undo: bạn xem phần đổi rồi giữ hoặc hoàn tác, khung nhìn ở lại chỗ cũ. Trang chủ còn nói các sửa đổi được phát lại vào tài liệu đang mở, và chờ khi bạn đang kéo.</p>
+    <h3>designos-mcp và lệnh designos, không cần cửa sổ</h3>
+    <p><code>designos-mcp</code> phục vụ công cụ qua stdio. Ở bản 0.7.17 là 39 công cụ. File <code>docs/llms.txt</code> nói máy chủ này không gắn vào cửa sổ editor đang mở. Agent đọc thiết kế, đọc design system, ghi trong một bước bằng <code>designos_apply_batch</code>, và kiểm tra bằng <code>designos_lint</code>. Lệnh <code>designos</code> làm các việc không cần cửa sổ: <code>--inspect-json</code> in số node, <code>--export-fig</code> ghi file, <code>--scan-design-system</code> quét hệ thống, <code>--codegen</code> in mã.</p>
+    <p>Cách thêm skill cho agent nằm trên trang chủ, nguyên văn lệnh:</p>
+    <ul>
+      <li>Claude Code: <code>/plugin marketplace add jangtrinh/design-os-studio</code> rồi <code>/plugin install design-os-studio@design-os-studio</code>.</li>
+      <li>Codex, Gemini CLI và Antigravity: clone repo, chép thư mục <code>skills/design-os-studio</code> vào thư mục skill của CLI đó. Trang chủ có đủ lệnh copy.</li>
+    </ul>
+    <p>Chi phí của CLI là chuyện của từng CLI, không phải của Studio. README nói rõ: mỗi CLI tính phí theo gói của nó.</p>
+
+    <h2 id="ma">Xuất mã và biến như thế nào?</h2>
+    <p>Dev Mode in mã của layer đang chọn. Tám đích đã có test vàng trong <code>crates/designos-export</code>, trang chủ liệt kê: CSS, Tailwind, React, SwiftUI, UIKit, Compose, Android XML, HTML. Trong cửa sổ, Shift+D. Không cửa sổ, <code>designos</code> với <code>--select</code> và <code>--codegen</code>. Trang chủ còn nói Dev Mode đọc sơ đồ box model của CSS, biến đã giải, tham số slot và trạng thái Ready for dev.</p>
+    <p>Biến có bốn kiểu: màu, số, chuỗi, boolean, nằm trong collection có mode. Một frame có thể ghim mode riêng cho từng collection, và mode đi vòng qua file <code>.fig</code>. Menu Variables, hoặc <code>--import-variables</code> và <code>--export-variables</code>, nhập và xuất JSON biến cùng W3C Design Tokens (DTCG). Một lần nhập gộp vào file và báo những gì nó bỏ qua.</p>
+    <p>Mã in ra là bản đọc của layer, không phải cả ứng dụng đã chạy. Trang chủ không nói mã đó tự build thành app.</p>
+
+    <h2 id="mien-phi">DESIGN:OS Studio có miễn phí không?</h2>
+    <p>Có. Không bán gì. Bạn dùng và sửa được, kể cả cho công việc có thu nhập.</p>
+    <p>Giấy phép hiện tại, trong file LICENSE của repo, là PolyForm Shield 1.0.0. Cách gọi đúng là source-available (PolyForm Shield). Bạn không được bán lại phần mềm, và không được dùng nó để làm sản phẩm cạnh tranh với nó. Điều cấm cạnh tranh nằm trong chính văn bản giấy phép, không phải một lời đính kèm marketing.</p>
+    <p>Các bản phát hành đến 0.5.0 giữ MIT hoặc Apache-2.0. Bản 0.7.17 không nằm trong nhóm đó. Đừng gắn MIT cho bản đang tải.</p>
+    <p>Studio không liên kết, không được bảo trợ và không được tài trợ bởi Figma, Inc. Jang Trịnh là tác giả. Tên hãng định dạng <code>.fig</code> chỉ xuất hiện khi nói file nào mở được.</p>
+
+    <h2 id="cai-dat">Cài DESIGN:OS Studio như thế nào?</h2>
+    <p>Tải bản 0.7.17 từ <a href="https://github.com/jangtrinh/design-os-studio/releases/tag/v0.7.17">GitHub Releases</a>. Mỗi bản có <code>SHA256SUMS</code>. Đối chiếu file tải trước khi mở. Không cần tài khoản.</p>
+    <h3>macOS</h3>
+    <ol>
+      <li>Tải <code>designos-0.7.17-macos.dmg</code> (trang chủ ghi 160 MB) hoặc <code>.tar.gz</code> universal (144 MB). Gói là universal, cho Apple Silicon và Intel.</li>
+      <li>Mở <code>.dmg</code>, kéo <code>designos.app</code> vào Applications.</li>
+      <li>App ký ad-hoc, không notarized. Lần đầu macOS hỏi. Vào System Settings, Privacy and Security, bấm Open Anyway một lần. Hoặc chạy <code>install-cli.command</code> trong cửa sổ đĩa: script xóa cờ quarantine và đặt bốn lệnh vào PATH.</li>
+    </ol>
+    <p><code>docs/install.md</code> nói bản phát hành được kiểm tra trên Apple Silicon. Đừng đọc câu đó thành "đã kiểm tra trên mọi máy Intel".</p>
+    <h3>Windows</h3>
+    <ol>
+      <li>Tải <code>designos-0.7.17-x86_64-pc-windows-msvc.zip</code> (trang chủ ghi 67 MB). Gói này chưa được kiểm tra trước khi phát hành.</li>
+      <li>Giải nén và chạy <code>powershell -ExecutionPolicy Bypass -File .\install.ps1</code>. Cài cho đúng người dùng, không xin quyền Administrator, đăng ký file <code>.fig</code>.</li>
+      <li>Binary chưa ký. SmartScreen có thể hỏi: More info, rồi Run anyway.</li>
+    </ol>
+    <p>README còn ghi bộ test Windows là advisory cho 0.7.17: job Test (windows-latest) thất bại trên PR phát hành. Người dùng Windows được nhờ chạy bản đã đăng và báo trong issue <a href="https://github.com/jangtrinh/design-os-studio/issues/1843">#1843</a>.</p>
+    <h3>Linux</h3>
+    <ol>
+      <li>Trên Ubuntu hoặc Debian: <code>sudo apt install ./designos_0.7.17_amd64.deb</code> (trang chủ ghi 61 MB). Hoặc giải <code>.tar.gz</code> (82 MB) và chạy <code>./install.sh</code>, không cần sudo.</li>
+      <li>Gói Linux cũng chưa được kiểm tra trước khi phát hành. Hộp thoại chọn file khuyến nghị <code>zenity</code> hoặc <code>xdg-desktop-portal</code>, như <code>docs/install.md</code> đã viết.</li>
+    </ol>
+    <h3>Build từ mã nguồn</h3>
+    <p>README đưa một cách nữa: <code>cargo run --release -p designos-app --bin designos-studio</code>. Đó là build trên máy bạn, không phải gói đã kiểm tra của bản phát hành.</p>
+
+    <h2 id="gioi-han">Giới hạn nào cần biết trước?</h2>
+    <p>Những mục dưới đây là giới hạn repo tự ghi, không phải lỗi suy đoán.</p>
+    <ul>
+      <li><strong>Issue #834 khi ghi <code>.fig</code>.</strong> Danh sách đánh số mất định dạng. Màu kế thừa hoặc màu gắn biến trên instance thành giá trị cố định. Giữ bản gốc hoặc lưu <code>.designos</code>.</li>
+      <li><strong>Không có cộng tác đám mây thời gian thực.</strong> README nói thẳng: không có multiplayer với con trỏ trực tiếp, không có quản trị đám mây SSO và SCIM, không có thông báo bình luận qua email hoặc Slack. Nếu quy trình cần cộng tác đám mây mà file không nằm trên máy bạn, README chỉ sang công cụ có những thứ đó (Figma, có thể kèm cầu nối design-os-figma-plugin, hoặc một bản Penpot được host).</li>
+      <li><strong>Windows và Linux chưa được kiểm tra trước khi phát hành.</strong> macOS được kiểm tra, và <code>docs/install.md</code> ghi cụ thể Apple Silicon. Job test Windows của bản 0.7.17 thất bại, theo README.</li>
+      <li><strong>GPU chưa kiểm tra hết.</strong> Metal trên macOS đã kiểm tra. Direct3D 12 và Vulkan trên Windows và Linux chưa được kiểm tra trước khi phát hành.</li>
+      <li><strong>Font thiếu trên file lớn.</strong> Mục 0.7.17 trên trang chủ: chữ thiếu font vẽ theo outline đã lưu trong file <code>.fig</code>, nhưng file lớn chưa giữ các outline đó.</li>
+      <li><strong>Xuất chưa khớp từng frame.</strong> Cùng mục 0.7.17: hai frame của kit vẫn lệch bề rộng so với số đã lưu, Dashboards 01 Desktop rộng thêm 4 px và Settings pages 02 Mobile rộng thêm 5 px.</li>
+      <li><strong>Mạng.</strong> Không telemetry. README liệt kê những lần có mạng: tải font còn thiếu từ Fontsource, một lần kiểm tra trang trạng thái sau lỗi nhà cung cấp agent, một lần kiểm tra kết nối khi bạn bấm Retry connection, và tải plugin từ GitHub khi bạn cài plugin. CLI agent bạn tự chạy thì dùng mạng theo điều khoản của CLI đó. Client REST của Figma trong <code>designos-fig</code> là một cargo feature, tắt mặc định.</li>
+    </ul>
+
+    <h2 id="faq">Câu hỏi thường gặp</h2>
+    <div class="qa">
+      <details>
+        <summary>DESIGN:OS Studio là gì?</summary>
+        <p>DESIGN:OS Studio là studio thiết kế giao diện trên máy bạn, viết bằng Rust. Canvas vẽ bằng GPU qua wgpu, và có bộ vẽ CPU tiny-skia cho bản chụp không cần cửa sổ. Nó mở và ghi file .fig mà không cần cài ứng dụng Figma. Coding agent sửa file qua designos-mcp (39 công cụ ở bản 0.7.17) hoặc lệnh designos. Miễn phí. Không bán gì. Giấy phép hiện tại là source-available (PolyForm Shield 1.0.0).</p>
+      </details>
+      <details>
+        <summary>DESIGN:OS Studio có mở và ghi được file .fig không?</summary>
+        <p>Có, với một lỗi đã biết. Studio đọc container .fig (DEFLATE hoặc Zstd) và ghi phiên bản 106, trong một ZIP có meta.json và images/. Issue #834 còn mở: khi ghi .fig, định dạng danh sách đánh số bị bỏ, và màu kế thừa hoặc màu gắn biến trên instance bị ghi thành giá trị cố định. Hãy giữ file .fig gốc, hoặc lưu .designos, cho đến khi lỗi này được sửa.</p>
+      </details>
+      <details>
+        <summary>DESIGN:OS Studio có miễn phí không?</summary>
+        <p>Có. DESIGN:OS Studio miễn phí để dùng và sửa, kể cả cho công việc có thu nhập. Không bán gì. Giấy phép hiện tại là source-available (PolyForm Shield 1.0.0): không được bán lại sản phẩm, cũng không được dùng nó để làm sản phẩm cạnh tranh. Các bản phát hành đến 0.5.0 giữ MIT hoặc Apache-2.0. Bản 0.7.17 không dùng hai giấy phép đó.</p>
+      </details>
+      <details>
+        <summary>Coding agent sửa file .fig trong DESIGN:OS Studio như thế nào?</summary>
+        <p>Trong cửa sổ, Agents panel chạy CLI bạn đã đăng nhập: Claude Code, Codex, Grok, Antigravity hoặc Gemini CLI. Studio không cần API key riêng. Mỗi lượt sửa là một bước undo, và bạn giữ hoặc hoàn tác. Không mở cửa sổ thì dùng designos-mcp, máy chủ stdio cục bộ với 39 công cụ, hoặc lệnh designos với --inspect-json, --export-fig, --scan-design-system và --codegen. designos-mcp không gắn vào cửa sổ Studio đang mở.</p>
+      </details>
+      <details>
+        <summary>DESIGN:OS Studio chạy trên máy nào?</summary>
+        <p>Có gói cho macOS, Windows và Linux. Bản macOS được kiểm tra trên Apple Silicon. Gói Windows và Linux được build cùng quy trình phát hành nhưng chưa được kiểm tra trước khi phát hành. Metal đã được kiểm tra trên macOS. Direct3D 12 và Vulkan trên Windows và Linux chưa được kiểm tra trước khi phát hành. Trên Mac, lần mở đầu cần bấm Open Anyway một lần nếu bạn không chạy install-cli.command.</p>
+      </details>
+      <details>
+        <summary>DESIGN:OS Studio có liên kết với hãng làm định dạng .fig không?</summary>
+        <p>Không. Đây là công cụ độc lập của Jang Trịnh, kỹ sư sáng tạo và kiến trúc sư hệ thống tự hành. Không liên kết, không được bảo trợ, không được tài trợ bởi Figma, Inc. Tên hãng chỉ được dùng khi nói về khả năng mở file .fig.</p>
+      </details>
+    </div>
+    <p class="note">Bản tiếng Anh, ảnh và mục cài đầy đủ nằm ở <a href="../">trang chủ</a>. Repo và issue ở <a href="https://github.com/jangtrinh/design-os-studio">GitHub</a>. Giấy phép: <a href="https://github.com/jangtrinh/design-os-studio/blob/main/LICENSE">PolyForm Shield 1.0.0</a>.</p>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="../" hreflang="en" lang="en">English</a></li>
+      <li><a href="https://github.com/jangtrinh/design-os-studio">GitHub</a></li>
+      <li><a href="https://github.com/jangtrinh/design-os-studio/releases/tag/v0.7.17">Bản 0.7.17</a></li>
+      <li><a href="https://github.com/jangtrinh/design-os-studio/blob/main/LICENSE">Source-available (PolyForm Shield)</a></li>
+      <li><a href="https://github.com/jangtrinh/design-os-studio/blob/main/docs/install.md">Hướng dẫn cài</a></li>
+    </ul>
+    <p class="legal">DESIGN:OS Studio là dự án độc lập, source-available (PolyForm Shield). Miễn phí. Không bán gì. Figma là nhãn hiệu của Figma, Inc. Ảnh trên trang này là bộ Untitled UI PRO v8.0 của Untitled UI.</p>
+  </div>
+</footer>
+</body>
+</html>
