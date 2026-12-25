@@ -797,6 +797,116 @@ fn export_fig_rules_list_both_file_exists_and_internal_error() {
     assert!(codes.contains(&"`INTERNAL_ERROR`"), "designos_export_fig_file rules must list INTERNAL_ERROR: {codes:?}");
 }
 
+/// Calls the five tools that take a workspace path, each with `path` plus the ending the tool wants.
+fn refusals_for(s: &mut Session, node_id: u64, path: &str) -> Vec<(&'static str, designos_mcp::tools::errors::ToolError)> {
+    [
+        ("designos_open_file", json!({"path": format!("{path}.fig"), "discard_changes": true})),
+        ("designos_import_web_capture", json!({"path": format!("{path}.webcapture.json")})),
+        ("designos_save_file", json!({"path": format!("{path}.designos")})),
+        ("designos_render_png", json!({"path": format!("{path}.png"), "node_id": node_id})),
+        ("designos_export_fig_file", json!({"output_path": format!("{path}.fig")})),
+    ]
+    .into_iter()
+    .map(|(tool, args)| (tool, s.call(tool, args).expect_err(tool)))
+    .collect()
+}
+
+fn session_with_a_layer(root: &Path) -> (Session, u64) {
+    let mut s = Session::new(root).unwrap();
+    let page_id = s.call("designos_get_document", json!({})).unwrap()["pages"][0]["node_id"].as_u64().unwrap();
+    let node_id =
+        s.call("designos_create_node", json!({"parent_id": page_id, "kind": "rectangle", "width": 20, "height": 20})).unwrap()["node"]["id"].as_u64().unwrap();
+    (s, node_id)
+}
+
+#[test]
+fn a_missing_file_or_folder_gets_one_answer_however_its_place_in_the_workspace_is_written() {
+    let ws = TempDir::new("ws-missing");
+    let outside = TempDir::new("out-missing");
+    fs::create_dir(ws.0.join("sub")).unwrap();
+    symlink(&outside.0, ws.0.join("link")).unwrap();
+    symlink(outside.0.join("GONE"), ws.0.join("dangling")).unwrap();
+    // The server is started on a link to the folder, as `/tmp/work` is on macOS; the session works on the resolved folder.
+    let links = TempDir::new("ws-missing-links");
+    let given = links.0.join("given");
+    symlink(&ws.0, &given).unwrap();
+    let real = ws.0.canonicalize().unwrap();
+    let (mut s, node_id) = session_with_a_layer(&given);
+
+    for (name, missing) in
+        [("nodir/a", true), ("sub/nodir/a", true), ("a..b/c", false), ("link/a", false), ("link/nodir/a", false), ("dangling/a", true), ("dangling/./a", true)]
+    {
+        let relative = refusals_for(&mut s, node_id, name);
+        for root in [&real, &given] {
+            let path = format!("{}/{name}", root.to_str().unwrap());
+            for ((tool, expected), (_, err)) in relative.iter().zip(refusals_for(&mut s, node_id, &path)) {
+                assert_eq!((err.code, &err.message, err.safe_to_retry), (expected.code, &expected.message, expected.safe_to_retry), "{tool} {path}");
+                if missing {
+                    assert_eq!(err.code, ErrorCode::InvalidArguments, "{tool} {path}: {err}");
+                    assert!(err.message.contains("No such file or directory") && err.safe_to_retry, "{tool} {path} must name the cause: {err}");
+                } else {
+                    assert_eq!(err.code, ErrorCode::PathOutsideWorkspace, "{tool} {path}: {err}");
+                }
+            }
+        }
+    }
+    for path in [real.join("missing.fig"), given.join("missing.fig")] {
+        let err = s.call("designos_open_file", json!({"path": path, "discard_changes": true})).unwrap_err();
+        assert_eq!(err.message, "Cannot open path: No such file or directory (os error 2)");
+    }
+}
+
+#[test]
+fn an_empty_path_or_the_workspace_folder_is_reported_as_no_file() {
+    let ws = TempDir::new("ws-folder");
+    let real = ws.0.canonicalize().unwrap();
+    let (mut s, _) = session_with_a_layer(&ws.0);
+    for path in ["", ".", ws.0.to_str().unwrap(), real.to_str().unwrap()] {
+        for (tool, args) in [("designos_open_file", json!({"path": path, "discard_changes": true})), ("designos_import_web_capture", json!({"path": path}))] {
+            let err = s.call(tool, args).unwrap_err();
+            assert_eq!(err.code, ErrorCode::InvalidArguments, "{tool} {path:?}: {err}");
+            assert_eq!(err.message, "Expected a file path", "{tool} {path:?}");
+        }
+    }
+}
+
+#[test]
+fn a_path_not_written_under_the_workspace_folder_is_refused_without_an_echo_whether_or_not_it_exists() {
+    let ws = TempDir::new("ws-missing-escape");
+    let outside = TempDir::new("out-missing-escape");
+    symlink(&ws.0, outside.0.join("alias")).unwrap();
+    let real = ws.0.canonicalize().unwrap();
+    let (root, ws_name) = (real.to_str().unwrap(), real.file_name().unwrap().to_str().unwrap());
+    let (out, out_name) = (outside.0.to_str().unwrap(), outside.0.file_name().unwrap().to_str().unwrap());
+    let (mut s, node_id) = session_with_a_layer(&ws.0);
+
+    for path in [
+        format!("{out}/SECRETNAME/a"),
+        format!("{out}/alias/SECRETNAME/a"),
+        format!("{root}-SECRETNAME/a"),
+        "nodir/../../SECRETNAME".to_string(),
+        format!("{root}/nodir/../../SECRETNAME"),
+        // Out of the workspace and back into it: whether the folder in between exists must not show.
+        format!("{out}/../{ws_name}/SECRETNAME/a"),
+        format!("{out}/SECRETGONE/../../{ws_name}/SECRETNAME/a"),
+        format!("../{out_name}/../{ws_name}/SECRETNAME/a"),
+        format!("../SECRETGONE/../{ws_name}/SECRETNAME/a"),
+    ] {
+        for (tool, err) in refusals_for(&mut s, node_id, &path) {
+            assert_eq!(err.code, ErrorCode::PathOutsideWorkspace, "{tool} {path}: {err}");
+            let reply = err.to_json_value().to_string();
+            assert!(!reply.contains("SECRET"), "{tool} {path} leaked the path: {reply}");
+        }
+    }
+    for path in
+        [format!("../{out_name}/../{ws_name}"), format!("../SECRETGONE/../{ws_name}"), format!("{root}/../{out_name}/../{ws_name}"), format!("{out}/alias")]
+    {
+        let err = s.call("designos_open_file", json!({"path": path, "discard_changes": true})).unwrap_err();
+        assert_eq!(err.code, ErrorCode::PathOutsideWorkspace, "{path}: {err}");
+    }
+    assert_eq!(fs::read_dir(&outside.0).unwrap().count(), 1, "nothing was written outside");
+}
+
 #[test]
 fn argument_errors_never_echo_outside_paths_in_corrected_example_or_received() {
     let ws = TempDir::new("ws-r2-arg-echo");

@@ -127,6 +127,8 @@ fn append_log_line(path: &Path, line: &str) -> Result<(), String> {
 pub struct Session {
     pub engine: Engine,
     root: PathBuf,
+    /// `root` as the server was given it, before links were resolved: a caller writes paths with this one.
+    given_root: PathBuf,
     dirty: bool,
     pub bridge: LiveSessionBridge,
     /// Undo history was dropped because the editor's canvas replaced the document.
@@ -296,6 +298,7 @@ fn load_enabled_tools(problems: &mut SessionFileProblems, session_dir: Option<&P
 
 impl Session {
     pub fn new(root: &Path) -> Result<Self, String> {
+        let given_root = std::path::absolute(root).unwrap_or_else(|_| root.to_path_buf());
         let root = root.canonicalize().map_err(|e| format!("Cannot open workspace: {e}"))?;
         if !root.is_dir() {
             return Err("Workspace must be a directory".into());
@@ -306,6 +309,7 @@ impl Session {
         let mut s = Self {
             engine: Engine::default(),
             root,
+            given_root,
             dirty: false,
             history_dropped: false,
             pending_load_warning: None,
@@ -340,6 +344,7 @@ impl Session {
 
     /// Creates a `Session` explicitly bound to a per-file `session_dir` (`<data dir>/designos/sessions/<session_id>`).
     pub fn with_session_dir(root: &Path, session_dir: &Path) -> Result<Self, String> {
+        let given_root = std::path::absolute(root).unwrap_or_else(|_| root.to_path_buf());
         let root = root.canonicalize().map_err(|e| format!("Cannot open workspace: {e}"))?;
         if !root.is_dir() {
             return Err("Workspace must be a directory".into());
@@ -350,6 +355,7 @@ impl Session {
         let mut s = Self {
             engine: Engine::default(),
             root,
+            given_root,
             dirty: false,
             history_dropped: false,
             pending_load_warning: None,
@@ -748,19 +754,44 @@ fn import_size_gate(len: u64) -> Result<(), ToolError> {
 }
 
 impl Session {
+    fn outside_workspace(field: &str) -> ToolError {
+        ToolError::new(ErrorCode::PathOutsideWorkspace, field, "Path must stay inside the configured workspace")
+    }
+
+    /// Whether `path` is written as a place under the workspace folder: relative, or with the folder's own path in front, and
+    /// without a `..`. Both spellings name the same place, so both get the same answer when it is missing.
+    fn is_written_inside(&self, path: &str) -> bool {
+        let written = Path::new(path);
+        !path.contains("..") && (!written.is_absolute() || written.starts_with(&self.root) || written.starts_with(&self.given_root))
+    }
+
+    /// The error for a path that does not resolve: `cause` when the path is written inside the workspace, else the refusal,
+    /// which never repeats the path.
+    fn unresolved_path_error(&self, path: &str, field: &str, cause: impl FnOnce() -> ToolError) -> ToolError {
+        if self.is_written_inside(path) {
+            cause()
+        } else {
+            Self::outside_workspace(field)
+        }
+    }
+
     fn ensure_inside_workspace(&self, path: &str) -> Result<(), ToolError> {
-        let err = || ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace");
+        let joined = self.root.join(path);
+        // The folder itself is inside, although the folders above it, which are checked below, are not.
+        if joined == self.root || joined == self.given_root {
+            return Ok(());
+        }
         if Path::new(path).is_absolute()
+            && !self.is_written_inside(path)
             && !Path::new(path).starts_with(&self.root)
             && Path::new(path).canonicalize().map_or(true, |c| !c.starts_with(&self.root))
         {
-            return Err(err());
+            return Err(Self::outside_workspace("/path"));
         }
-        let joined = self.root.join(path);
         for anc in joined.ancestors().skip(1) {
             if let Ok(canon_anc) = anc.canonicalize() {
                 if !canon_anc.starts_with(&self.root) {
-                    return Err(err());
+                    return Err(Self::outside_workspace("/path"));
                 }
                 break;
             }
@@ -772,11 +803,9 @@ impl Session {
         self.ensure_inside_workspace(path)?;
         let joined = self.root.join(path);
         let canon = joined.canonicalize().map_err(|e| {
-            if path.contains("..") || Path::new(path).is_absolute() {
-                ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace")
-            } else {
+            self.unresolved_path_error(path, "/path", || {
                 ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Cannot open path: {e}")).with_received(json!(path))
-            }
+            })
         })?;
         if !canon.starts_with(&self.root) {
             return Err(ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace"));
@@ -805,13 +834,12 @@ impl Session {
             .ok_or_else(|| ToolError::new(ErrorCode::InvalidArguments, "/path", "Save path needs a parent directory"))?
             .canonicalize()
             .map_err(|e| {
-                if path.contains("..") || Path::new(path).is_absolute() {
-                    ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace")
-                } else if let Err(name_err) = crate::engine::validate_output_name(path, "/path") {
-                    name_err
-                } else {
-                    ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Save directory must already exist: {e}")).with_received(json!(path))
-                }
+                self.unresolved_path_error(path, "/path", || match crate::engine::validate_output_name(path, "/path") {
+                    Err(name_err) => name_err,
+                    Ok(()) => {
+                        ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Save directory must already exist: {e}")).with_received(json!(path))
+                    }
+                })
             })?;
         if !parent.starts_with(&self.root) {
             return Err(ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace"));
@@ -1167,13 +1195,12 @@ impl Session {
             .ok_or_else(|| ToolError::new(ErrorCode::InvalidArguments, "/path", "Render path needs a parent directory"))?
             .canonicalize()
             .map_err(|e| {
-                if path.contains("..") || Path::new(path).is_absolute() {
-                    ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace")
-                } else if let Err(name_err) = crate::engine::validate_output_name(path, "/path") {
-                    name_err
-                } else {
-                    ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Render directory must already exist: {e}")).with_received(json!(path))
-                }
+                self.unresolved_path_error(path, "/path", || match crate::engine::validate_output_name(path, "/path") {
+                    Err(name_err) => name_err,
+                    Ok(()) => {
+                        ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Render directory must already exist: {e}")).with_received(json!(path))
+                    }
+                })
             })?;
         if !parent.starts_with(&self.root) {
             return Err(ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace"));
@@ -1212,13 +1239,11 @@ impl Session {
             .ok_or_else(|| ToolError::new(ErrorCode::InvalidArguments, "/output_path", "Export path needs a parent directory"))?
             .canonicalize()
             .map_err(|e| {
-                if path.contains("..") || Path::new(path).is_absolute() {
-                    ToolError::new(ErrorCode::PathOutsideWorkspace, "/output_path", "Path must stay inside the configured workspace")
-                } else if let Err(name_err) = crate::engine::validate_output_name(path, "/output_path") {
-                    name_err
-                } else {
-                    ToolError::new(ErrorCode::InvalidArguments, "/output_path", format!("Export directory must already exist: {e}")).with_received(json!(path))
-                }
+                self.unresolved_path_error(path, "/output_path", || match crate::engine::validate_output_name(path, "/output_path") {
+                    Err(name_err) => name_err,
+                    Ok(()) => ToolError::new(ErrorCode::InvalidArguments, "/output_path", format!("Export directory must already exist: {e}"))
+                        .with_received(json!(path)),
+                })
             })?;
         if !parent.starts_with(&self.root) {
             return Err(ToolError::new(ErrorCode::PathOutsideWorkspace, "/output_path", "Path must stay inside the configured workspace"));
