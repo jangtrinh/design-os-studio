@@ -2897,7 +2897,8 @@ pub fn tools() -> Vec<Value> {
             "output_path": {"type": "string"},
             "path": {"type": "string"},
             "bytes": {"type": "integer"},
-            "saved": {"type": "boolean"}
+            "saved": {"type": "boolean"},
+            "warnings": {"type": "array"}
         }),
         &["output_path", "bytes", "saved"],
     );
