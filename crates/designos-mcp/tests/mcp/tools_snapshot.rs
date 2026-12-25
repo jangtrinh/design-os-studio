@@ -8,8 +8,8 @@ use serde_json::{json, Value};
 mod gen_tool_docs;
 
 use gen_tool_docs::{
-    build_tool_snapshots, render_parity_markdown, render_tools_markdown_block, render_tools_snapshot_json, replace_marked_block, repo_root, ParityFile,
-    BEGIN_MARKER, DOC_TARGETS, END_MARKER,
+    build_tool_snapshots, render_parity_markdown, render_plugin_manifest, render_tools_markdown_block, render_tools_snapshot_json, replace_marked_block,
+    repo_root, ParityFile, BEGIN_MARKER, DOC_TARGETS, END_MARKER, PLUGIN_MANIFESTS,
 };
 
 #[test]
@@ -188,6 +188,41 @@ fn docs_blocks_are_current() {
     let on_disk_skill_rules = fs::read_to_string(root.join("skills/design-os-studio/rules.md"))
         .expect("read skills/design-os-studio/rules.md; run `cargo run -p designos-mcp --bin gen-tool-docs`");
     assert_eq!(on_disk_skill_rules, expected_rules_md, "skills/design-os-studio/rules.md is out of date; run `cargo run -p designos-mcp --bin gen-tool-docs`");
+}
+
+/// A host keeps an installed plugin at the version its manifest names, so a manifest that stays behind the app holds every
+/// user on the old commands and skill.
+#[test]
+fn plugin_manifests_name_the_app_version_and_the_real_tool_count() {
+    let root = repo_root();
+    let tools = build_tool_snapshots().len();
+    for &rel in PLUGIN_MANIFESTS {
+        let on_disk = fs::read_to_string(root.join(rel)).unwrap_or_else(|e| panic!("failed to read {rel}: {e}"));
+        let expected = render_plugin_manifest(&on_disk, tools, env!("CARGO_PKG_VERSION")).unwrap_or_else(|e| panic!("{rel}: {e}"));
+        assert_eq!(on_disk, expected, "{rel} is out of date; run `cargo run -p designos-mcp --bin gen-tool-docs`");
+
+        let manifest: Value = serde_json::from_str(&on_disk).unwrap_or_else(|e| panic!("{rel} is not JSON: {e}"));
+        if rel.ends_with("plugin.json") {
+            assert_eq!(manifest["version"], env!("CARGO_PKG_VERSION"), "{rel}");
+        }
+        assert!(on_disk.contains(&format!("{tools}-tool MCP server")), "{rel} names the tool count");
+    }
+}
+
+#[test]
+fn a_plugin_manifest_changes_only_in_its_version_and_tool_count() {
+    let old = "{\n  \"description\": \"A 36-tool MCP server. Has a 3-tool belt.\",\n  \"version\": \"0.2.0\",\n  \"short\": \"with a 7-tool MCP server\"\n}\n";
+    let new = "{\n  \"description\": \"A 40-tool MCP server. Has a 3-tool belt.\",\n  \"version\": \"1.2.3\",\n  \"short\": \"with a 40-tool MCP server\"\n}\n";
+    assert_eq!(render_plugin_manifest(old, 40, "1.2.3").as_deref(), Ok(new));
+    assert_eq!(render_plugin_manifest(new, 40, "1.2.3").as_deref(), Ok(new), "a current manifest stays as it is");
+    assert!(render_plugin_manifest("{\"version\": \"0.2.0\"}", 40, "1.2.3").is_err(), "a manifest that no longer names the tool count needs a look");
+    for unclear in [
+        "{\"description\": \"A 36-tool MCP server.\", \"version\":\"0.2.0\"}",
+        "{\"description\": \"A 36-tool MCP server.\", \"version\": \"0.2.0\", \"plugins\": [{\"version\": \"0.2.0\"}]}",
+        "{\"description\": \"A multi-tool MCP server.\", \"version\": \"0.2.0\"}",
+    ] {
+        assert!(render_plugin_manifest(unclear, 40, "1.2.3").is_err(), "nothing may stay behind in silence: {unclear}");
+    }
 }
 
 fn collect_known_roadmap_tasks(root: &Path) -> BTreeSet<String> {
