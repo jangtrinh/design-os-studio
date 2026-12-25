@@ -501,6 +501,9 @@ pub const USAGE: &str = "usage: designos [FILE] [--screenshot OUT.png] [--layout
   --inspect-json / --comments-json / --apply-spec / --export-spec / --export-fig / --scan-design-system / --codegen / --import-capture  headless Agent CLI inspection and mutation";
 
 #[cfg(test)]
+mod documented_commands_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 

@@ -40,7 +40,7 @@ designos-studio --open-id <file-id> --panel specs
 
 # Launch the native Agentic PTY Chat UI wrapper (Claude Code · Codex · Antigravity CLI)
 # Keyboard shortcut inside Studio: Cmd+Alt+J (macOS) / Ctrl+Alt+J (Linux/Windows) moves focus to the Agents composer (or terminal) and back to the canvas.
-designos-studio --open-id <file-id> --rail agents
+designos-studio --open-id <file-id> --panel agents
 
 # Read human feedback pins from the Canvas (resolved to exact NodeId + parent Screen Frame)
 designos app.designos --comments-json
@@ -66,7 +66,7 @@ DESIGNOS_PROOF_DOC=/path/to/untitled-ui-kit.designos ./scripts/capture-visual-pr
 designos-studio --open-id <file-id> --select "IAM · Audit log" --zoom 60 --gpu --size 1600x1000 --screenshot docs/images/designos-hero.png
 
 # Render Dev Mode with React code generation and box model inspector open
-designos-studio --open-id <file-id> --select "API Docs" --zoom 100 --tab dev --dev-lang react --gpu --size 1600x1000 --screenshot docs/images/designos-devmode.png
+designos-studio --open-id <file-id> --select "API Docs" --zoom 100 --dev react --gpu --size 1600x1000 --screenshot docs/images/designos-devmode.png
 
 # Compare two renders with perceptual SSIM + anti-aliasing tolerance
 designos-diff compare reference.png docs/images/designos-hero.png --out diff.png
