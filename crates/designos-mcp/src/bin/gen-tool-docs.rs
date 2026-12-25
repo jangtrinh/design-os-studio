@@ -10,6 +10,15 @@ pub const END_MARKER: &str = "<!-- designos-mcp-tools:end -->";
 
 pub const DOC_TARGETS: &[&str] = &["README.md", "CLAUDE.md", "skills/design-os-studio/SKILL.md"];
 
+/// The host plugin manifests that name the app version, the tool count, or both.
+pub const PLUGIN_MANIFESTS: &[&str] = &[
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    ".codex-plugin/plugin.json",
+    ".factory-plugin/plugin.json",
+    ".factory-plugin/marketplace.json",
+];
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ToolSnapshot {
     pub name: String,
@@ -154,6 +163,37 @@ pub fn replace_marked_block(content: &str, generated_block: &str) -> Result<Stri
     Ok(updated)
 }
 
+/// `content` with its `"version"` and every "N-tool MCP server" brought up to date, and nothing else touched.
+pub fn render_plugin_manifest(content: &str, tool_count: usize, version: &str) -> Result<String, String> {
+    const TOOLS: &str = "-tool MCP server";
+    const VERSION: &str = "\"version\": \"";
+
+    let mut parts = content.split(TOOLS);
+    let mut updated = parts.next().unwrap_or_default().to_string();
+    let mut counts = 0;
+    for rest in parts {
+        let before = updated.trim_end_matches(|c: char| c.is_ascii_digit()).len();
+        if before == updated.len() {
+            return Err(format!("no number before \"{TOOLS}\""));
+        }
+        updated.truncate(before);
+        updated.push_str(&format!("{tool_count}{TOOLS}{rest}"));
+        counts += 1;
+    }
+    if counts == 0 {
+        return Err(format!("no \"N{TOOLS}\" to update"));
+    }
+    match (updated.find(VERSION).map(|i| i + VERSION.len()), updated.matches("\"version\"").count()) {
+        (Some(start), 1) => {
+            let len = updated[start..].find('"').ok_or("unterminated version")?;
+            updated.replace_range(start..start + len, version);
+        }
+        (None, 0) => {}
+        (_, count) => return Err(format!("expected one version written as `{VERSION}…\"`, found {count} in some form")),
+    }
+    Ok(updated)
+}
+
 pub fn render_parity_markdown(snapshots: &[ToolSnapshot], parity: &ParityFile) -> String {
     let implemented_count = parity.rows.iter().filter(|r| r.status == "implemented").count();
     let task_count = parity.rows.iter().filter(|r| r.status == "task").count();
@@ -260,6 +300,13 @@ fn main() {
         let path = root.join(rel);
         let original = fs::read_to_string(&path).unwrap_or_else(|e| panic!("failed to read {}: {e}", path.display()));
         let updated = replace_marked_block(&original, &block).unwrap_or_else(|e| panic!("failed to update {}: {e}", path.display()));
+        fs::write(&path, updated).unwrap_or_else(|e| panic!("failed to write {}: {e}", path.display()));
+    }
+
+    for rel in PLUGIN_MANIFESTS {
+        let path = root.join(rel);
+        let original = fs::read_to_string(&path).unwrap_or_else(|e| panic!("failed to read {}: {e}", path.display()));
+        let updated = render_plugin_manifest(&original, snapshots.len(), env!("CARGO_PKG_VERSION")).unwrap_or_else(|e| panic!("failed to update {rel}: {e}"));
         fs::write(&path, updated).unwrap_or_else(|e| panic!("failed to write {}: {e}", path.display()));
     }
 

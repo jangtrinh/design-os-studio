@@ -20,6 +20,11 @@ pub const FS_CALLS: &[Allowed] = &[
     Allowed { file: "src/server.rs", func: Some("ensure_inside_workspace"), why: WORKSPACE_PATH },
     Allowed { file: "src/server.rs", func: Some("input_path"), why: WORKSPACE_PATH },
     Allowed { file: "src/server.rs", func: Some("output_path_allow_overwrite"), why: WORKSPACE_PATH },
+    Allowed {
+        file: "src/server.rs",
+        func: Some("warn_if_too_large_to_reopen"),
+        why: "asks the size of the file a save, a close or a .fig export just wrote; the path comes from the *_output_path checks",
+    },
     Allowed { file: "src/server.rs", func: Some("png_output_path"), why: WORKSPACE_PATH },
     Allowed { file: "src/server.rs", func: Some("fig_output_path"), why: WORKSPACE_PATH },
     Allowed {

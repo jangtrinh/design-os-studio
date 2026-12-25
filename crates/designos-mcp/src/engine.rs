@@ -445,6 +445,21 @@ impl Engine {
         self.ensure_page_hydrated_for_node(page)
     }
 
+    /// Marks a reply that covers the whole document while some pages wait for their content: the component instances on
+    /// those pages are still empty, so a count or a search leaves out the layers inside them. The pages stay unloaded: a
+    /// plain read must not expand every instance of a large kit.
+    fn note_unloaded_pages(&self, reply: &mut Value) {
+        let pages = self.doc.pending_page_count();
+        if pages == 0 {
+            return;
+        }
+        reply["pages_not_loaded"] = json!(pages);
+        reply["warnings"] = json!([format!(
+            "Pages not loaded: {pages}. Layers inside the component instances on them are missing from this reply. \
+             Call designos_get_node with a page's node_id to load that page, then repeat this call."
+        )]);
+    }
+
     pub(crate) fn collect_library_snapshots(&self, _spec: &NodeSpec) -> Vec<designos_doc::LibrarySnapshot> {
         crate::tools::library_source::load_enabled_snapshots(&self.doc)
     }
@@ -525,7 +540,7 @@ impl Engine {
                         "bindings":meta.map(|m|&m.bindings).unwrap_or(&empty),"values":values})
                     })
                     .collect();
-                Ok(json!({"name":self.doc.name,"kind":self.doc.kind,
+                let mut reply = json!({"name":self.doc.name,"kind":self.doc.kind,
                     "active_page_id":self.resolve_default_page().ok().map(|p| p.0),
                     "pages":self.doc.pages.iter().filter_map(|id|self.doc.get(*id)).map(|n| summary(&self.doc, n)).collect::<Vec<_>>(),
                     "node_count":self.doc.nodes.len(),"variable_count":self.doc.live_variables().count(),
@@ -535,7 +550,9 @@ impl Engine {
                     "in_progress_nodes":in_progress_nodes,
                     "in_progress":in_progress_map,
                     "styles":listed_styles,
-                    "can_undo":self.history.can_undo(),"can_redo":self.history.can_redo()}))
+                    "can_undo":self.history.can_undo(),"can_redo":self.history.can_redo()});
+                self.note_unloaded_pages(&mut reply);
+                Ok(reply)
             }
             "designos_get_libraries" => {
                 let _: Empty = parse(args)?;
@@ -571,8 +588,12 @@ impl Engine {
                     .collect();
                 let nodes: Vec<_> = matching.iter().skip(a.offset).take(a.limit).map(|n| summary(&self.doc, n)).collect();
                 let next = a.offset.saturating_add(nodes.len());
-                Ok(json!({"nodes":nodes,"total":matching.len(),"offset":a.offset,
-                    "next_offset":(next < matching.len()).then_some(next)}))
+                let mut reply = json!({"nodes":nodes,"total":matching.len(),"offset":a.offset,
+                    "next_offset":(next < matching.len()).then_some(next)});
+                if a.parent_id.is_none() {
+                    self.note_unloaded_pages(&mut reply);
+                }
+                Ok(reply)
             }
             "designos_get_node" => {
                 let a: NodeArgs = parse(args)?;
@@ -2637,6 +2658,8 @@ pub fn tools() -> Vec<Value> {
             "comment_count": {"type": "integer"},
             "style_count": {"type": "integer"},
             "styles": {"type": "array"},
+            "pages_not_loaded": {"type": "integer"},
+            "warnings": {"type": "array"},
             "can_undo": {"type": "boolean"},
             "can_redo": {"type": "boolean"}
         }),
@@ -2693,7 +2716,9 @@ pub fn tools() -> Vec<Value> {
             "nodes": {"type": "array"},
             "total": {"type": "integer"},
             "offset": {"type": "integer"},
-            "next_offset": {"type": ["integer", "null"]}
+            "next_offset": {"type": ["integer", "null"]},
+            "pages_not_loaded": {"type": "integer"},
+            "warnings": {"type": "array"}
         }),
         &["nodes", "total", "offset"],
     );
@@ -2872,7 +2897,8 @@ pub fn tools() -> Vec<Value> {
             "output_path": {"type": "string"},
             "path": {"type": "string"},
             "bytes": {"type": "integer"},
-            "saved": {"type": "boolean"}
+            "saved": {"type": "boolean"},
+            "warnings": {"type": "array"}
         }),
         &["output_path", "bytes", "saved"],
     );

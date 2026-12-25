@@ -127,12 +127,14 @@ fn append_log_line(path: &Path, line: &str) -> Result<(), String> {
 pub struct Session {
     pub engine: Engine,
     root: PathBuf,
+    /// `root` as the server was given it, before links were resolved: a caller writes paths with this one.
+    given_root: PathBuf,
     dirty: bool,
     pub bridge: LiveSessionBridge,
     /// Undo history was dropped because the editor's canvas replaced the document.
     pub history_dropped: bool,
-    /// Said by the next reply of a save or an open: loading the pages of a large file left some instances empty for good.
-    pending_load_warning: Option<String>,
+    /// Said by the next reply of a save, a close or an open: what writing the whole document left out or made too large.
+    pending_write_warnings: Vec<String>,
     /// Optional transcript JSONL path from `DESIGNOS_MCP_TRANSCRIPT` (E15-25).
     pub transcript_path: Option<PathBuf>,
     transcript_seq: u64,
@@ -140,6 +142,8 @@ pub struct Session {
     pub disabled_tools: BTreeSet<String>,
     /// Maximum allowed live patch line size in bytes (`PATCH_TOO_LARGE`).
     pub max_live_patch_bytes: usize,
+    /// Largest file an open or an import takes ([`MAX_IMPORT_FILE_BYTES`]).
+    max_import_bytes: u64,
     /// When `true`, `designos_undo` / `designos_redo` after a live canvas reload return `Err(HistoryDropped)`.
     pub strict_history_dropped: bool,
     #[cfg(test)]
@@ -296,6 +300,7 @@ fn load_enabled_tools(problems: &mut SessionFileProblems, session_dir: Option<&P
 
 impl Session {
     pub fn new(root: &Path) -> Result<Self, String> {
+        let given_root = std::path::absolute(root).unwrap_or_else(|_| root.to_path_buf());
         let root = root.canonicalize().map_err(|e| format!("Cannot open workspace: {e}"))?;
         if !root.is_dir() {
             return Err("Workspace must be a directory".into());
@@ -306,14 +311,16 @@ impl Session {
         let mut s = Self {
             engine: Engine::default(),
             root,
+            given_root,
             dirty: false,
             history_dropped: false,
-            pending_load_warning: None,
+            pending_write_warnings: Vec::new(),
             bridge,
             transcript_path: transcript_path_from_env(),
             transcript_seq: 0,
             disabled_tools: BTreeSet::new(),
             max_live_patch_bytes: MAX_LIVE_PATCH_LINE_BYTES,
+            max_import_bytes: MAX_IMPORT_FILE_BYTES,
             strict_history_dropped: false,
             #[cfg(test)]
             verify_corrected_examples: false,
@@ -340,6 +347,7 @@ impl Session {
 
     /// Creates a `Session` explicitly bound to a per-file `session_dir` (`<data dir>/designos/sessions/<session_id>`).
     pub fn with_session_dir(root: &Path, session_dir: &Path) -> Result<Self, String> {
+        let given_root = std::path::absolute(root).unwrap_or_else(|_| root.to_path_buf());
         let root = root.canonicalize().map_err(|e| format!("Cannot open workspace: {e}"))?;
         if !root.is_dir() {
             return Err("Workspace must be a directory".into());
@@ -350,14 +358,16 @@ impl Session {
         let mut s = Self {
             engine: Engine::default(),
             root,
+            given_root,
             dirty: false,
             history_dropped: false,
-            pending_load_warning: None,
+            pending_write_warnings: Vec::new(),
             bridge,
             transcript_path: transcript_path_from_env(),
             transcript_seq: 0,
             disabled_tools: BTreeSet::new(),
             max_live_patch_bytes: MAX_LIVE_PATCH_LINE_BYTES,
+            max_import_bytes: MAX_IMPORT_FILE_BYTES,
             strict_history_dropped: false,
             #[cfg(test)]
             verify_corrected_examples: false,
@@ -410,11 +420,18 @@ impl Session {
 
     /// Adds unknown `designos.enabled_tools` warnings to `summary` so the agent sees them once per document.
     fn attach_enabled_tools_warnings(&self, summary: &mut Value) {
-        if self.enabled_tools_config.unknown_warnings.is_empty() {
-            return;
+        for warning in &self.enabled_tools_config.unknown_warnings {
+            Self::push_warning(summary, warning);
         }
-        if let Some(fields) = summary.as_object_mut() {
-            fields.insert("warnings".into(), json!(self.enabled_tools_config.unknown_warnings));
+    }
+
+    fn push_warning(reply: &mut Value, warning: &str) {
+        let Some(fields) = reply.as_object_mut() else { return };
+        match fields.get_mut("warnings").and_then(Value::as_array_mut) {
+            Some(list) => list.push(json!(warning)),
+            None => {
+                fields.insert("warnings".into(), json!([warning]));
+            }
         }
     }
 
@@ -737,30 +754,55 @@ impl Session {
 /// 2026-10-18 (`docs/specs/v0.6/README.md:180`).
 pub(crate) const MAX_IMPORT_FILE_BYTES: u64 = 512 * 1024 * 1024;
 
-fn import_size_gate(len: u64) -> Result<(), ToolError> {
-    if len > MAX_IMPORT_FILE_BYTES {
-        return Err(ToolError::new(ErrorCode::FileTooLarge, "/path", "Input file exceeds the 512 MiB import limit")
-            .with_received(json!(len))
-            .with_expected(format!("<= {MAX_IMPORT_FILE_BYTES} bytes"))
-            .with_safe_to_retry(false));
-    }
-    Ok(())
-}
-
 impl Session {
+    fn import_size_gate(&self, len: u64) -> Result<(), ToolError> {
+        if len > self.max_import_bytes {
+            return Err(ToolError::new(ErrorCode::FileTooLarge, "/path", "Input file exceeds the 512 MiB import limit")
+                .with_received(json!(len))
+                .with_expected(format!("<= {} bytes", self.max_import_bytes))
+                .with_safe_to_retry(false));
+        }
+        Ok(())
+    }
+
+    fn outside_workspace(field: &str) -> ToolError {
+        ToolError::new(ErrorCode::PathOutsideWorkspace, field, "Path must stay inside the configured workspace")
+    }
+
+    /// Whether `path` is written as a place under the workspace folder: relative, or with the folder's own path in front, and
+    /// without a `..`. Both spellings name the same place, so both get the same answer when it is missing.
+    fn is_written_inside(&self, path: &str) -> bool {
+        let written = Path::new(path);
+        !path.contains("..") && (!written.is_absolute() || written.starts_with(&self.root) || written.starts_with(&self.given_root))
+    }
+
+    /// The error for a path that does not resolve: `cause` when the path is written inside the workspace, else the refusal,
+    /// which never repeats the path.
+    fn unresolved_path_error(&self, path: &str, field: &str, cause: impl FnOnce() -> ToolError) -> ToolError {
+        if self.is_written_inside(path) {
+            cause()
+        } else {
+            Self::outside_workspace(field)
+        }
+    }
+
     fn ensure_inside_workspace(&self, path: &str) -> Result<(), ToolError> {
-        let err = || ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace");
+        let joined = self.root.join(path);
+        // The folder itself is inside, although the folders above it, which are checked below, are not.
+        if joined == self.root || joined == self.given_root {
+            return Ok(());
+        }
         if Path::new(path).is_absolute()
+            && !self.is_written_inside(path)
             && !Path::new(path).starts_with(&self.root)
             && Path::new(path).canonicalize().map_or(true, |c| !c.starts_with(&self.root))
         {
-            return Err(err());
+            return Err(Self::outside_workspace("/path"));
         }
-        let joined = self.root.join(path);
         for anc in joined.ancestors().skip(1) {
             if let Ok(canon_anc) = anc.canonicalize() {
                 if !canon_anc.starts_with(&self.root) {
-                    return Err(err());
+                    return Err(Self::outside_workspace("/path"));
                 }
                 break;
             }
@@ -772,11 +814,9 @@ impl Session {
         self.ensure_inside_workspace(path)?;
         let joined = self.root.join(path);
         let canon = joined.canonicalize().map_err(|e| {
-            if path.contains("..") || Path::new(path).is_absolute() {
-                ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace")
-            } else {
+            self.unresolved_path_error(path, "/path", || {
                 ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Cannot open path: {e}")).with_received(json!(path))
-            }
+            })
         })?;
         if !canon.starts_with(&self.root) {
             return Err(ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace"));
@@ -805,13 +845,12 @@ impl Session {
             .ok_or_else(|| ToolError::new(ErrorCode::InvalidArguments, "/path", "Save path needs a parent directory"))?
             .canonicalize()
             .map_err(|e| {
-                if path.contains("..") || Path::new(path).is_absolute() {
-                    ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace")
-                } else if let Err(name_err) = crate::engine::validate_output_name(path, "/path") {
-                    name_err
-                } else {
-                    ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Save directory must already exist: {e}")).with_received(json!(path))
-                }
+                self.unresolved_path_error(path, "/path", || match crate::engine::validate_output_name(path, "/path") {
+                    Err(name_err) => name_err,
+                    Ok(()) => {
+                        ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Save directory must already exist: {e}")).with_received(json!(path))
+                    }
+                })
             })?;
         if !parent.starts_with(&self.root) {
             return Err(ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace"));
@@ -875,27 +914,35 @@ impl Session {
         let left_empty = self.engine.doc.load_pending_pages().map_err(|e| e.to_string())?;
         if left_empty > 0 {
             eprintln!("designos-mcp: {left_empty} instances were left empty because the file has more nested component copies than can be expanded");
-            self.pending_load_warning =
-                Some(format!("{left_empty} instances are saved empty: the file has more nested component copies than can be expanded (limit 8,000,000)."));
+            self.pending_write_warnings
+                .push(format!("{left_empty} instances are saved empty: the file has more nested component copies than can be expanded (limit 8,000,000)."));
         }
         Ok(())
     }
 
-    /// Adds the warning that loading the pages left in `pending_load_warning` to `reply`, once.
-    fn attach_load_warning(&mut self, reply: &mut Value) {
-        let Some(warning) = self.pending_load_warning.take() else { return };
-        let Some(fields) = reply.as_object_mut() else { return };
-        match fields.get_mut("warnings").and_then(Value::as_array_mut) {
-            Some(list) => list.push(json!(warning)),
-            None => {
-                fields.insert("warnings".into(), json!([warning]));
-            }
+    /// Adds the warnings that writing the document left in `pending_write_warnings` to `reply`, once.
+    fn attach_write_warnings(&mut self, reply: &mut Value) {
+        for warning in std::mem::take(&mut self.pending_write_warnings) {
+            Self::push_warning(reply, &warning);
+        }
+    }
+
+    /// The native format stores every loaded instance in full, so a large kit can grow past what an open takes. The caller
+    /// learns it with the save, together with the `way_out` that is left at that point.
+    fn warn_if_too_large_to_reopen(&mut self, saved: &Path, way_out: &str) {
+        let Ok(len) = fs::metadata(saved).map(|m| m.len()) else { return };
+        if len > self.max_import_bytes {
+            self.pending_write_warnings.push(format!(
+                "The saved file is {} MiB. designos_open_file takes at most {} MiB, so this server cannot open it again. {way_out}",
+                len.div_ceil(1024 * 1024),
+                self.max_import_bytes / (1024 * 1024),
+            ));
         }
     }
 
     fn save_current(&mut self, path: &str, overwrite: bool, files_created: &mut usize) -> Result<PathBuf, ToolError> {
         let resolved = self.output_path_allow_overwrite(path, overwrite)?;
-        self.pending_load_warning = None;
+        self.pending_write_warnings.clear();
         self.engine.settle_layout();
         self.load_pending_pages_for_write().map_err(|e| ToolError::new(ErrorCode::InternalError, "", e))?;
         // Refused here, before any file is created, when a page could not be loaded.
@@ -1167,13 +1214,12 @@ impl Session {
             .ok_or_else(|| ToolError::new(ErrorCode::InvalidArguments, "/path", "Render path needs a parent directory"))?
             .canonicalize()
             .map_err(|e| {
-                if path.contains("..") || Path::new(path).is_absolute() {
-                    ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace")
-                } else if let Err(name_err) = crate::engine::validate_output_name(path, "/path") {
-                    name_err
-                } else {
-                    ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Render directory must already exist: {e}")).with_received(json!(path))
-                }
+                self.unresolved_path_error(path, "/path", || match crate::engine::validate_output_name(path, "/path") {
+                    Err(name_err) => name_err,
+                    Ok(()) => {
+                        ToolError::new(ErrorCode::InvalidArguments, "/path", format!("Render directory must already exist: {e}")).with_received(json!(path))
+                    }
+                })
             })?;
         if !parent.starts_with(&self.root) {
             return Err(ToolError::new(ErrorCode::PathOutsideWorkspace, "/path", "Path must stay inside the configured workspace"));
@@ -1212,13 +1258,11 @@ impl Session {
             .ok_or_else(|| ToolError::new(ErrorCode::InvalidArguments, "/output_path", "Export path needs a parent directory"))?
             .canonicalize()
             .map_err(|e| {
-                if path.contains("..") || Path::new(path).is_absolute() {
-                    ToolError::new(ErrorCode::PathOutsideWorkspace, "/output_path", "Path must stay inside the configured workspace")
-                } else if let Err(name_err) = crate::engine::validate_output_name(path, "/output_path") {
-                    name_err
-                } else {
-                    ToolError::new(ErrorCode::InvalidArguments, "/output_path", format!("Export directory must already exist: {e}")).with_received(json!(path))
-                }
+                self.unresolved_path_error(path, "/output_path", || match crate::engine::validate_output_name(path, "/output_path") {
+                    Err(name_err) => name_err,
+                    Ok(()) => ToolError::new(ErrorCode::InvalidArguments, "/output_path", format!("Export directory must already exist: {e}"))
+                        .with_received(json!(path)),
+                })
             })?;
         if !parent.starts_with(&self.root) {
             return Err(ToolError::new(ErrorCode::PathOutsideWorkspace, "/output_path", "Path must stay inside the configured workspace"));
@@ -1427,7 +1471,7 @@ impl Session {
                     return Err(crate::engine::unsupported_open_file_type(&a.path));
                 }
                 let len = fs::metadata(&path).map_err(|e| ToolError::new(ErrorCode::InternalError, "/path", e.to_string()))?.len();
-                import_size_gate(len)?;
+                self.import_size_gate(len)?;
                 // Native files are checked before the loader repairs them, so a broken node graph is
                 // refused instead of silently rewritten.
                 let mut repaired_non_finite_numbers = 0;
@@ -1468,7 +1512,7 @@ impl Session {
                 self.dirty = false;
                 self.engine.file_path = Some(a.path.clone());
                 self.ledger.clear();
-                self.pending_load_warning = None;
+                self.pending_write_warnings.clear();
                 self.publish_live_doc_sync().map_err(|e| match e {
                     PublishError::TabClosed => Self::tab_closed_write_error(),
                     PublishError::Failed(e) => ToolError::new(
@@ -1493,7 +1537,7 @@ impl Session {
                     }
                 }
                 self.attach_enabled_tools_warnings(&mut summary);
-                self.attach_load_warning(&mut summary);
+                self.attach_write_warnings(&mut summary);
                 Ok(summary)
             }
             "designos_new_document" => {
@@ -1543,8 +1587,13 @@ impl Session {
                     None => (self.titled_save_path().ok_or_else(Self::path_required)?, true),
                 };
                 let resolved = self.save_current(&path, overwrite, files_created)?;
+                self.warn_if_too_large_to_reopen(
+                    &resolved,
+                    "To work on this document here later, also make a .fig with designos_export_fig_file while it is open: a .fig \
+                     takes less space. It leaves comments out.",
+                );
                 let mut reply = json!({"path": resolved, "saved": true, "doc_revision": self.doc_revision()});
-                self.attach_load_warning(&mut reply);
+                self.attach_write_warnings(&mut reply);
                 Ok(reply)
             }
             "designos_close_document" => {
@@ -1585,6 +1634,7 @@ impl Session {
                             None => (self.titled_save_path().ok_or_else(Self::path_required)?, true),
                         };
                         let resolved = self.save_current(&path, overwrite, files_created)?;
+                        self.warn_if_too_large_to_reopen(&resolved, "The document is closed now. Open the file in DESIGN:OS Studio to work on it.");
                         saved = true;
                         saved_path = Some(resolved.to_string_lossy().into_owned());
                     }
@@ -1641,6 +1691,9 @@ impl Session {
                 if let Some(p) = saved_path {
                     out["path"] = json!(p);
                 }
+                if saved {
+                    self.attach_write_warnings(&mut out);
+                }
                 Ok(out)
             }
             "designos_render_png" => {
@@ -1678,20 +1731,24 @@ impl Session {
             "designos_export_fig_file" | "export_fig_file" => {
                 let a: crate::engine::ExportFigArgs = parse(args)?;
                 let path = self.fig_output_path(&a.output_path, a.overwrite)?;
+                self.pending_write_warnings.clear();
                 self.engine.settle_layout();
                 let (bytes, omitted) = designos_fig::export_fig_with_report(&self.engine.doc)
                     .map_err(|e| ToolError::new(ErrorCode::InternalError, "", format!("Failed to export .fig: {e}")))?;
                 crate::engine::write_checked_output_bytes(&path, &a.output_path, "/output_path", &bytes, a.overwrite, true)?;
                 *files_created += 1;
+                self.warn_if_too_large_to_reopen(&path, "Open the file in DESIGN:OS Studio to work on it.");
                 // A `.fig` has no place for comments: the result says how many threads this file left out.
-                Ok(json!({
+                let mut reply = json!({
                     "output_path": path,
                     "path": path,
                     "bytes": bytes.len(),
                     "saved": true,
                     "omitted_extensions": omitted,
                     "omitted_comment_threads": self.engine.doc.comments.len(),
-                }))
+                });
+                self.attach_write_warnings(&mut reply);
+                Ok(reply)
             }
             _ => {
                 if matches!(name, "designos_undo" | "designos_redo") && self.history_dropped && self.strict_history_dropped {
@@ -1707,7 +1764,7 @@ impl Session {
                         if let Some(rel_path) = obj.get("path").and_then(Value::as_str).map(str::to_string) {
                             let resolved = self.input_path(&rel_path)?;
                             let len = fs::metadata(&resolved).map_err(|e| ToolError::new(ErrorCode::InternalError, "/path", e.to_string()))?.len();
-                            import_size_gate(len)?;
+                            self.import_size_gate(len)?;
                             obj.insert("path".into(), json!(resolved.to_string_lossy().to_string()));
                         }
                     }
@@ -2063,7 +2120,9 @@ pub fn tools() -> Vec<Tool> {
                 "can_undo": {"type": "boolean"},
                 "can_redo": {"type": "boolean"},
                 "repaired_non_finite_numbers": {"type": "integer"},
-                "repaired_motion_tracks_dropped": {"type": "integer"}
+                "repaired_motion_tracks_dropped": {"type": "integer"},
+                "pages_not_loaded": {"type": "integer"},
+                "warnings": {"type": "array"}
             }),
             vec!["name", "pages", "node_count", "can_undo", "can_redo"],
         ),
@@ -2075,7 +2134,8 @@ pub fn tools() -> Vec<Tool> {
             json!({
                 "path": {"type": "string"},
                 "saved": {"type": "boolean"},
-                "doc_revision": {"type": "integer"}
+                "doc_revision": {"type": "integer"},
+                "warnings": {"type": "array"}
             }),
             vec!["path", "saved", "doc_revision"],
         ),
@@ -2090,7 +2150,8 @@ pub fn tools() -> Vec<Tool> {
                 "saved": {"type": "boolean"},
                 "path": {"type": "string"},
                 "doc_revision": {"type": "integer"},
-                "tab_id": {"type": "integer"}
+                "tab_id": {"type": "integer"},
+                "warnings": {"type": "array"}
             }),
             vec!["closed", "unsaved", "saved"],
         ),
@@ -3424,6 +3485,40 @@ mod tests {
     // ──────────────────────────────────────────────────────────────────────────
     // E15-6: Idempotency keys on mutating tools (§10 test plan)
     // ──────────────────────────────────────────────────────────────────────────
+
+    #[test]
+    fn a_save_this_server_could_not_open_again_says_so_and_names_the_way_out() {
+        let (ws, _) = temp_test_dirs("save-too-large");
+        let mut s = Session::new(&ws).unwrap();
+        let small = s.call("designos_save_file", json!({"path": "small.designos"})).unwrap();
+        assert!(small.get("warnings").is_none(), "a file that opens again needs no warning: {small}");
+
+        s.max_import_bytes = fs::metadata(ws.join("small.designos")).unwrap().len();
+        let page = s.engine.doc.pages[0].0;
+        for i in 0..20 {
+            s.call("designos_create_node", json!({"parent_id": page, "kind": "rectangle", "name": format!("Card {i}")})).unwrap();
+        }
+        let saved = s.call("designos_save_file", json!({"path": "large.designos"})).unwrap();
+        let limit = std::mem::replace(&mut s.max_import_bytes, u64::MAX);
+        let exported = s.call("designos_export_fig_file", json!({"output_path": "small.fig"})).unwrap();
+        s.max_import_bytes = exported["bytes"].as_u64().unwrap() - 1;
+        let too_large = s.call("designos_export_fig_file", json!({"output_path": "large.fig"})).unwrap();
+        s.max_import_bytes = limit;
+        assert!(exported.get("warnings").is_none(), "a .fig that opens again needs no warning: {exported}");
+        assert!(too_large["warnings"][0].as_str().is_some_and(|w| w.contains("cannot open it again")), "{too_large}");
+
+        let closed = s.call("designos_close_document", json!({"path": "closed.designos", "unsaved": "save"})).unwrap();
+        for (file, reply, way_out) in [("large.designos", &saved, "designos_export_fig_file"), ("closed.designos", &closed, "DESIGN:OS Studio")] {
+            assert_eq!(reply["saved"], true, "{reply}");
+            let warning = reply["warnings"][0].as_str().unwrap_or_else(|| panic!("no warning for {file}: {reply}"));
+            assert!(warning.contains("cannot open it again") && warning.contains(way_out), "{file}: {warning}");
+            let err = s.call("designos_open_file", json!({"path": file})).unwrap_err();
+            assert_eq!(err.code, ErrorCode::FileTooLarge, "the warning told the truth about {file}: {err}");
+        }
+        let after_close = closed["warnings"][0].as_str().unwrap();
+        assert!(!after_close.contains("designos_export_fig_file"), "a closed document can no longer be exported: {after_close}");
+        let _ = fs::remove_dir_all(ws.parent().unwrap());
+    }
 
     fn temp_test_dirs(tag: &str) -> (PathBuf, PathBuf) {
         let base = std::env::temp_dir().join(format!(
