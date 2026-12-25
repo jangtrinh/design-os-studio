@@ -41,5 +41,6 @@ mod text_fill;
 mod text_style_without_meta;
 mod text_truncation_roundtrip;
 mod tools_snapshot;
+mod unloaded_pages;
 mod version;
 mod wrapped_fill_text_height;

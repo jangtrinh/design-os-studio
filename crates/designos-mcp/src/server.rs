@@ -416,11 +416,18 @@ impl Session {
 
     /// Adds unknown `designos.enabled_tools` warnings to `summary` so the agent sees them once per document.
     fn attach_enabled_tools_warnings(&self, summary: &mut Value) {
-        if self.enabled_tools_config.unknown_warnings.is_empty() {
-            return;
+        for warning in &self.enabled_tools_config.unknown_warnings {
+            Self::push_warning(summary, warning);
         }
-        if let Some(fields) = summary.as_object_mut() {
-            fields.insert("warnings".into(), json!(self.enabled_tools_config.unknown_warnings));
+    }
+
+    fn push_warning(reply: &mut Value, warning: &str) {
+        let Some(fields) = reply.as_object_mut() else { return };
+        match fields.get_mut("warnings").and_then(Value::as_array_mut) {
+            Some(list) => list.push(json!(warning)),
+            None => {
+                fields.insert("warnings".into(), json!([warning]));
+            }
         }
     }
 
@@ -911,13 +918,8 @@ impl Session {
 
     /// Adds the warning that loading the pages left in `pending_load_warning` to `reply`, once.
     fn attach_load_warning(&mut self, reply: &mut Value) {
-        let Some(warning) = self.pending_load_warning.take() else { return };
-        let Some(fields) = reply.as_object_mut() else { return };
-        match fields.get_mut("warnings").and_then(Value::as_array_mut) {
-            Some(list) => list.push(json!(warning)),
-            None => {
-                fields.insert("warnings".into(), json!([warning]));
-            }
+        if let Some(warning) = self.pending_load_warning.take() {
+            Self::push_warning(reply, &warning);
         }
     }
 
@@ -2088,7 +2090,9 @@ pub fn tools() -> Vec<Tool> {
                 "can_undo": {"type": "boolean"},
                 "can_redo": {"type": "boolean"},
                 "repaired_non_finite_numbers": {"type": "integer"},
-                "repaired_motion_tracks_dropped": {"type": "integer"}
+                "repaired_motion_tracks_dropped": {"type": "integer"},
+                "pages_not_loaded": {"type": "integer"},
+                "warnings": {"type": "array"}
             }),
             vec!["name", "pages", "node_count", "can_undo", "can_redo"],
         ),
