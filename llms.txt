@@ -21,3 +21,4 @@
 - [Prompt & CLI Cookbook](https://github.com/jangtrinh/design-os-studio/blob/main/docs/cookbook.md)
 - [Release & Packaging Guide](https://github.com/jangtrinh/design-os-studio/blob/main/docs/releasing.md)
 - [MCP Server (39 Tools)](https://github.com/jangtrinh/design-os-studio/blob/main/crates/designos-mcp/README.md)
+- [Tiếng Việt](https://jangtrinh.github.io/design-os-studio/vi/): DESIGN:OS Studio là gì, bằng tiếng Việt (mục lục, câu hỏi thường gặp, cách cài, giới hạn đã ghi trong README)
