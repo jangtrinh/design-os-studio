@@ -45,11 +45,11 @@ Native GPU-accelerated interface design studio (`wgpu` with a `tiny-skia` CPU re
 - [OPAH ONE](https://jangtrinh.github.io/design-os-drone-showcase/): Scroll-scrub product page built end to end with DESIGN:OS (343 WebP frames, exploded-view tour, DTCG-compiled tokens). Fictional product.
 - [GitHub Pages Engine](https://jangtrinh.github.io/design-os-github-page/): Author-grade GitHub Pages marketing and docs engine for builders and AI coding agents.
 - [Apple Design OS](https://jangtrinh.github.io/design-os-apple/): SwiftUI design-system library for iOS, iPadOS & macOS.
-- [Agent Teacher](https://jangtrinh.github.io/design-os-pedagogy/): Evidence-graded pedagogy library and curriculum tree runtime.
+- [Agent Teacher](https://jangtrinh.github.io/design-os-pedagogy/): Pedagogy library with open review status, teaching rehearsal and an audited Grade 1 maths course.
 - [Origami CAD](https://jangtrinh.github.io/design-os-origami/): Parametric packaging dielines, spot-color PDFs & 3D fold previews.
 - [Voice UX](https://jangtrinh.github.io/design-os-voice-ux/): Voice and conversational AI knowledge base with state machines, latency budgets and usability protocols.
 - [Code2Flow](https://jangtrinh.github.io/design-os-code2flow/): Turns a Next.js codebase into a living user-flow canvas with real screenshots, lint and diff. 100% local.
-- [Generative UI](https://jangtrinh.github.io/design-os-generative-ui/): Streaming interactive visual runtime with morphdom & WebGL.
+- [Generative UI](https://jangtrinh.github.io/design-os-generative-ui/): React library that builds screens from your approved components.
 
 ---
 
