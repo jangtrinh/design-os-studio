@@ -74,10 +74,10 @@ objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSMenu", "NSMenuItem", "NSResponder"] }
 
 # Linux only: checks the session D-Bus for an active `org.freedesktop.portal.Desktop` owner before calling `rfd`
-# (`src/io/dialog_probe.rs`). Matches the version and features `accesskit_unix` (via `eframe`) already builds, so no
-# package is added to `Cargo.lock`.
+# (`src/io/dialog_probe.rs`). `>= 5.19.2` pulls the patched `zbus` / `zvariant` releases (RUSTSEC-2026-0740,
+# RUSTSEC-2026-0724, RUSTSEC-2026-0741). Features match `accesskit_unix` (via `eframe`).
 [target.'cfg(target_os = "linux")'.dependencies]
-zbus = { version = "5.19", default-features = false, features = ["async-io"] }
+zbus = { version = "5.19.2", default-features = false, features = ["async-io"] }
 
 [build-dependencies]
 winresource = "0.1"
