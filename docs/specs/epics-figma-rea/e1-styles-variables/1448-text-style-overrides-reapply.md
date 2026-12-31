@@ -87,7 +87,7 @@ Record the results in `plans/reports/re-figma-<date>-text-style-overrides.md`. R
 - **AC-7** `.fig` import of a Figma fixture with an overridden linked text gives a non-empty set and the link. Export, then reimport, gives the same set.
 - **AC-8** Fill-only and alignment-only edits leave the set empty (#1432 helper).
 - **AC-9** The 1440 capture shows the override mark and the Reapply item. The Zero Fake UI gate passes.
-- **AC-10** Performance: loading the VSF-sized benchmark adds no measurable time. Report a measured number with its citation, or SKIPPED with the reason.
+- **AC-10** Performance: loading the client-sized benchmark adds no measurable time. Report a measured number with its citation, or SKIPPED with the reason.
 
 ## 7. Test steps
 

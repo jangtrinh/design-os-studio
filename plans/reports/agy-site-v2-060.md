@@ -1871,7 +1871,7 @@ docs/assets/tenant/scrub-section.js                | 294 ++++++++++
  ...check-designs-scan-whole-pages-incrementally.md |   117 +
  ...designs-figma-rule-set-thresholds-and-ignore.md |   185 +
  ...9-read-only-component-playground-in-dev-mode.md |   126 +
- ...rify-vsf-pcp-slot-data-and-synthetic-fixture.md |   150 +
+ ...rify-enterprise-client-slot-data-and-synthetic-fixture.md |   150 +
  ...2-slot-authoring-ui-create-slot-and-settings.md |   188 +
  ...-slot-content-in-instances-without-detaching.md |   150 +
  ...mport-global-clone-budget-and-review-backlog.md |   108 +

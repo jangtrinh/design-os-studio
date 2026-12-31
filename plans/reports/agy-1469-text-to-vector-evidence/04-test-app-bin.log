@@ -830,7 +830,7 @@ test canvas::vector::tests::scale_handles_lie_outside_the_box_and_clear_of_its_p
 test canvas::vector::tests::several_selected_vertices_move_together ... ok
 test canvas::vector::tests::shift_and_command_clicks_on_a_selected_corner_point_still_edit_that_point ... ok
 test canvas::textsession::tests::toggling_bold_back_on_needs_no_second_load ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::vector::tests::shift_snaps_handles_to_45_degrees ... ok
 test canvas::vector::tests::simplify_removes_nodes_in_one_step ... ok
 test canvas::vector::tests::the_bend_tool_pulls_handles_out_of_a_vertex_and_a_click_removes_them ... ok

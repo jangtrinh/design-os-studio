@@ -1164,7 +1164,7 @@ test canvas::textsession::tests::ctrl_b_fetches_the_bold_face_after_the_regular_
 test canvas::textsession::tests::typing_in_a_face_the_text_already_uses_requests_nothing ... ok
 test canvas::textsession::tests::typography_edit_detaches_a_linked_text_style_in_the_same_undo_step ... ok
 test canvas::textsession::tests::the_inspector_weight_moves_the_wght_axis_in_a_session ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::textsession::tests::typography_edit_detaches_a_linked_text_style_in_an_active_text_session ... ok
 test canvas::textsession::tests::the_inspector_weight_moves_the_wght_axis_on_a_selected_layer ... ok
 test canvas::textsession::tests::typing_right_to_left_text_keeps_the_caret_after_the_new_letters ... ok

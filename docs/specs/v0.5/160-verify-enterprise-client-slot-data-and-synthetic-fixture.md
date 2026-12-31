@@ -1,8 +1,8 @@
-# #160 Verify the owner's VSF - PCP.fig carries slot data and derive a synthetic slot fixture
+# #160 Verify the owner's enterprise-client.fig carries slot data and derive a synthetic slot fixture
 
 - Issue: https://github.com/jangtrinh/design-os-studio/issues/160 (task E3-15, epic #16, S / P1)
 - Spec base: `main` at `767acf9` (2026-10-18).
-- Open PR: #495 (`task/160-verify-vsf-pcp-slots-fixture`). Release review asked for changes (one MAJOR, one MINOR). On 2026-10-18 the owner ruled that the release session fixes this PR itself; other workers must not push to it.
+- Open PR: #495 (`task/160-verify-enterprise-client-slots-fixture`). Release review asked for changes (one MAJOR, one MINOR). On 2026-10-18 the owner ruled that the release session fixes this PR itself; other workers must not push to it.
 - Hot files: none in production code. The test lives in `crates/designos-fig/tests/fig_slots.rs`.
 
 ## 1. Summary and user story
@@ -28,12 +28,12 @@ As the maintainer of the slot import and export, I need to know whether the owne
   | `slotContentIdValue` assignments | 0 |
   | `INSTANCE_SWAP` defs with a non-empty `preferredValues` | 15 |
 
-- FACT: `/Users/jang/Downloads/VSF - PCP.fig` on this machine is 124,453,334 bytes, the same size as the file measured above. It is a ZIP whose first entry is `canvas.fig` (header `PK\x03\x04`, name `canvas.fig`). I did not decode it again for this spec.
+- FACT: `/Users/jang/Downloads/enterprise-client.fig` on this machine is 124,453,334 bytes, the same size as the file measured above. It is a ZIP whose first entry is `canvas.fig` (header `PK\x03\x04`, name `canvas.fig`). I did not decode it again for this spec.
 - FACT, from PR #495 review: the test asserts only the schema tags and `total_nodes > 0`, so it passes whatever the slot counts are. It decodes with `decode_message`, which keeps multi-gigabyte heavy fields; `kiwi.rs:391` documents those, and the import path drops them.
 
 ## 3. Behaviour rules
 
-1. The scan reads the file only when it exists at `$HOME/Downloads/VSF - PCP.fig`, or at the path in `DESIGNOS_SLOT_REFERENCE`. When the file is absent the test returns early and prints `skipped: reference file absent`. CI never has the file.
+1. The scan reads the file only when it exists at `$HOME/Downloads/enterprise-client.fig`, or at the path in `DESIGNOS_SLOT_REFERENCE`. When the file is absent the test returns early and prints `skipped: reference file absent`. CI never has the file.
 2. Decode with `Schema::decode_message_for_import` (skip-heavy), never with `decode_message`.
 3. Count these over every `nodeChanges` record and over every nested `symbolData.symbolOverrides[]` and `derivedSymbolData[]` entry:
    - `isSlot == true`;
@@ -119,7 +119,7 @@ None.
 
 ## 10. Test plan
 
-- `vsf_pcp_slot_scan_reports_literal_counts_when_present` (rule 4). Expected on the 124,453,334-byte file: `is_slot 0, is_slot_content 0, slot_defs 0, slot_configs 0, slot_content_refs 0, slot_content_assignments 0, slot_content_def_values 0, json_serialized 0, swap_defs_with_preferred 15, total_nodes 153220`.
+- `large_client_slot_scan_reports_literal_counts_when_present` (rule 4). Expected on the 124,453,334-byte file: `is_slot 0, is_slot_content 0, slot_defs 0, slot_configs 0, slot_content_refs 0, slot_content_assignments 0, slot_content_def_values 0, json_serialized 0, swap_defs_with_preferred 15, total_nodes 153220`.
   - Fails before the change: yes. The current test asserts no counts, so it is green on any file.
 - `synthetic_real_numbered_slot_fixture_decodes_with_figma_field_ids`: build the rule 6 fixture with `figma_real_slot_schema()`, decode it, and assert:
   - `type == 7`;
@@ -142,7 +142,7 @@ No `CLAUDE.md` §4 invariant applies, since no app or GPU code changes. Test bud
 ## 13. Owner rulings that apply
 
 - R2.6 / D-E3-1 (`plans/261017-epics-full-scope/owner-decisions-and-cross-check.md` round 2, item 6):
-  - `VSF - PCP.fig` is the slot reference;
+  - `enterprise-client.fig` is the slot reference;
   - verify it first;
   - if it has no slots, report to the owner;
   - never commit it.

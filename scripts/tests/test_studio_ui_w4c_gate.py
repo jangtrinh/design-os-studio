@@ -17,13 +17,14 @@ import studio_ui_gate_screen_data as gd  # noqa: E402
 from evidence import screen_caps as caps  # noqa: E402
 from evidence import screen_masks as masks  # noqa: E402
 from evidence.capture_dirs import captures_dir  # noqa: E402
+from private_ban_tokens import banned_words  # noqa: E402
 
 CAPTURES = captures_dir(json.loads((HERE.parent / "studio_ui_file/evidence/crops.json").read_text())["captures"], None)
 STATES = sorted(s["state"] for s in screens.discover() if s["module"].startswith("w4c_"))
 TABLES = gd.load()
 CHROME = ("tab_bar", "rail", "left_panel", "right_panel")
 NAMES = {"tab_bar": "tab bar", "rail": "rail", "left_panel": "left panel", "right_panel": "right panel"}
-DENY = ("untitled", "vsf", "pcp", "olivia", "❖", "_primitives", "color modes", "display 2xl", "dashboards", "swatch base", "logomark", "press logo", "company logo", "screen mockups")
+DENY = banned_words("untitled", "olivia", "❖", "_primitives", "color modes", "display 2xl", "dashboards", "swatch base", "logomark", "press logo", "company logo", "screen mockups")
 
 
 def layout(state):

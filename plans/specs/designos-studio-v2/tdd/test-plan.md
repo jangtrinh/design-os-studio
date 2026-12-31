@@ -71,7 +71,7 @@ Tài liệu này ánh xạ toàn bộ **46 kịch bản nghiệm thu (`SCN-01-01
 1. **Red → Green → Refactor**: Mọi hành vi mới trong `ui-contract.md` phải được khai báo `SCN-xx-yy` trước khi viết mã giao diện và kiểm chứng bằng `cargo test`.
 2. **Chụp ảnh bằng chứng ngầm & Kiểm tra Cập nhật / Parity (Zero Focus Stealing)**:
    ```bash
-   cargo run --release -p designos-app -- "/Users/jangtrinh/Downloads/VSF - PCP.fig" --screenshot /tmp/designos_s01_canvas.png
+   cargo run --release -p designos-app -- "/Users/jangtrinh/Downloads/enterprise-client.fig" --screenshot /tmp/designos_s01_canvas.png
    cargo run --release -p designos-app -- --panel specs --screenshot /tmp/designos_s02_specs.png
    cargo run --release -p designos-app -- --panel terminal --screenshot /tmp/designos_s03_terminal.png
    cargo run --release -p designos-app -- --parity-report

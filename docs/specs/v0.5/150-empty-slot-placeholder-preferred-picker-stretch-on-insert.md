@@ -93,7 +93,7 @@ impl App { pub fn insert_instance_into_slot(&mut self, comp: NodeId, slot: NodeI
 
 ## 8. Edge cases
 
-1. On a 723k-record page (the VSF-scale benchmark), an empty slot at depth 4 (Section → Frame → Instance → Slot) shows the placeholder and its `+` works (MAJOR 3).
+1. On a 723k-record page (the client-scale benchmark), an empty slot at depth 4 (Section → Frame → Instance → Slot) shows the placeholder and its `+` works (MAJOR 3).
 2. An instance with `display_by_default == Some(false)` hides the placeholder until it is selected.
 3. A vertical auto-layout slot 320 wide, padding 16, with stretch on. An inserted Icon 24×24 Fixed becomes width Fill, so the inner width is 288; its height stays 24.
 4. A horizontal slot with stretch on: height Fill, width kept.

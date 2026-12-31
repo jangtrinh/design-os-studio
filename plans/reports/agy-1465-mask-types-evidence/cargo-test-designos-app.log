@@ -646,7 +646,7 @@ test canvas::draw::tests::in_progress_set_and_clear_do_not_bump_tile_view_rev_an
 test canvas::draw::tests::in_progress_undo_does_not_touch_flag ... ok
 test canvas::draw::tests::large_page_label_rects_hit_marquee_and_snap_under_5ms ... ok
 test canvas::draw::tests::the_nearest_centre_wins_when_pills_overlap ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::gpu::tests::a_canvas_not_drawn_by_the_gpu_is_always_at_rest ... ok
 test canvas::gpu::tests::changed_view_compiles_interactively ... ok
 test canvas::gpu::tests::deferred_geometry_after_a_refine_asks_for_another_frame ... ok

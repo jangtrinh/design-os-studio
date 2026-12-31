@@ -464,7 +464,7 @@ test an_instance_key_is_not_written_onto_a_component_that_does_not_own_it ... ok
 test slot_scan_counts_only_the_exact_key ... ok
 test raw_numeric_slot_entries_are_rejected_and_do_not_bind_unrelated_nodes ... ok
 test a_node_slot_content_id_without_a_property_assignment_stays_the_nodes_own_field_through_fig ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test unknown_slot_prop_config_keys_are_preserved_in_native_format ... ok
 test exported_fig_uses_figmas_real_kiwi_numbering_for_component_prop_type_and_node_change_tags ... ok
 test an_instance_key_never_replaces_the_key_its_component_already_has ... ok

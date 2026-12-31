@@ -261,5 +261,7 @@ notes = "Owner ruling 2026-10-18: the eval never uses client files; only open ki
 consumers = []
 
 [ban]
-patterns = ['(?i)\bvsf\b', '(?i)\bpcp\b', '(?i)untitled ui', '^/Users/', '^/home/', '^[A-Za-z]:\\Users\\']
+patterns = ['(?i)\bacmecorp\b', '(?i)untitled ui', '^/Users/', '^/home/', '^[A-Za-z]:\\Users\\']
 ```
+Names that must not be written in this repository are added at run time: `DESIGNOS_PRIVATE_BAN_TOKENS`, or the untracked file `.private-ban-tokens` at the repository root (words separated by commas or spaces).
+

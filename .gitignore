@@ -9,6 +9,9 @@
 # Figma UI captures: local pixel references only, not redistributed
 /reference/screens/
 
+# Extra banned names for the content gates (scripts/private_ban_tokens.py): local only
+/.private-ban-tokens
+
 # Private design files used for local import checks: never committed
 /reference/*.fig
 

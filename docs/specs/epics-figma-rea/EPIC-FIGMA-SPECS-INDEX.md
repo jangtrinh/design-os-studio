@@ -61,7 +61,7 @@ Whenever an autonomous coding agent (Claude Code, Codex, Antigravity, Grok, or O
 ```mermaid
 flowchart TD
     Step1["1. Lookup Epic #N in Section 1<br/>Open Linked Implementation Spec(s)"] --> Step2["2. Check Section 3 Invariants & Queue<br/>Verify Hot-File Status Before Worktree Branching"]
-    Step2 --> Step3["3. Implement with the Spec as Reference<br/>Run Spec Acceptance Gate Commands (--skip vsf_pcp)<br/>Verify CPU vs GPU Parity<br/>Clean Up Worktree & Target Dirs on Merge"]
+    Step2 --> Step3["3. Implement with the Spec as Reference<br/>Run Spec Acceptance Gate Commands (--skip large_client)<br/>Verify CPU vs GPU Parity<br/>Clean Up Worktree & Target Dirs on Merge"]
 ```
 
 ### The 3-Step Execution Workflow
@@ -76,7 +76,7 @@ flowchart TD
 3. **Implement with the spec as reference (zero guessing):**
    - Read the spec's review status and its corrections first; check every symbol against main. Code on main, the CHANGELOG and owner rulings win over the spec.
    - Consult the linked clean-room REA Dossier in [Section 2](#section-2-clean-room-figma-126117-rea-evidence-dossiers-inventory) if verifying raw Kiwi wire IDs, binary chunk offsets, or UI localization keys.
-   - Run the spec's machine-checkable acceptance commands. When testing `designos-fig`, always pass `-- --skip vsf_pcp` unless executing the single-process locked kit gate.
+   - Run the spec's machine-checkable acceptance commands. When testing `designos-fig`, always pass `-- --skip large_client` unless executing the single-process locked kit gate.
    - Verify CPU (`tiny-skia`) vs `--gpu` (`wgpu`) parity where applicable.
    - **Immediately cleanup on completion**: Delete the finished git worktree (`git worktree remove --force <path> && git worktree prune`) and remove its temporary target directory (`rm -rf <target_dir>`).
 
@@ -224,12 +224,12 @@ Every coding agent must uphold these 4 performance and stability invariants. Any
 
 ### 3. Mandatory Test & Worktree Cleanup Gates
 
-1. **Skip VSF-PCP in Standard Test Runs:**
-   - When running cargo tests on `designos-fig`, **always** pass `-- --skip vsf_pcp`:
+1. **Skip the client benchmark in Standard Test Runs:**
+   - When running cargo tests on `designos-fig`, **always** pass `-- --skip large_client`:
      ```bash
-     cargo test -p designos-fig -- --skip vsf_pcp
+     cargo test -p designos-fig -- --skip large_client
      ```
-   - The 723k-node VSF-PCP benchmark requires dedicated heap budgeting and is reserved strictly for locked single-process release gates.
+   - The 723k-node enterprise client benchmark requires dedicated heap budgeting and is reserved strictly for locked single-process release gates.
 2. **Mandatory Worktree Cleanup:**
    - Immediately after completing work in a git worktree or finishing a PR:
      ```bash
@@ -262,7 +262,7 @@ flowchart LR
 |:---|:---|:---|:---|
 | **Gemini 4 Carbon**<br>*(Session Coordinator & Lead Architect)*<br>`Model: "inherit"` *(reserved)* | **All 24 Epics**<br>(Architecture, Orchestration, Verification) | • Author self-contained implementation specs with machine-checkable acceptance tests.<br>• Plan disjoint worktree slices and arbitrate the Hot-File Queue order.<br>• Perform independent adversarial verification of PR diffs, binary hashes, and render outputs before merge. | ❌ Writing bulk boilerplate code.<br>❌ Generating massive enum tables from schema.<br>❌ Running repetitive `cargo test` polling loops.<br>❌ Mechanical docs formatting. |
 | **Gemini 4 Argon**<br>*(Bounded-Judgment Engine Specialist)*<br>`Model: "pro"` | **`E1`, `E2`, `E4`, `E5`, `E9`, `E10`, `E11`, `E13`, `E20`, `E21`, `Bugs C1–C3`**<br>(Complex Algorithms, Solvers, Shaders, Sync CRDT) | • `E1` Extended collection recursive inheritance & Display P3 Little-CMS matrix math.<br>• `E2` Grid 2.0 unbounded track 2-pass solver & space-between child clamping.<br>• `E4` `i_overlay` planar graph polygon extraction & variable-width brush curve tessellation.<br>• `E5` WGSL progressive blur & Snell refraction glass shaders.<br>• `E9` Orthogonal A* connector routing & tree auto-layout.<br>• `E10` `O(1)` FNV-1a subtree-pruned Rayon 3-way diff & merge driver.<br>• `E11` Smart Animate hierarchical matching & Variable Expression VM.<br>• `E13` Breakpoint delta cascade engine & `oxc` TSX sandboxing.<br>• `E20` `EvictingMmapReader` & macOS AppKit terminate signal safety.<br>• `E21` HLC property LWW registers, Base-94 `FractionalPos`, isolated per-user Undo, & `iroh` QUIC P2P sync.<br>• `open-bugs-rea/` multi-hop `guidPath`, `overrideStashV2`, connected glyph stroke splitting, & Display P3 Metal swapchain.<br>• Read-only cross-review of critical engine diffs. | ❌ Mechanical Kiwi tag additions.<br>❌ Copy-pasting 33 annotation enum strings.<br>❌ CLI flag parsing boilerplate.<br>❌ Markdown table transcription. |
-| **Gemini 3.8 Flash**<br>*(Cost-Optimal Fast Implementation Worker)*<br>`Model: "flash"` | **`E1`, `E3`, `E6`, `E7`, `E8`, `E12`, `E14`..`E19`**<br>(Mechanical Plumbing, Tests, CLI, MCP) | • Mechanical struct/enum additions directly from Kiwi schema tables (e.g. `AnnotationPropertyType` 0..32, `StyleType`, `ExportSettings`).<br>• Unit test vector generation from spec tables.<br>• Dev Mode CSS/Tailwind/SwiftUI/Compose property formatting.<br>• MCP tool declarations & JSON-RPC parameter validation.<br>• CLI argument parsing (`clap`) and flag plumbing.<br>• Running `cargo test -- --skip vsf_pcp`, `cargo clippy`, and `cargo fmt` gates. | ❌ Inventing ungrounded layout or shader algorithms.<br>❌ Guessing undocumented Figma behavioral edge cases.<br>❌ Architectural refactoring without a signed spec. |
+| **Gemini 3.8 Flash**<br>*(Cost-Optimal Fast Implementation Worker)*<br>`Model: "flash"` | **`E1`, `E3`, `E6`, `E7`, `E8`, `E12`, `E14`..`E19`**<br>(Mechanical Plumbing, Tests, CLI, MCP) | • Mechanical struct/enum additions directly from Kiwi schema tables (e.g. `AnnotationPropertyType` 0..32, `StyleType`, `ExportSettings`).<br>• Unit test vector generation from spec tables.<br>• Dev Mode CSS/Tailwind/SwiftUI/Compose property formatting.<br>• MCP tool declarations & JSON-RPC parameter validation.<br>• CLI argument parsing (`clap`) and flag plumbing.<br>• Running `cargo test -- --skip large_client`, `cargo clippy`, and `cargo fmt` gates. | ❌ Inventing ungrounded layout or shader algorithms.<br>❌ Guessing undocumented Figma behavioral edge cases.<br>❌ Architectural refactoring without a signed spec. |
 
 ---
 
@@ -286,8 +286,8 @@ cargo test -p designos-gpu
 # 4. MCP Automation & Tool Tests
 cargo test -p designos-mcp
 
-# 5. Figma Wire Round-Trip & Kiwi Tests (Always skip VSF-PCP)
-cargo test -p designos-fig -- --skip vsf_pcp
+# 5. Figma Wire Round-Trip & Kiwi Tests (Always skip the client benchmark)
+cargo test -p designos-fig -- --skip large_client
 
 # 6. Full Desktop Release Build Verification
 cargo build --release -p designos-app -p designos-mcp

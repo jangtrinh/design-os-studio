@@ -1403,7 +1403,7 @@ test io::file_dialog_flow_tests::export_selection_cancel_is_silent_and_writes_no
 test io::file_dialog_flow_tests::export_selection_without_a_dialog_or_a_fallback_folder_still_says_so ... ok
 test io::fallback_save::tests::taken_names_get_a_number_before_the_extension ... ok
 test io::file_dialog_flow_tests::export_selection_fallback_keeps_a_layer_name_inside_the_folder ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test io::file_dialog_flow_tests::export_selection_writes_to_the_path_the_dialog_picked ... ok
 test io::file_dialog_flow_tests::export_selection_fallback_saves_a_layer_with_a_very_long_name ... ok
 test io::file_dialog_flow_tests::export_selection_without_a_dialog_says_so_and_saves_to_the_fallback_folder ... ok

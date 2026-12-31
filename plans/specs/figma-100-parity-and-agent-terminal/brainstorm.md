@@ -13,7 +13,7 @@
    - Real POSIX/cross-platform PTY (`portable-pty` + `vt100`) running `$SHELL -l`, `claude`, `codex`, `grok`, and `designos` with full ANSI/24-bit TrueColor, alternate screen buffer, and automatic `$DESIGNOS_BIN` / `$DESIGNOS_FILE` injection.
    - **Bidirectional Canvas <-> Terminal Bridge**: 1-click **Send Selection & Pin-Comments to Terminal** (`stdin` injection) and 1-click **Apply Agent Spec Output to Canvas** (`stdout` JSON `NodeSpec` detector + `<500ms` disk hot-reload).
 3. **In-Canvas `Cmd+K` Agent Bar & Live Design Gate (`crates/designos-app/src/cmdk.rs`)**:
-   - Floating `Cmd+K` bar on the Canvas for natural-language EaseUI screen/component synthesis and live VSF/EaseUI Design Gate auditing (4px spacing grid, `>=32px` tap targets, token binding, readability) with 1-click Auto-Fix.
+   - Floating `Cmd+K` bar on the Canvas for natural-language EaseUI screen/component synthesis and live EaseUI Design Gate auditing (4px spacing grid, `>=32px` tap targets, token binding, readability) with 1-click Auto-Fix.
 
 ## MoSCoW Prioritization
 - **MUST**: Native PTY Terminal (`claude`, `codex`, `grok`, `$SHELL`) + Canvas/Spec bridge.

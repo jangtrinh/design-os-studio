@@ -1134,7 +1134,7 @@ test check_designs::tests::libraries::two_libraries_with_same_value_are_ambiguou
 test cli_resolve::tests::hermetic_mode_refuses_background_redirect_and_unexpanded_vars ... ok
 test cli_resolve::tests::hermetic_mode_refuses_compound_or_unknown_commands ... ok
 test cli_resolve::tests::hermetic_codex_expansion_uses_tab_env_not_parent_env ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test cli_resolve::tests::hermetic_mode_is_denied_without_every_requirement ... ok
 test cli_resolve::tests::hermetic_mode_refuses_symlink_outside_stub_dir ... ok
 test cli_resolve::tests::hermetic_mode_writes_the_acknowledgement ... ok

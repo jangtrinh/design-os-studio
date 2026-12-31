@@ -126,7 +126,7 @@ test agent_turn_ledger::tests::summary_lists_changed_layers_and_selects_on_click
 test agent_turn_ledger::tests::select_layer_action_does_not_mark_canvas_dirty ... ok
 test shell::tests::agent_picker_return::arrows_move_focus_between_selectable_rows_and_wrap ... ok
 test agent_composer::tests::a_send_without_skills_selected_records_no_run_until_a_skill_is_chosen ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test shell::tests::agents_panel_only::cmd_k_send_selection_opens_the_agents_panel_and_never_a_dock ... ok
 test shell::tests::check_designs::clicking_a_row_selects_its_layer_without_changing_the_list ... ok
 test shell::tests::board::facilitator_timer_hud_stays_usable_over_a_selection_bar_pinned_to_the_bottom ... ok

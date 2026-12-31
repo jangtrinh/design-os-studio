@@ -532,7 +532,7 @@ test the_slot_scan_finds_every_slot_record_a_fig_export_writes ... ok
 test preferred_component_survives_import_export_import_when_an_instance_repeats_its_key ... ok
 test only_the_slot_fields_the_file_wrote_come_back ... ok
 test real_preferred_values_object_round_trips_for_slot_and_instance_swap_and_keeps_legacy_guid_list ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 
 test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.83s
 

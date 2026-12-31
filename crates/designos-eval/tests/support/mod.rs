@@ -68,7 +68,7 @@ review = "rejected"
 use = "excluded"
 
 [ban]
-patterns = ['(?i)\bvsf\b', '(?i)\bpcp\b', '^/Users/']
+patterns = ['(?i)\bacmecorp\b', '^/Users/']
 ```
 "#;
     fs::write(docs.join("eval-licences.md"), register).unwrap();

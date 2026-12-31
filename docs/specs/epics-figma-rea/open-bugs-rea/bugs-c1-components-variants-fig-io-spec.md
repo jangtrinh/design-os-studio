@@ -530,11 +530,11 @@ cargo test -p designos-doc test_overridden_text_box_resize
 cargo test -p designos-doc test_noop_main_sync_stability
 
 # 2. Verify .fig Kiwi I/O, multi-hop guidPath & container sniffing
-# (Always append `-- --skip vsf_pcp` to skip the 1.05M-node enterprise fixture!)
-cargo test -p designos-fig test_multihop_guid_path_reopen -- --skip vsf_pcp
-cargo test -p designos-fig test_variable_collection_publishable -- --skip vsf_pcp
-cargo test -p designos-fig test_figjam_board_kind -- --skip vsf_pcp
-cargo test -p designos-fig test_hyperlink_style_override_entry -- --skip vsf_pcp
+# (Always append `-- --skip large_client` to skip the 1.05M-node enterprise fixture!)
+cargo test -p designos-fig test_multihop_guid_path_reopen -- --skip large_client
+cargo test -p designos-fig test_variable_collection_publishable -- --skip large_client
+cargo test -p designos-fig test_figjam_board_kind -- --skip large_client
+cargo test -p designos-fig test_hyperlink_style_override_entry -- --skip large_client
 
 # 3. Verify shadow export bounds
 cargo test -p designos-export test_context_menu_shadow_bounds

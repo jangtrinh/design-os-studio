@@ -5,7 +5,7 @@ title: "Stage 8 Design System & Token Mapping — Figma UI3, product:os Operate,
 status: Verified
 updated: 2026-10-15
 owner_role: Developer
-design_system: "figma-ui3-dark + pcp-dark-operate-v2 + phosphor-icons-core"
+design_system: "figma-ui3-dark + client-dark-operate-v2 + phosphor-icons-core"
 trace:
   decisions: [D2, D6, D9, D10, D14, D15, D17]
   us: [US-02, US-04, US-05, US-06, US-08, US-09, US-10, US-11, US-12, US-13, US-14]
@@ -13,7 +13,7 @@ trace:
 
 Tài liệu này quy định bảng ánh xạ Design Tokens và Hệ thống Biểu tượng Phosphor Icons chính thức giữa 3 hệ thống bề mặt trong **`design`:os studio**:
 1. **Figma UI3 Dark Mode (`com.figma.Desktop` `126.9.13`)**: Áp dụng cho toàn bộ trình soạn thảo Canvas (`S01`), Home File Manager (`S04`), Type Settings & Zoom Menu (`S05`), Bottom Actions `Cmd+K` (`S06`), Dev Mode (`S07`), Color/Variables Picker (`S08`), Auto-Update & Figma Schema Watchdog (`S09`), Multi-Tab Project Strip (`S10`), Figma AI Agent Hub (`S11`) và `Agents` Left Side Panel (`S13`).
-2. **`product-os-spec-driven` Operate Dark (`pcp-dark-operate-v2`)**: Áp dụng riêng cho bề mặt **Spec Driven v2 Reader (`S02`)** và **5-Pillar Figma Parity Scorecard (`S12`)** theo đúng quy tắc tách theme bộ đọc của `SPEC.md §10` và quyết định `D2`, `D14`.
+2. **`product-os-spec-driven` Operate Dark (`client-dark-operate-v2`)**: Áp dụng riêng cho bề mặt **Spec Driven v2 Reader (`S02`)** và **5-Pillar Figma Parity Scorecard (`S12`)** theo đúng quy tắc tách theme bộ đọc của `SPEC.md §10` và quyết định `D2`, `D14`.
 3. **Unified Phosphor Icons System (`https://phosphoricons.com/` · `@phosphor-icons/core` · `DIR-19` · `D17`)**: Áp dụng thống nhất trên toàn bộ 13 màn hình `S01..S13` thông qua `crates/designos-app/src/icons.rs` và `crates/designos-app/assets/icons/phosphor/*.svg`.
 
 ---

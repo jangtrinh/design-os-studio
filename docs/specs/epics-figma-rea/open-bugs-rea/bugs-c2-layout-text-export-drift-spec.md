@@ -278,7 +278,7 @@ pub(crate) fn fix_tilted_input(tf: &Affine, input: &mut ChildIn) {
 ### 1.6 Issue `#997` — Nested Group / Frame `x/y` Drift & `fit_group`
 
 #### Problem Statement & REA Evidence
-On imported documents (Untitled UI "❖ Landing pages" and VSF - PCP "V-Builder"), vector icons and sublayers in groups shifted position (e.g. plus icon at $y = 4$ shifted to $y = -4$, VSF Check icon at $(8, 8)$ shifted to $(0, 0)$).
+On imported documents (Untitled UI "❖ Landing pages" and the enterprise client file, client page A), vector icons and sublayers in groups shifted position (e.g. plus icon at $y = 4$ shifted to $y = -4$, client Check icon at $(8, 8)$ shifted to $(0, 0)$).
 
 #### Root Causes Identified on `origin/main`
 1. **Large Document Recursion Pruning Discrepancy:** In `crates/designos-app/src/layout.rs:32-48`, `let large_doc = doc.nodes.len() > 5_000;` skipped recursing into `Fixed` or `Fill` children. Headless `relayout_subtree` (`layout_apply.rs:104-118`) traversed all descendants unconditionally.
@@ -665,7 +665,7 @@ In Studio, `wgpu` default swapchains use `TextureFormat::Bgra8UnormSrgb` without
 | `#1942` / `#1920` (X) | `designos-doc` | `cargo test -p designos-doc --lib layout_solver` | `test_cross_in_frame_clamped_hugging_centers_in_frame_box` passes |
 | `#1942` / `#1920` (W) | `designos-doc` | `cargo test -p designos-doc --lib layout_solver` | `test_wrap_block_counter_align_slack` passes |
 | `#1942` / `#1920` (S1) | `designos-doc` | `cargo test -p designos-doc --lib layout_solver` | `test_space_between_single_child_v0_centers_and_v1_starts` passes |
-| `#1885` | `designos-doc`, `designos-fig` | `cargo test -p designos-fig --test wrap_counter_gap_import -- --skip vsf_pcp` | Dynamic `counter_spacing` coupling to `item_spacing` passes |
+| `#1885` | `designos-doc`, `designos-fig` | `cargo test -p designos-fig --test wrap_counter_gap_import -- --skip large_client` | Dynamic `counter_spacing` coupling to `item_spacing` passes |
 | `#1895` | `designos-doc` | `cargo test -p designos-doc --lib layout_rotated` | Pre-rotation clamping on tilted children passes |
 | `#997` | `designos-app` | `cargo test -p designos-app --lib layout` | Subtree recursion and non-destructive `fit_group` tests pass |
 | `#519` | `designos-render` | `cargo test -p designos-render --lib text` | Monospace trailing space preservation and `Wrap::None` pass |

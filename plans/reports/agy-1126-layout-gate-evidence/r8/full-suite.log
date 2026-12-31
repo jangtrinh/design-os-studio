@@ -2776,7 +2776,7 @@ test cmdk::tests::synthesize_spec_from_prompt_produces_rich_easeui_subtrees ... 
 test comments::settings::tests::a_v060_settings_file_still_loads_after_the_dock_was_removed ... ok
 test comments::settings::tests::broken_settings_file_is_ignored ... ok
 test comments::settings::tests::os_user_is_never_empty ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test comments::tests::each_undo_reverts_exactly_one_edit ... ok
 test comments::tests::every_change_is_one_undo_step ... ok
 test comments::tests::goto_switches_page_and_centres_the_pin ... ok

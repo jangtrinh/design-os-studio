@@ -832,7 +832,7 @@ test canvas::textsession::tests::ctrl_b_fetches_the_bold_face_after_the_regular_
 test canvas::textsession::tests::the_inspector_weight_moves_the_wght_axis_in_a_session ... ok
 test canvas::textsession::tests::typing_in_a_face_the_text_already_uses_requests_nothing ... ok
 test agent_session_files::inner_link_race_tests::no_byte_lands_in_the_target_of_a_link_swapped_in_while_studio_rewrites_the_session_files ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::textsession::tests::typography_edit_detaches_a_linked_text_style_in_the_same_undo_step ... ok
 test canvas::textsession::tests::typography_edit_detaches_a_linked_text_style_in_an_active_text_session ... ok
 test canvas::tools::tests::arrow_tool_is_in_no_toolbar_group ... ok

@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import os
 import pathlib
 import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import check_eval_licences as cel  # noqa: E402
@@ -80,7 +82,7 @@ class TestCheckEvalLicences(unittest.TestCase):
         s3 = self.root / "crates" / "designos-eval" / "suites" / "s3"
         s3.mkdir(parents=True, exist_ok=True)
         (s3 / "tasks.toml").write_text(
-            '[[task]]\nid = "s3-1"\nsource = "shadcn-ui"\npath = "fixtures/VSF - PCP.fig"\n',
+            '[[task]]\nid = "s3-1"\nsource = "shadcn-ui"\npath = "fixtures/acmecorp.fig"\n',
             encoding="utf-8",
         )
         code, findings = cel.check_repo(self.root)
@@ -106,18 +108,31 @@ class TestCheckEvalLicences(unittest.TestCase):
         self.assertEqual(code_win, 1)
         self.assertTrue(any(f.startswith("client-file-ban:") for f in findings_win), findings_win)
 
-    def test_word_containing_pcp_passes(self) -> None:
+    def test_word_containing_acmecorp_passes(self) -> None:
         s1 = self.root / "crates" / "designos-eval" / "suites" / "s1" / "specs"
         s1.mkdir(parents=True, exist_ok=True)
-        (s1 / "pcpx.md").write_text("# Clean spec\nPath: specs/pcpx.md\n", encoding="utf-8")
+        (s1 / "acmecorpx.md").write_text("# Clean spec\nPath: specs/acmecorpx.md\n", encoding="utf-8")
         code, findings = cel.check_repo(self.root)
         self.assertEqual(code, 0, findings)
 
-    def test_hyphenated_pcp_token_fails(self) -> None:
+    def test_hyphenated_acmecorp_token_fails(self) -> None:
         s1 = self.root / "crates" / "designos-eval" / "suites" / "s1" / "specs"
         s1.mkdir(parents=True, exist_ok=True)
-        (s1 / "pcp-free.md").write_text("# Spec\n", encoding="utf-8")
+        (s1 / "acmecorp-free.md").write_text("# Spec\n", encoding="utf-8")
         code, findings = cel.check_repo(self.root)
+        self.assertEqual(code, 1)
+        self.assertTrue(any(f.startswith("client-file-ban:") for f in findings), findings)
+
+    def test_private_tokens_from_file_and_environment_fail(self) -> None:
+        self._write_task("Open the Quokka notes and the Zebrafish kit.\n", "notes.md")
+        self.assertEqual(cel.check_repo(self.root)[0], 0)
+        (self.root / ".private-ban-tokens").write_text("quokka\n", encoding="utf-8")
+        code, findings = cel.check_repo(self.root)
+        self.assertEqual(code, 1)
+        self.assertTrue(any(f.startswith("client-file-ban:") for f in findings), findings)
+        (self.root / ".private-ban-tokens").unlink()
+        with mock.patch.dict(os.environ, {"DESIGNOS_PRIVATE_BAN_TOKENS": "zebrafish"}):
+            code, findings = cel.check_repo(self.root)
         self.assertEqual(code, 1)
         self.assertTrue(any(f.startswith("client-file-ban:") for f in findings), findings)
 
@@ -166,8 +181,8 @@ class TestCheckEvalLicences(unittest.TestCase):
 
     def test_unquoted_client_path_in_toml_and_markdown_fails(self) -> None:
         for name, body in (
-            ("tasks.toml", '[[task]]\nid = "s3-1"\nsource = "shadcn-ui"\n# path: fixtures/VSF - PCP.fig\n'),
-            ("notes.md", "Open fixtures/VSF - PCP.fig and compare.\n"),
+            ("tasks.toml", '[[task]]\nid = "s3-1"\nsource = "shadcn-ui"\n# path: fixtures/acmecorp.fig\n'),
+            ("notes.md", "Open fixtures/acmecorp.fig and compare.\n"),
             ("brief.md", "Use the Untitled UI kit file.\n"),
         ):
             with self.subTest(name=name):

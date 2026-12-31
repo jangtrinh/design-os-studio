@@ -891,7 +891,7 @@ test check_designs::tests::a_bound_failing_text_colour_has_no_fix_because_the_va
 test check_designs::tests::a_fill_already_bound_or_linked_to_a_style_is_not_flagged ... ok
 test check_designs::tests::a_fill_one_channel_off_a_variable_is_not_flagged ... ok
 test check_designs::tests::a_fix_for_a_layer_that_changed_since_the_audit_is_refused_and_leaves_no_undo_step ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::a_frame_detached_from_a_component_in_the_file_offers_to_reconnect ... ok
 test check_designs::tests::a_stroke_is_matched_against_stroke_variables_and_stroke_styles ... ok
 test check_designs::tests::a_variable_is_matched_in_the_mode_in_effect_at_the_layer ... ok

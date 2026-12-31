@@ -78,7 +78,7 @@ flowchart LR
 
 | ID | Requirement | Source | US |
 |---|---|---|---|
-| REQ-09 | Thực thi quy trình dịch ngược (`morluto/rea`) đối với `/Applications/Figma.app` (`app.asar`) và `/Users/jangtrinh/Downloads/VSF - PCP.fig` để trích xuất và kiểm chứng tự động schema nhị phân Kiwi v106, bảng ánh xạ biến và hệ token UI3. | contract BR-10 (D7) | US-07 |
+| REQ-09 | Thực thi quy trình dịch ngược (`morluto/rea`) đối với `/Applications/Figma.app` (`app.asar`) và `/Users/jangtrinh/Downloads/enterprise-client.fig` để trích xuất và kiểm chứng tự động schema nhị phân Kiwi v106, bảng ánh xạ biến và hệ token UI3. | contract BR-10 (D7) | US-07 |
 | REQ-10 | Đảm bảo mọi lệnh chụp ảnh màn hình và kiểm thử giao diện tự động (`--screenshot`, `--panel`, `--menu`, `--popover`, `--parity-report`) chạy hoàn toàn ở chế độ nền (`with_visible(false).with_active(false)`), không chiếm quyền điều khiển cửa sổ macOS và kiểm chứng 99%+ parity cho Gate `G4`/`G5`. | contract BR-11, BR-12 (D8) | US-08 |
 | REQ-20 | Tái tạo tự động bộ 16 ảnh bằng chứng thị giác Retina 2x (`docs/screenshots/*.png`) ở chế độ nền (`with_visible(false).with_active(false)`) thông qua `scripts/capture-visual-proof.sh` phản ánh đầy đủ Phosphor Icons (`DIR-19`), `Agents` Pure PTY Chat Wrapper (`DIR-21`), `387/387 (100.00%)` Parity (`DIR-20`), đóng gói đa nền tảng (`DIR-22`), và nâng cấp `README.md` (12-Section AI-Ready README, 5-Gate `D1..D5`) cùng `docs/index.html` (9-Tier GitHub Pages, SEO/AEO/GEO `G1..G5`) theo chuẩn `https://github.com/jangtrinh/design-os-github-page` (`DIR-23`). | contract BR-25 (D20) | US-08, US-15 |
 

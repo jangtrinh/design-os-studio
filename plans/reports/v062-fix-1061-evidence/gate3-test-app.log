@@ -918,7 +918,7 @@ test clipboard::tests::malformed_figma_payload_toasts_and_leaves_the_document_al
 test clipboard::tests::non_figma_html_falls_through_to_svg_and_text_paste ... ok
 test clipboard::tests::pasting_into_a_document_with_an_exhausted_id_counter_keeps_every_copy_distinct ... ok
 test clipboard::tests::figma_paste_remaps_slot_and_swap_ids_and_drops_and_reports_unknown_ids ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test cmdk::tests::actions_cmdk_modal_matches_figma_ui3_recents_and_image_editing_sections ... ok
 test cmdk::tests::boost_resolution_mutates_document_cleanly ... ok
 test cmdk::tests::design_gate_audit_detects_and_autofixes_spacing_tap_and_font_issues ... ok

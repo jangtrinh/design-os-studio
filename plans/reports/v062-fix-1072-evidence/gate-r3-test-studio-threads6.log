@@ -696,7 +696,7 @@ test canvas::snap::tests::snaps_left_edge_to_other_right_edge ... ok
 test agent_turn_ledger::tests::ledger_is_capped ... ok
 test canvas::textsession::tests::a_bold_typing_style_moves_the_wght_axis ... ok
 test canvas::textsession::tests::a_failed_face_is_reported_once_per_session_but_retried_when_the_document_reloads ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::textsession::tests::a_family_installed_on_the_system_is_never_fetched_at_any_weight ... ok
 test canvas::textsession::tests::arrows_follow_the_screen_in_right_to_left_text ... ok
 test canvas::textsession::tests::a_face_added_in_a_document_too_large_to_scan_is_still_requested ... ok

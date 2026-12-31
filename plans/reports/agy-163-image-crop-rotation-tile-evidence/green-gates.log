@@ -1414,7 +1414,7 @@ test data_beside_the_slots_is_not_disturbed ... ok
 test exported_fig_uses_figmas_real_kiwi_numbering_for_component_prop_type_and_node_change_tags ... ok
 test slot_scan_counts_only_the_exact_key ... ok
 test a_key_from_the_rest_component_maps_round_trips_through_fig_export ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test unknown_slot_prop_config_keys_are_preserved_in_native_format ... ok
 test fig_instance_slot_with_custom_children_survives_main_edit ... ok
 test preferred_component_survives_import_export_import_when_an_instance_repeats_its_key ... ok
@@ -3626,7 +3626,7 @@ test agent_turn_ledger::tests::user_resizes_sibling_between_two_agent_writes_to_
 test canvas::gpu::tests::key_change_restarts_the_idle_delay ... ok
 test canvas::gpu::tests::moving_the_view_abandons_a_refine_in_progress ... ok
 test canvas::gpu::tests::no_refine_before_the_idle_delay ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::gpu::tests::refine_waits_for_gesture_and_ready_geometry ... ok
 test canvas::gpu::tests::refine_with_deferred_geometry_is_not_at_rest ... ok
 test canvas::gpu::tests::refined_view_reuses_without_repaint ... ok

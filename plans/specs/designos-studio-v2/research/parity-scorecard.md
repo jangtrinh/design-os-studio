@@ -2,7 +2,7 @@
 
 - **Generated At:** `2026-10-15T17:14:29Z`
 - **Target Figma Desktop Version:** `126.9.13` (`app.asar` + UI3 Reference Corpus)
-- **Target `.fig` Kiwi Schema Version:** `v106` (`VSF - PCP.fig`: `155,297` nodes, `165,671` overrides, `653` definitions)
+- **Target `.fig` Kiwi Schema Version:** `v106` (`enterprise-client.fig`: `155,297` nodes, `165,671` overrides, `653` definitions)
 - **Overall Weighted 1:1 Parity Score:** **`100.00%`** (**`0.00%` remaining to `100.00%`**)
 
 ---
@@ -24,10 +24,10 @@
 
 | Metric | Value | Notes |
 |---|---:|---|
-| **Total `NodeChange` Fields in Kiwi v106 Schema** | `616` | Extracted from `VSF - PCP.fig` Chunk 0 (`schema.bin`) |
-| **Observed `NodeChange` Fields in `VSF - PCP.fig`** | `203` | Across `155,297` nodes and `165,671` `symbolOverrides` |
+| **Total `NodeChange` Fields in Kiwi v106 Schema** | `616` | Extracted from `enterprise-client.fig` Chunk 0 (`schema.bin`) |
+| **Observed `NodeChange` Fields in `enterprise-client.fig`** | `203` | Across `155,297` nodes and `165,671` `symbolOverrides` |
 | **Internal Compiler/Cache Version Fields Excluded** | `7` | `derivedSymbolDataLayoutVersion, emojiImageSet, fontVersion, stackLayoutVersion, textBidiVersion, textExplicitLayoutVersion, textUserLayoutVersion` |
-| **Semantic Design Fields Observed in `VSF - PCP.fig`** | `196` | Mapped on import: **`196 / 196` (`100.00%`)** |
+| **Semantic Design Fields Observed in `enterprise-client.fig`** | `196` | Mapped on import: **`196 / 196` (`100.00%`)** |
 | **Node-Instance-Weighted Import Fidelity (Semantic)** | **`100.00%`** | Share of all node + override field instances mapped in `designos-fig` |
 | **Node-Instance-Weighted Import Fidelity (Raw 203)** | `95.33%` | Including internal compiler version numbers |
 | **7 Production Fidelity Gates (`GAP-01..GAP-07`)** | **`7 / 7`** | Verified directly against `crates/designos-fig/src/fig.rs` |

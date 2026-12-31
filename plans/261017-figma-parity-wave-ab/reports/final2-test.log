@@ -98,7 +98,7 @@ test canvas::snap::tests::snaps_left_edge_to_other_right_edge ... ok
 test canvas::rulers::tests::values_format_without_noise ... ok
 test canvas::snap::tests::alt_measures_disjoint_and_container ... ok
 test canvas::draw::tests::large_page_label_rects_hit_marquee_and_snap_under_5ms ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::create::tests::container_at_with_index_and_unique_name_fast_on_large_page ... ok
 test canvas::textsession::tests::ctrl_a_and_clipboard_text ... ok
 test canvas::textsession::tests::enter_continues_lists_and_toggles_work ... ok
@@ -1011,7 +1011,7 @@ test canvas::hit::tests::marquee_enters_partially_covered_frame ... ok
 test canvas::hit::tests::rotated_node_hit ... ok
 test canvas::interact::tests::marquee_selects_enclosed ... ok
 test canvas::interact::tests::enter_selects_children_and_shift_enter_climbs_to_parent ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::interact::tests::snap_point_aligns_to_edges ... ok
 test canvas::interact::tests::resize_single_rotated_keeps_anchor ... ok
 test canvas::interact::tests::shape_control_handle_dragging_and_cmd_space_modifiers ... ok

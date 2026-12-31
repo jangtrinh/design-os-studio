@@ -12,7 +12,7 @@ Today, **DESIGN:OS Studio** bridges the gap between AI coding agents, product sp
 ## 2. Problem Statement
 
 1. **Unidirectional & Lossy `.fig` Pipeline**:
-   - Real-world enterprise `.fig` files (such as `VSF - PCP.fig` with 155,297 `NodeChange` records) store Auto-Layout padding in `stackHorizontalPadding`/`stackVerticalPadding`/`stackPaddingRight`/`stackPaddingBottom`, variable bindings in `parameterConsumptionMap` as well as `variableConsumptionMap`, Dev Mode status in `CANVAS.handoffStatusMap`, and nested instance overrides in `symbolData.symbolOverrides` (`overriddenSymbolID`, `colorVar`, auto-layout sizing/padding overrides).
+   - Real-world enterprise `.fig` files (such as `enterprise-client.fig` with 155,297 `NodeChange` records) store Auto-Layout padding in `stackHorizontalPadding`/`stackVerticalPadding`/`stackPaddingRight`/`stackPaddingBottom`, variable bindings in `parameterConsumptionMap` as well as `variableConsumptionMap`, Dev Mode status in `CANVAS.handoffStatusMap`, and nested instance overrides in `symbolData.symbolOverrides` (`overriddenSymbolID`, `colorVar`, auto-layout sizing/padding overrides).
    - Previously, `.fig` files could only be imported (not saved back to `.fig`), and instance child variable overrides did not clear inherited master variable bindings.
 2. **Generic Iconography**:
    - Generic Lucide placeholders made it harder to distinguish Frames (`#`), Horizontal/Vertical Auto-Layout frames (`||` / `=`), Components (4-diamond rosette), Component Sets, Instances (hollow diamond), Sections, Groups, and Masks at a glance.

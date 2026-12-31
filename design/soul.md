@@ -18,7 +18,7 @@ _Declared stance for `design:os studio`. Every `/ui:*` flow and studio agent rea
 - Never put tertiary, placeholder, accent or error text on the pressed fill (`BG_PRESSED` `#404040`); only `TEXT` and `TEXT_SECONDARY` pass AA there — evidence: `design/design.tokens.json`
 - Never silently fall back to `Recents` when a Home section (`Starred`, `Trash`, `Templates`, `Design Systems`, `Drafts`) has zero matching items — evidence: `crates/designos-app/src/home/mod.rs`
 - Never ship decorative stub buttons, dead search bars or unwired menu items (gate `Z01..Z14`) — evidence: `scripts/zero_fake_ui_gate.py`
-- Never concatenate item counts into labels like `"Layers (4)"`; counts render in a separate `Badge/StatusCount` pill (`D85`) — evidence: `plans/reports/audit-261016-vsf-pcp-ui-craft.md`
+- Never concatenate item counts into labels like `"Layers (4)"`; counts render in a separate `Badge/StatusCount` pill (`D85`) — evidence: `plans/reports/audit-261016-enterprise-client-ui-craft.md`
 - Never let single-key canvas shortcuts fire while the embedded terminal or a text input has keyboard focus — evidence: `crates/designos-app/src/terminal.rs`
 - Never set a tag, badge or chip in all caps: only the acronyms `AI`, `API`, `CLI`, `CSS`, `MCP`, `PRD`, `SVG`, `PNG`, `JPG`, `PDF`, `URL`, `ID`, `UI`, `AA` and `AAA` are upper case there, and tabs are not covered — evidence: `scripts/check_ds_ontology_parity.py` (P7 pins every upper-case site that remains)
 - Never fill a selected tab, segment or row with the brand colour: selected is the neutral `BG_SELECTED`, and Studio orange stays for the primary action, live state and the focus ring — evidence: `scripts/check_ds_ontology_parity.py` (P7 pins the one segment that still does)
@@ -60,5 +60,5 @@ _Declared stance for `design:os studio`. Every `/ui:*` flow and studio agent rea
 - `crates/designos-app/src/home/mod.rs` — per-section Home filtering and card thumbnails
 - `crates/designos-app/src/terminal.rs` — per-file PTY agent terminal and shortcut suppression
 - `scripts/zero_fake_ui_gate.py` — `Z01..Z14` gate against dead controls
-- `plans/reports/audit-261016-vsf-pcp-ui-craft.md` — 124-rule UI craft audit and its `D` rule ids
+- `plans/reports/audit-261016-enterprise-client-ui-craft.md` — 124-rule UI craft audit and its `D` rule ids
 - `plans/reports/perf-261016-figma-wasm-re.md` — Figma C++/WASM reverse-engineering performance architecture report

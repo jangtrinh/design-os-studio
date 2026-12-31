@@ -4,7 +4,7 @@
 
 ## Core Engineering Principles
 
-1. **Enterprise Scale First:** Every canvas, index, and serialization change must hold up on 100k–700k+ node `.fig` documents (`VSF - PCP` benchmark) with `< 16ms` interactive frame times and `0.0%` idle CPU.
+1. **Enterprise Scale First:** Every canvas, index, and serialization change must hold up on 100k–700k+ node `.fig` documents (enterprise client benchmark) with `< 16ms` interactive frame times and `0.0%` idle CPU.
 2. **EaseUI BrainWave 2.0 Aesthetic:** Editor chrome follows the EaseUI BrainWave 2.0 dark/light token system (`crates/designos-app/src/theme.rs`).
 3. **Deterministic Rendering:** `designos-render` (`tiny-skia`) and `designos-gpu` (`wgpu`) share strict visual parity verified via `designos-diff`.
 4. **Undoable Command Model:** Every document mutation goes through `designos_doc::Command` with an exact inverse.

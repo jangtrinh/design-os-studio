@@ -103,8 +103,8 @@ Binding rule: Only ONE worker may touch `fig.rs`, `fig_export.rs`, `kiwi.rs`, or
 ### Acceptance Verification Gate
 Every slice must execute and pass the following gate before merge:
 ```bash
-# 1. Workspace Unit & Integration Tests (excluding heavy VSF benchmark)
-cargo test --workspace --lib -- --skip vsf_pcp
+# 1. Workspace Unit & Integration Tests (excluding heavy client benchmark)
+cargo test --workspace --lib -- --skip large_client
 
 # 2. GPU Headless Parity Gate
 cargo test -p designos-gpu

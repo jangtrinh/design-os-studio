@@ -17,6 +17,7 @@ from screens import gap_left_dev_data as data  # noqa: E402
 from screens import gap_tool_states_data as tools  # noqa: E402
 from screens import gap_variables_present_data as var  # noqa: E402
 from screens.gap_table_citations import AGENTS, DEV, LEFT_39, RAIL_13  # noqa: E402
+from private_ban_tokens import deny_regex  # noqa: E402
 
 REGISTRY = json.loads((HERE.parents[1] / "design/component-registry.json").read_text())
 ICONS = icon_lib.IconLib(str(HERE.parents[1]))
@@ -40,7 +41,7 @@ class LeftTreesTest(unittest.TestCase):
                 self.assertEqual((row["component"], row["variant"]["Size"]), ("Tree/Row", "Xs"), tree)
                 self.assertIn(row["variant"]["Depth"], depths, tree)
                 ICONS.entry(row["props"]["Icon"].split("/")[1])
-                self.assertNotRegex(row["props"]["Name"], r"(?i)untitled|figma|vsf|pcp", tree)
+                self.assertNotRegex(row["props"]["Name"], deny_regex("untitled", "figma"), tree)
 
     def test_the_selected_rows_of_each_tree_are_the_starred_codes_and_a_chevron_is_a_child_mark(self):
         rows = data.tree_entries("selected")

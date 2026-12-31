@@ -19,7 +19,7 @@ decisions: [A1, A2, A3, D12, D13]
 ## 1. 6-Step Research Protocol & Evidence Synthesis
 
 1. **Upstream Figma Desktop (`126.9.13`) Reverse-Engineering (`morluto/rea`)**:
-   - Inspected `/Applications/Figma.app/Contents/Resources/app.asar` and `/Users/jangtrinh/Downloads/VSF - PCP.fig` (`fig-kiwi` container `v106`, 653 Kiwi definitions, 155,297 `NodeChange` records).
+   - Inspected `/Applications/Figma.app/Contents/Resources/app.asar` and `/Users/jangtrinh/Downloads/enterprise-client.fig` (`fig-kiwi` container `v106`, 653 Kiwi definitions, 155,297 `NodeChange` records).
    - Identified Figma UI3's exact AI entry points: bottom-docked **`Actions (⌘K)`** popover (`All | AI | Actions | Libraries`), contextual selection AI menu, and 6 core AI actions (`Make Design / First Draft`, `Make Prototype`, `Rename Layers`, `Rewrite / Translate / Shorten Text`, `Populate Content`, `Design Gate Audit & Auto-Fix`).
 2. **Existing Native PTY & Spec Architecture in `design:os studio`**:
    - `crates/designos-app/src/terminal.rs` provides a hardware-accelerated 120fps `portable-pty` + `vt100` TrueColor terminal emulator.

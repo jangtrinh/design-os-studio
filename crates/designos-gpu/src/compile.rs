@@ -38,7 +38,7 @@ pub const DEFAULT_REFINE_VRAM_BUDGET_BYTES: u64 = 512 * 1024 * 1024;
 /// programs (the root program plus up to 4,095 offscreen layer/mask/effect
 /// programs).
 ///
-/// Evidence: on the 112,474-node (`723,136` Kiwi records) `VSF - PCP.fig`
+/// Evidence: on the 112,474-node (`723,136` Kiwi records) `enterprise-client.fig`
 /// benchmark fixture at 2880x1800 (`1440x900 @2x`) across zooms `0.05..=4.0`,
 /// an uncapped refine opens at most ~1,200 programs, whereas a synthetic page
 /// of 400,000 tiny (`2x2`) blurred nodes would otherwise open ~400,001 `8x8`

@@ -987,10 +987,10 @@ cargo test -p designos-doc --lib variables_apply::tests::variable_line_width_res
 cargo test -p designos-app --lib panels::stroke::tests::editing_stroke_weight_clears_baked_stroke_geometry
 
 # #1756: .fig instance override with size stretches inherited stroke band
-cargo test -p designos-fig --test '*' -- --skip vsf_pcp instance_line_override_stretches_inherited_band
+cargo test -p designos-fig --test '*' -- --skip large_client instance_line_override_stretches_inherited_band
 
 # #1757 & #1765: VectorNetwork styleOverrideTable caps & vertex dropdown completeness
-cargo test -p designos-fig --test '*' -- --skip vsf_pcp vector_network_style_override_table_caps
+cargo test -p designos-fig --test '*' -- --skip large_client vector_network_style_override_table_caps
 cargo test -p designos-app --lib panels::vertex::tests::arrow_caps_dropdown_not_mixed
 
 # #1758: Boolean operations with 100% hairline rings

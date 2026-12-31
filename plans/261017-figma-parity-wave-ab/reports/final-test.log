@@ -421,7 +421,7 @@ test canvas::snap::tests::snaps_left_edge_to_other_right_edge ... ok
 test canvas::snap::tests::measures_gap_to_neighbour ... ok
 test canvas::draw::tests::large_page_label_rects_hit_marquee_and_snap_under_5ms ... ok
 test canvas::create::tests::container_at_with_index_and_unique_name_fast_on_large_page ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::textsession::tests::arrows_follow_the_screen_in_right_to_left_text ... ok
 test canvas::textsession::tests::ime_composition_is_previewed_then_committed ... ok
 test canvas::textsession::tests::shortcuts_toggle_and_tab_nests ... ok
@@ -1348,7 +1348,7 @@ test canvas::snap::tests::snaps_centers ... ok
 test canvas::interact::tests::shift_locks_axis_and_alt_duplicates ... ok
 test canvas::interact::tests::prepare_image_accepts_png_jpeg_webp ... ok
 test canvas::snap::tests::snaps_left_edge_to_other_right_edge ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::draw::tests::large_page_label_rects_hit_marquee_and_snap_under_5ms ... ok
 test canvas::create::tests::container_at_with_index_and_unique_name_fast_on_large_page ... ok
 test canvas::textsession::tests::entering_selects_all_and_typing_replaces ... ok

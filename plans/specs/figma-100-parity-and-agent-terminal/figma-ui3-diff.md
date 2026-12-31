@@ -1,8 +1,8 @@
 # Figma UI3 Live Desktop (`com.figma.Desktop`) vs `design-os-studio` — 1:1 Pixel-by-Pixel Diff Report
 
 **Captured Reference Artifacts:**
-- **Unselected Page State (`VSF - PCP`):** [`figma_live_reference.png`](file:///Users/jangtrinh/.gemini/antigravity/brain/cdc69942-7241-4d03-83d5-38096c9fb771/figma_live_reference.png) (`3840×2100` @2x Retina = `1920×1050` logical 1x)
-- **Selected Frame + Auto-Layout + Effects + Image Toolbar State (`VSF - PCP`):** [`figma_live_editor.png`](file:///Users/jangtrinh/.gemini/antigravity/brain/cdc69942-7241-4d03-83d5-38096c9fb771/figma_live_editor.png) (`3840×2100` @2x Retina = `1920×1050` logical 1x)
+- **Unselected Page State (`enterprise-client`):** [`figma_live_reference.png`](file:///Users/jangtrinh/.gemini/antigravity/brain/cdc69942-7241-4d03-83d5-38096c9fb771/figma_live_reference.png) (`3840×2100` @2x Retina = `1920×1050` logical 1x)
+- **Selected Frame + Auto-Layout + Effects + Image Toolbar State (`enterprise-client`):** [`figma_live_editor.png`](file:///Users/jangtrinh/.gemini/antigravity/brain/cdc69942-7241-4d03-83d5-38096c9fb771/figma_live_editor.png) (`3840×2100` @2x Retina = `1920×1050` logical 1x)
 - **Additional Inspector States (`/tmp`):** `/tmp/figma_live_instance.png` (Component Instance `❖/◇` + Variant Properties), `/tmp/figma_live_section.png` (Section), `/tmp/figma_live_text.png` (Text + Typography section)
 - **Current `design-os-studio` Render:** [`designos-agent-spec.png`](file:///Users/jangtrinh/Products/design-os-studio/docs/images/designos-agent-spec.png) (`3200×2000` @2x = `1600×1000` logical 1x)
 
@@ -14,7 +14,7 @@
 
 | Region | Figma UI3 Live (`1920×1050` 1x) | `design-os-studio` (`1600×1000` 1x) | Exact 1:1 Parity Fix Required |
 | :--- | :--- | :--- | :--- |
-| **Top Desktop Tab Bar** | `y = 0..38px` (`38px` tall; Home icon + File tabs `VSF - PCP ×` + `+` button). Excluded in web/canvas-only mode, or `38px` native title/tab bar. | None (`y = 0` starts directly at panels). | Optional desktop tab bar (`38px` tall) or keep `0px` in single-document studio window. |
+| **Top Desktop Tab Bar** | `y = 0..38px` (`38px` tall; Home icon + File tabs `enterprise-client ×` + `+` button). Excluded in web/canvas-only mode, or `38px` native title/tab bar. | None (`y = 0` starts directly at panels). | Optional desktop tab bar (`38px` tall) or keep `0px` in single-document studio window. |
 | **Far-Left Navigation Rail** | `x = 0..48px` (**`48px` wide**), `1px` border at `x = 48..49px` (`#3C3C3C` / sRGB `#444444`). **Icon-only** (`28×28px` hit targets, no text labels below icons!). | `x = 0..56px` (**`56px` wide**), `1px` border at `x = 56..57px`. Shows **text labels** (`File`, `Assets`, `Specs`, `Tools`, `Variables`, `Plugins`) under icons. | Narrow rail from `56px` → **`48px`** (`-8px`). Remove text labels under rail icons; use `28×28px` icon buttons (`6px` radius) with active blue-tinted pill `#323B55` (or `#0D99FF26`). |
 | **Left Sidebar (`File` / `Pages` / `Layers`)** | `x = 49..289px` (**`240px` min width**, resizable via `slider Resize handle, Value: 240 pixels (min)`), `1px` right border at `x = 289..290px`. | `x = 57..297px` (**`240px` wide**), `1px` right border at `x = 297..298px`. | Width `240px` matches (`x = 49..289px` once rail is `48px`). |
 | **Canvas Rulers (Top & Left)** | `20px` thick (`x = 290..310px` vertical ruler, `y = 38..58px` horizontal ruler) with `#2C2C2C` bg, `1px` border `#3C3C3C`, and blue selection span highlight (`#1E3A5F` fill with `#0D99FF` coordinate labels `0 .. 1347`). | Missing canvas rulers. | Add optional `20px` top & left canvas rulers with blue selection projection band. |
@@ -35,7 +35,7 @@
 | **Panel & Section Hairline Border (`border-default`)** | **`#444444`** (or `#383838` internal) | `#3C3C3C` / `#3D3D3D` | `#27272A` | Increase border luminance to **`#3C3C3C`–`#444444`** so `1px` panel and section dividers read crisply against `#2C2C2C`. |
 | **Primary Selection Accent (`accent-primary`)** | **`#0D99FF`** | `#0F81E6` (button) / `#71BCF7` (icon tint) / `#323B55` (row/rail tint) | `#E36323` (EaseUI orange on active Move tool & agent pill) | **MAJOR:** Figma UI3 uses **`#0D99FF`** for active tool button (`Move`), `Share` button, canvas selection box, and `#323B55` (`#0D99FF` @ 22% alpha) for selected layer rows & active left-rail icon. |
 | **Component / Instance Purple (`accent-component`)** | **`#9747FF`** (icon/border) / **`#C58FFF`** (layer text) | `#9C80CB` (row icon & label) / `#382D4C` (selected component row bg) | `#A855F7` (canvas text only; missing in Layers tree) | In Figma UI3 Layers tree, Components (`❖`) and Instances (`◇`) tint **both the icon and the layer label text** light purple (`#B794F4` / `#9C80CB`), with a purple-tinted selection row `#352B47`. |
-| **Dev Mode / Ready-for-Dev Green (`accent-dev`)** | **`#24CB71`** | `#5FA773` | `#22C55E` | Used on `</>` Ready-for-Dev badges in the Pages list (`CC`, `CC · 30/10`, `IDP`, `Design system`) and the Dev Mode toggle. |
+| **Dev Mode / Ready-for-Dev Green (`accent-dev`)** | **`#24CB71`** | `#5FA773` | `#22C55E` | Used on `</>` Ready-for-Dev badges in the Pages list (`client page D`, `client page E`, `Design system`) and the Dev Mode toggle. |
 
 ---
 
@@ -62,7 +62,7 @@
 
 2. **Left Sidebar Header (`x = 49..289px`, `y = 38..102px`, `64px` total height):**
    - **Figma UI3 Live:**
-     - Row 1 (`y = 48..72px`): File title `VSF - PCP` (`13px` SemiBold `#FFFFFF`) + small chevron `⌄` (`Edit file menu`) on the left; `Minimize UI` sidebar-toggle icon (`16×16px` split-rect icon) at `x = 266px`.
+     - Row 1 (`y = 48..72px`): File title `enterprise-client` (`13px` SemiBold `#FFFFFF`) + small chevron `⌄` (`Edit file menu`) on the left; `Minimize UI` sidebar-toggle icon (`16×16px` split-rect icon) at `x = 266px`.
      - Row 2 (`y = 72..94px`): Subtitle link `Team project` (`11px` Regular `#999999` / `#B3B3B3`).
      - Bottom border: `1px` solid `#3C3C3C` at `y = 102px`.
    - **Current `design-os-studio` Diff:**
@@ -72,18 +72,18 @@
    - **Figma UI3 Live:**
      - Section header (`36px` tall, `y = 103..139px`): `Pages` (`11px` SemiBold `#FFFFFF` at `x = 65px`) + `Find` magnifier icon (`x = 246px`) + `Add new page` `+` icon (`x = 268px`).
      - Page rows (`28px` height each, `6px` border-radius inset `x = 57..281px` = `224px` pill width):
-       - Selected page (`↳ Integration Management`): `#383838` (sampled `#313131`) pill background, `#FFFFFF` `11px` text.
+       - Selected page (`↳ client page G`): `#383838` (sampled `#313131`) pill background, `#FFFFFF` `11px` text.
        - Inactive pages: `#B3B3B3` `11px` text, transparent background.
        - Page dividers (`58 row Page divider`): rendered as `1px` horizontal line `#3C3C3C` (`12px` vertical slot).
-       - Section header pages with Dev Mode status (`CC`, `CC · 30/10`, `IDP`, `Design system`): right-aligned green `</>` badge (`#24CB71` / `#5FA773`).
+       - Section header pages with Dev Mode status (`client page D`, `client page E`, `Design system`): right-aligned green `</>` badge (`#24CB71` / `#5FA773`).
 
 4. **Layers Tree (`y = 800..1050px`):**
    - **Figma UI3 Live:**
      - Top splitter (`1px` `#3C3C3C` at `y = 799px`) + `Layers` header (`32px` tall, `y = 800..832px`): `Layers` (`11px` SemiBold `#FFFFFF`) on left, `Collapse layers` icon (`14×14px` stacked-chevron-up icon, **NOT** a search magnifier!) at `x = 268px`.
      - Virtualized tree rows (`28px`–`32px` row height; `32px` stride when spacious/comfortable mode is active, `28px` compact):
        - **Selection states:**
-         - Ancestor of selected node (`IM · Archive · replaced by code shots`): subtle blue-gray tint `#2D3340` with right-aligned `🔒` (`Toggle layer locking`) and `👁` (`Toggle layer visibility`) icons visible on hover/selection.
-         - Directly selected Frame/Text row (`screen:edit-service`): solid muted selection blue `#323B55` (sRGB `#1E3A5F` / `#0D99FF` @ 25%) across full width (`x = 53..285px`, `4px` radius).
+         - Ancestor of selected node (an archive section): subtle blue-gray tint `#2D3340` with right-aligned `🔒` (`Toggle layer locking`) and `👁` (`Toggle layer visibility`) icons visible on hover/selection.
+         - Directly selected Frame/Text row (`screen:edit-item`): solid muted selection blue `#323B55` (sRGB `#1E3A5F` / `#0D99FF` @ 25%) across full width (`x = 53..285px`, `4px` radius).
          - Directly selected Component Instance row (`[ARCHIVED] shot/4/...`): purple-tinted selection row `#352B47` with purple text `#B794F4` / `#9C80CB`.
        - **Layer Type Icons (`12×12px` glyph at `8px` left of label):**
          - `Section`: rounded-corner tag/folder-frame icon (`#B3B3B3` or `#FFFFFF` when selected).

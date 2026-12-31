@@ -153,7 +153,7 @@ Commands: `cargo test -p designos-doc usage`, `cargo test -p designos-export age
 
 ## 11. Performance budgets
 
-- Per call: at most 50,000 nodes and 100 ms in the MCP process; output at most 600 tokens. INFERENCE: 15 to 30 ms at the node cap. Closing check: test 23, plus a manual run of `designos_get_app_state {"sections":["usage"]}` in a headless `designos-mcp` that opened "VSF - PCP.fig" (owner's machine, outside CI): record `nodes_walked`, `stop` and ms, for the current page and for one 50-frame target list; flag owner-manual if the file is absent.
+- Per call: at most 50,000 nodes and 100 ms in the MCP process; output at most 600 tokens. INFERENCE: 15 to 30 ms at the node cap. Closing check: test 23, plus a manual run of `designos_get_app_state {"sections":["usage"]}` in a headless `designos-mcp` that opened "enterprise-client.fig" (owner's machine, outside CI): record `nodes_walked`, `stop` and ms, for the current page and for one 50-frame target list; flag owner-manual if the file is absent.
 - Attached session, file over 25,000 nodes (the 112,474-node benchmark): the walk sees the scoped copy, at most about 5,200 nodes, so a few ms; it is partial by design and says so (rule 11).
 - Studio UI thread: untouched. `usage` is never built by Studio (rule 1), `designos-app` has no change, no `doc.to_json()`, no `app.changed()`, no `TileView::rev` bump (CLAUDE.md §4.1). The first-turn build budget of 300 ms (E15-16 §11) is unchanged because the section is not in it.
 - Memory: tallies are bounded by distinct values; the component map by distinct components (at most the node count); the result is a few KB.

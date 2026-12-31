@@ -48,7 +48,7 @@ As the owner, I want every dataset, model weight, design kit and skill used by `
    - `jakubkrehel/skills`: MIT; class `ship-in-skills`; full licence text in `skills/vendor/` (E15-46) and in `THIRD_PARTY_LICENSES.md`.
    - Fonts used by E15-18 archetypes: one `font` entry per family with its licence (OFL-1.1 etc.), class `ship-in-app` only for Inter (bundled); others are fetched by `designos-fonts`.
 6. **Client-file ban (AC3).** The check script fails when any path under `crates/designos-eval/` or any eval task file references:
-   - a file name containing `VSF`, `PCP` (case-insensitive, whole token), or `Untitled UI`;
+   - a file name containing `acmecorp` or a private token (case-insensitive, whole token), or `Untitled UI`;
    - an absolute path under a user home directory (`/Users/`, `/home/`, `C:\Users\`);
    - a `.fig` or `.designos` file not produced by the E15-24 generator (generated files are recognised by the `gen-` name prefix and their profile sidecar).
    The ban list lives in the TOML block as `[ban] patterns = [...]` so it can grow without code changes.
@@ -88,7 +88,7 @@ notes = "Owner ruling 2026-10-19: eval-only-cache, same terms as UIClip. Licence
 consumers = ["E15-27"]
 
 [ban]
-patterns = ['(?i)\bvsf\b', '(?i)\bpcp\b', '(?i)untitled ui', '^/Users/', '^/home/', '^[A-Za-z]:\\Users\\']
+patterns = ['(?i)\bacmecorp\b', '(?i)untitled ui', '^/Users/', '^/home/', '^[A-Za-z]:\\Users\\']
 ```
 
 ## 5. Contracts
@@ -112,7 +112,7 @@ None.
 
 1. A source with two licences (code MIT, data CC BY): two entries with distinct ids.
 2. Hugging Face revision moved upstream: we pin a revision SHA, so the fetch stays reproducible; a missing revision fails the fetch with the id and SHA.
-3. The ban regex must not match legitimate words (`spec`, or `pcp` inside a longer word such as `pcpx`): whole-token matching, where a token is bounded by non-alphanumeric characters, so a hyphenated name that contains the token (`pcp-free.md`) does match. A test feeds `specs/pcpx.md` (must pass) and `fixtures/VSF - PCP.fig` and `specs/pcp-free.md` (must fail).
+3. The ban regex must not match legitimate words (`spec`, or `acmecorp` inside a longer word such as `acmecorpx`): whole-token matching, where a token is bounded by non-alphanumeric characters, so a hyphenated name that contains the token (`acmecorp-free.md`) does match. A test feeds `specs/acmecorpx.md` (must pass) and `fixtures/acmecorp.fig` and `specs/acmecorp-free.md` (must fail).
 4. Register edits without a review date for an `approved` entry: schema failure.
 5. Windows path separators in task files: normalised before matching.
 
@@ -131,10 +131,10 @@ Fail-before: running the script on `main` exits 2 (no register).
 |---|---|---|
 | `every_eval_source_registered` (AC1) | suites referencing `design2code`, `uicrit` | exit 0 when registered; exit 1 `task-source-registered` when an id is removed |
 | `unlicensed_marked_excluded` (AC2) | entry `transitions-dev` with `licence = "NONE"`, `use = "eval-only-cache"` | exit 1 `none-means-excluded` |
-| `client_fixture_path_fails` (AC3) | `crates/designos-eval/suites/s3/tasks.toml` containing `path = "fixtures/VSF - PCP.fig"` | exit 1 `client-file-ban` |
+| `client_fixture_path_fails` (AC3) | `crates/designos-eval/suites/s3/tasks.toml` containing `path = "fixtures/acmecorp.fig"` | exit 1 `client-file-ban` |
 | `home_path_fails` | `path = "/Users/x/Downloads/kit.fig"` | exit 1 |
-| `word_containing_pcp_passes` | `specs/pcpx.md` | exit 0 |
-| `hyphenated_pcp_token_fails` | `specs/pcp-free.md` | exit 1 `client-file-ban` |
+| `word_containing_acmecorp_passes` | `specs/acmecorpx.md` | exit 0 |
+| `hyphenated_acmecorp_token_fails` | `specs/acmecorp-free.md` | exit 1 `client-file-ban` |
 | `unpinned_approved_entry_fails` | entry `clip-vit-b32` with `review = "approved"` and `pinned = "to be pinned by the implementer"` | exit 1 `schema` (an approved entry needs a commit SHA or revision) |
 | `third_party_file_stale` | edit an attribution | exit 1 `third-party-current` |
 

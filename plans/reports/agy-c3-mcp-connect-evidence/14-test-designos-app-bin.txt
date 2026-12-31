@@ -1063,7 +1063,7 @@ test check_designs::tests::fix_all::fix_all_on_a_page_recolours_both_copies_then
 test check_designs::tests::instances::a_disabled_library_style_on_a_main_component_is_reported_once_not_per_instance ... ok
 test check_designs::tests::instances::a_disabled_library_style_applied_inside_an_instance_is_reported_on_that_layer ... ok
 test check_designs::tests::instances::a_detached_layer_inside_a_main_component_is_reported_once_on_the_main_not_on_every_instance ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::instances::a_reconnect_aimed_at_a_mirror_inside_an_instance_is_refused ... ok
 test check_designs::tests::instances::an_instance_mirroring_an_unstyled_main_text_reports_no_text_style_once_on_the_main_component ... ok
 test check_designs::tests::instances::ancestor_opacity_override_reports_contrast_on_the_instance_text ... ok

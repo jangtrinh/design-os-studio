@@ -160,7 +160,7 @@ Run: `cargo test -p designos-doc step_log`, `cargo test -p designos-app designer
 
 ## 11. Performance budgets
 
-- UI thread (CLAUDE.md §4): an idle frame costs one integer comparison (`next_step_seq` vs the last seen); no `doc.to_json()`, no timers, no `request_repaint`, so idle CPU stays 0.00%. A tick with up to 16 new entries stays under 0.3 ms release (12 ms debug, as `agent_session_files.rs:1063`). The step summary visits at most 512 sub-commands and diffs at most 16 layers (budget 1 ms release, 12 ms debug). Cost is independent of document size: the 112,474-node "VSF - PCP" file costs the same as a 100-node file; a synthetic 112,474-node document in the tests plus an owner-manual run on the real file prove it.
+- UI thread (CLAUDE.md §4): an idle frame costs one integer comparison (`next_step_seq` vs the last seen); no `doc.to_json()`, no timers, no `request_repaint`, so idle CPU stays 0.00%. A tick with up to 16 new entries stays under 0.3 ms release (12 ms debug, as `agent_session_files.rs:1063`). The step summary visits at most 512 sub-commands and diffs at most 16 layers (budget 1 ms release, 12 ms debug). Cost is independent of document size: the 112,474-node "enterprise-client" file costs the same as a 100-node file; a synthetic 112,474-node document in the tests plus an owner-manual run on the real file prove it.
 - Writer: one append of at most 64 KiB per tick, file at most 1 MiB, compaction on the writer thread.
 - MCP: one read of at most 1 MiB and a parse of at most 5,000 lines (about 5 ms); the wait polls every 200 ms with a stat and reads only on change; it holds no lock while sleeping and parks no worker thread (`tokio::time::sleep`).
 

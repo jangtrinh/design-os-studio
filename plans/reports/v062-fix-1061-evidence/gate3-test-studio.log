@@ -985,7 +985,7 @@ test dev::list::tests::rows_group_tracked_layers_under_their_pages ... ok
 test check_designs::tests::subtree_bounds::a_long_list_of_rows_is_checked_to_the_end ... ok
 test comments::settings::tests::in_progress_stale_minutes_roundtrip_and_clamp ... ok
 test dev::playground::tests::a_nested_instance_is_the_playground_target ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test dev::playground::tests::scratch_document_follows_the_component_not_the_file ... ok
 test dev::playground::tests::swap_targets_exclude_the_component_family_and_components_that_would_hold_themselves ... ok
 test dev::tests::annotations_and_links_are_undoable_edits ... ok

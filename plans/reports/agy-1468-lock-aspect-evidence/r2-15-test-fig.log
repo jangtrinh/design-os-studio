@@ -546,7 +546,7 @@ test slot_scan_counts_only_the_exact_key ... ok
 test a_renamed_slot_property_keeps_its_settings_in_the_exported_file ... ok
 test fig_mirror_only_slot_is_not_marked ... ok
 test unknown_slot_prop_config_keys_are_preserved_in_native_format ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test a_node_slot_content_id_without_a_property_assignment_stays_the_nodes_own_field_through_fig ... ok
 test a_key_from_the_rest_component_maps_round_trips_through_fig_export ... ok
 test a_legacy_native_file_keeps_its_node_slot_content_id_and_gains_no_property_assignment ... ok

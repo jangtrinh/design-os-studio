@@ -1521,7 +1521,7 @@ test preferred_key_resolves_to_the_component_even_when_an_instance_of_it_comes_l
 test slot_scan_counts_only_the_exact_key ... ok
 test unknown_slot_prop_config_keys_are_preserved_in_native_format ... ok
 test a_node_slot_content_id_on_a_one_slot_component_is_not_written_as_a_property_assignment ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test a_legacy_native_file_keeps_its_node_slot_content_id_and_gains_no_property_assignment ... ok
 test a_key_from_the_rest_component_maps_round_trips_through_fig_export ... ok
 test an_instance_key_is_not_written_onto_a_component_that_does_not_own_it ... ok
@@ -3009,7 +3009,7 @@ test check_designs::tests::scale::a_text_after_a_large_group_does_not_stall_one_
 test check_designs::tests::scale::each_slice_respects_budget_on_112k_page ... ignored, release perf
 test check_designs::tests::safety::the_selection_scope_line_counts_layers_in_plain_text ... ok
 test check_designs::tests::safety::two_equally_good_variables_report_the_match_without_a_fix ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test agent_turn_ledger::tests::user_drag_of_auto_layout_frame_between_two_agent_writes_survives_revert ... ok
 test check_designs::tests::text_equal_to_a_text_style_apart_from_its_colour_suggests_the_style ... ok
 test check_designs::tests::text_just_under_aa_is_flagged_and_just_over_is_not ... ok

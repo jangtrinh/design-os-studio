@@ -5,12 +5,12 @@ variable and style names, descriptions, text, component keys, source ids, every 
 defaults are all covered. The list is static and the check never reads the machine (no library manifest): pass extra
 local terms with `--deny`. Hex image payloads cannot contain any of the terms.
 
-The first four are the names of the kit and of the clients; the rest are strings only the Untitled kit uses (its page, frame and style
+`untitled` and `olivia` come from the kit, and client names come from `private_ban_tokens`; the rest are strings only the Untitled kit uses (its page, frame and style
 names: `_Primitives`, `Color modes`, `Display 2xl`, `Dashboards 01`, `Swatch base`, the logo and mockup frames, the `❖` page marker), so the
 screens built from its captures cannot carry them over unseen. They are not generic words: `Desktop` is Studio's frame preset and the
 Tree/Row default name, `Base` is a ramp name, so neither is listed.
 
-Checked against Studio's own source (`crates/designos-app`, `crates/designos-library`, 2026-11-01): none of the ten is a string the editor chrome draws. What does hold one: the singular
+Checked against Studio's own source (`crates/designos-app`, `crates/designos-library`, 2026-11-01): none of the static terms is a string the editor chrome draws. What does hold one: the singular
 `Dashboard` is the frame name of Studio's demo documents (the list has the plural `dashboards`), `_Primitives` is a fixture collection name of the token-export tests, and the page marker
 sits in the labels of the micro-interaction demo overlay (`shell.rs`), a marketing sequence no screen draws.
 """
@@ -18,9 +18,10 @@ from __future__ import annotations
 
 from typing import Iterator, Tuple
 
+from private_ban_tokens import banned_words
 from studio_ui_gate_doc import GateInputError
 
-DENY = ("untitled", "vsf", "pcp", "olivia", "_primitives", "color modes", "display 2xl", "dashboards", "swatch base", "logomark", "press logo", "company logo",
+DENY = banned_words("untitled", "olivia", "_primitives", "color modes", "display 2xl", "dashboards", "swatch base", "logomark", "press logo", "company logo",
         "screen mockups", "\u2756")
 
 

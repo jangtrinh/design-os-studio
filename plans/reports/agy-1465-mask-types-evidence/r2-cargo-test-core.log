@@ -1199,7 +1199,7 @@ test an_instance_key_is_not_written_onto_a_component_that_does_not_own_it ... ok
 test a_node_slot_content_id_on_a_one_slot_component_is_not_written_as_a_property_assignment ... ok
 test slot_scan_counts_only_the_exact_key ... ok
 test only_the_slot_fields_the_file_wrote_come_back ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test unknown_slot_prop_config_keys_are_preserved_in_native_format ... ok
 test a_node_slot_content_id_without_a_property_assignment_stays_the_nodes_own_field_through_fig ... ok
 test preferred_components_without_a_slot_config_survive_a_fig_round_trip ... ok

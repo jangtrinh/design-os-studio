@@ -1129,7 +1129,7 @@ test find::filter::tests::highlight_ranges_are_char_aligned ... ok
 test find::panel::tests::excerpt_bounds_very_long_lines ... ok
 test find::panel::tests::excerpt_marks_the_match_and_trims_long_leads ... ok
 test find::panel::tests::excerpt_stays_on_the_matched_line_and_on_char_boundaries ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test font_refit::tests::a_drag_in_progress_holds_the_pass_and_the_text_is_fitted_after_it ... ok
 test agent_composer::tests::the_agents_header_has_a_28px_skills_button_beside_the_runtime_selector_that_opens_the_picker ... ok
 test font_refit::tests::a_family_picked_for_a_file_text_is_measured_again_when_it_arrives ... ok

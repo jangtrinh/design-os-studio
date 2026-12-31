@@ -478,7 +478,7 @@ test agent_stop::tests::a_chatty_cli_stays_pending_across_the_real_quiet_window 
 test canvas::textsession::tests::arrows_follow_the_screen_in_right_to_left_text ... ok
 test agent_sessions::tests::resumed_cli_failing_from_login_stays_exited_but_a_bad_flag_marks_the_entry_missing ... ok
 test canvas::textsession::tests::arrows_shift_select_and_collapse ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::textsession::tests::backspace_at_item_start_unlists ... ok
 test canvas::textsession::tests::backspace_deletes_graphemes_and_words ... ok
 test canvas::textsession::tests::a_face_added_in_a_document_too_large_to_scan_is_still_requested ... ok

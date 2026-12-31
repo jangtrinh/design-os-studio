@@ -22,7 +22,7 @@ Embeds and pinned frames show the real frame, stay current, and jump to the canv
 1. Test: changing a pinned frame's fill invalidates and re-renders exactly that card.
 2. Test: click → target tab active, view contains the node, document rev unchanged, undo stack unchanged.
 3. Test: deleted node → relink card; relink rewrites the reference.
-4. Big-file check: VSF-PCP-size project file, scrolling a page with 10 embeds keeps frames < 16 ms (log) and idle CPU 0 %.
+4. Big-file check: client-sized project file, scrolling a page with 10 embeds keeps frames < 16 ms (log) and idle CPU 0 %.
 5. Captures at 1440 next to `ds-document-live-embeds.jpg`.
 
 ## Non-goals

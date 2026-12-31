@@ -856,7 +856,7 @@ test check_designs::tests::backdrop::an_outer_fill_still_counts_when_an_inner_on
 test check_designs::tests::backdrop::a_rotated_frame_paints_its_rotated_shape_not_its_bounding_box ... ok
 test check_designs::tests::backdrop::normal_and_pass_through_blending_are_checked_like_no_blend ... ok
 test check_designs::tests::backdrop::only_the_visible_part_of_overflowing_text_has_to_sit_on_the_fills_around_it ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::backdrop::text_overflowing_a_clipping_frame_is_scored_on_the_frame_fill_it_shows_on ... ok
 test check_designs::tests::backdrop::text_entirely_outside_a_clipping_frame_is_not_painted_so_it_is_not_checked ... ok
 test check_designs::tests::backdrop::text_flush_with_the_edge_of_a_fill_is_still_on_it_through_a_rotated_frame ... ok

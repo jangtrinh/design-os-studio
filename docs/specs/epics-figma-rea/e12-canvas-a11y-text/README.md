@@ -61,7 +61,7 @@ Written 2026-11-06 23:xx (Asia/Saigon) by the E12 planner. Read-only on GitHub: 
 - `cargo clippy -p designos-app -- -D warnings`, `cargo fmt --check`.
 - `python3 scripts/zero_fake_ui_gate.py`.
 - A 1440 desktop capture for any visible change (responsive: SKIPPED, owner default).
-- UI legs load `es-designer`. Strings follow the PCP ux-writing rule: actions of 3 words or fewer, messages of about 8 words.
+- UI legs load `es-designer`. Strings follow the ux-writing rule: actions of 3 words or fewer, messages of about 8 words.
 
 **Rollback:** each leg is one squash PR with no format or document change, so `git revert <sha>` is safe in any order. The exception is #869, which reads the #904 menu helpers: revert #869 first.
 

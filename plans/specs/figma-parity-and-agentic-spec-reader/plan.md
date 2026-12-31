@@ -1,15 +1,15 @@
 # Implementation Plan: Phase 4 — 1:1 Figma Binary Parity (`.fig` R/W + UI3 Icons) & Native EaseUI Spec Reader
 
-## Architecture & Reverse-Engineering Summary (`morluto/rea` + `VSF - PCP.fig`)
+## Architecture & Reverse-Engineering Summary (`morluto/rea` + `enterprise-client.fig`)
 
-Using `morluto/rea` (`rea analyze-javascript-application`, `rea inspect-artifact`, `rea inspect-rust-binary`) on `/Applications/Figma.app` and binary inspection of `/Users/jangtrinh/Downloads/VSF - PCP.fig` (`fig-kiwi` container version `106`, 653 Kiwi definitions, 155,297 `NodeChange` records), we identified:
+Using `morluto/rea` (`rea analyze-javascript-application`, `rea inspect-artifact`, `rea inspect-rust-binary`) on `/Applications/Figma.app` and binary inspection of `/Users/jangtrinh/Downloads/enterprise-client.fig` (`fig-kiwi` container version `106`, 653 Kiwi definitions, 155,297 `NodeChange` records), we identified:
 
 1. **`.fig` Binary Container & Kiwi Schema (`crates/designos-fig/src/fig_export.rs`)**:
    - A `.fig` archive is a ZIP containing `canvas.fig` (`b"fig-kiwi"` + `u32` version + DEFLATE-compressed Kiwi `Schema` chunk + Zstd/DEFLATE-compressed Kiwi `Message` chunk), `meta.json` (`client_meta`, `file_name`, `exported_at`), and `images/<hex_hash>`.
    - Root `Message` has `type = Enum("NODE_CHANGES")`, `sessionID = Uint(0)`, `ackID = Uint(0)`, `nodeChanges = Array(Vec<NodeChange>)`, `blobs = Array(Vec<Blob>)`.
    - `path_to_commands_blob(path: &Path) -> Vec<u8>` is the exact binary inverse of `commands_blob_to_path` (`MoveTo = 1`, `LineTo = 2`, `QuadTo = 3`, `CubicTo = 4`, `Close = 0`, little-endian `f32` coordinates).
 2. **`.fig` Import Fidelity Gaps (`crates/designos-fig/src/fig.rs` & `rest_import.rs`)**:
-   - `parameterConsumptionMap` (id=445 in `NodeChange`) holds Auto-Layout and typography variable bindings (`STACK_SPACING`, `STACK_PADDING_LEFT/TOP/RIGHT/BOTTOM`, `FONT_FAMILY`, `FONT_STYLE`, `FONT_SIZE`) on 631 nodes and 15 `symbolOverrides` in `VSF - PCP.fig`, often without `variableConsumptionMap`.
+   - `parameterConsumptionMap` (id=445 in `NodeChange`) holds Auto-Layout and typography variable bindings (`STACK_SPACING`, `STACK_PADDING_LEFT/TOP/RIGHT/BOTTOM`, `FONT_FAMILY`, `FONT_STYLE`, `FONT_SIZE`) on 631 nodes and 15 `symbolOverrides` in `enterprise-client.fig`, often without `variableConsumptionMap`.
    - `FONT_STYLE` variable bindings use `variableData.value.fontStyleValue.asFloat` / `asString`.
    - `convert_stack` must support `stackPaddingLeft`/`stackHorizontalPadding`, `stackPaddingTop`/`stackVerticalPadding`, `stackPadding` uniform fallback, `stackWrap` (`"WRAP"`), `bordersTakeSpace` (`strokesIncludedInLayout`), and `stackReverseZIndex` (`itemReverseZIndex`).
    - `convert_override` in `fig.rs` and `apply_override` in `rest_import.rs` must propagate `boundVariables`, clear stale master `fills/*` and `strokes/*` variable bindings when `fills` or `strokes` are overridden, swap nested instances on `overriddenSymbolID` (`"componentId"`), and apply auto-layout overrides (`stackPrimarySizing`, `stackCounterSizing`, `stackHorizontalPadding`, `stackPaddingRight`, `stackVerticalPadding`, `stackPaddingBottom`, `stackSpacing`, `stackCounterSpacing`, `stackPrimaryAlignItems`, `stackCounterAlignItems`, `stackChildAlignSelf`, `stackChildPrimaryGrow`, `stackPositioning`, `stackMode`), `componentPropAssignments`, `individualStrokeWeights`, `rectangleCornerRadii`, and `frameMaskDisabled`.

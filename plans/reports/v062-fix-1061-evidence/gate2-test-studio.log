@@ -903,7 +903,7 @@ test clipboard::tests::a_main_pasted_into_itself_or_a_set_stays_a_copy_and_a_pas
 test clipboard::tests::a_main_that_was_cut_or_changed_since_the_copy_is_copied_for_real ... ok
 test clipboard::tests::clipboard_json_roundtrips_non_finite_numbers_and_repairs_legacy_nulls ... ok
 test clipboard::tests::figma_paste_adds_the_layers_centered_selected_with_one_undo_step ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test clipboard::tests::figma_paste_points_instances_at_the_pasted_component_and_drops_foreign_refs ... ok
 test clipboard::tests::instantiate_assigns_fresh_ids_and_links ... ok
 test clipboard::tests::json_roundtrip_and_rejects_foreign_text ... ok

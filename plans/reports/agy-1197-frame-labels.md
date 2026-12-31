@@ -46,7 +46,7 @@ Studio's canvas frame/component/instance name labels now match Figma 126.10.11 a
 | 3d | `cargo test -p designos-app --bin designos --locked` | **PASS** | `3,325` passed; `#1211` (`agents_tab_strip::an_exited_tab_has_its_own_status_dot_and_an_idle_tab_keeps_the_filled_one`) passed `3/3` isolated reruns (pasted below). |
 | 3e | `cargo test -p designos-gpu` | **PASS** | Exits `0` (`60` GPU tests passed, `0` failed; pasted below). |
 | 3f | `python3 scripts/zero_fake_ui_gate.py` & `python3 scripts/check_spacing_relationships.py` | **PASS** | Both exit `0` (`17/17` invariants satisfied; no spacing count above baseline). |
-| 4 | `1440x900` capture at zoom `0.68` + match/differ list vs `figma-fit-68pct.png` | **PASS** | `plans/reports/agy-1197-frame-labels-evidence/studio-fit-68pct.png` (+ `studio-top-left-68pct.png`, `studio-grid-card-68pct.png`) & `figma-fit-68pct.png`. |
+| 4 | `1440x900` capture at zoom `0.68` + match/differ list vs the Figma reference capture (not kept in the repository) | **PASS** | `plans/reports/agy-1197-frame-labels-evidence/studio-fit-68pct.png` (+ `studio-top-left-68pct.png`, `studio-grid-card-68pct.png`). |
 | 5 | Commits `test(app): …` then `fix(app): …`, push branch, delete `out/cargo` | **PASS** | Branch `jangtrinh/agy-1197-frame-labels` pushed to `origin`; `out/cargo` deleted. |
 
 ---
@@ -73,7 +73,7 @@ Studio's canvas frame/component/instance name labels now match Figma 126.10.11 a
 
 ## 6. Visual Capture & Match / Differ List (`1440x900`, Zoom `68%`)
 
-- **Reference:** `plans/reports/agy-1197-frame-labels-evidence/figma-fit-68pct.png` (and `/Users/jangtrinh/Products/design-os-studio/plans/reports/1197-evidence/figma-cover.png`)
+- **Reference:** the Figma capture at `68%` (not kept in the repository)
 - **Studio Captures (`1440x900`, `--zoom 68`):**
   - `plans/reports/agy-1197-frame-labels-evidence/studio-fit-68pct.png` (`--size 1440x900 --zoom 68 --select none --no-toast`)
   - `plans/reports/agy-1197-frame-labels-evidence/studio-top-left-68pct.png` (`--size 1440x900 --zoom 68 --select "A frame with a very long name that overflows" --no-toast`)
@@ -315,7 +315,7 @@ PASS: no count rose above the baseline
 ## Round 2
 
 ### 1. What Could NOT Be Verified First
-- **Figma's internal source constant for the right label inset (`UNKNOWN` in Figma 126.10.11 closed-source binary):** We cannot inspect Figma's internal constant directly (and per task rules never open Figma), so the `4.5px` right inset (`LABEL_RIGHT_INSET = 4.5`) is derived mathematically from the intersection of the measured 11px Inter glyph widths across all seen labels in `figma-fit-68pct.png` (`68%` zoom) and `figma-truncation-narrow-200pct.png` (`200%` zoom).
+- **Figma's internal source constant for the right label inset (`UNKNOWN` in Figma 126.10.11 closed-source binary):** We cannot inspect Figma's internal constant directly (and per task rules never open Figma), so the `4.5px` right inset (`LABEL_RIGHT_INSET = 4.5`) is derived mathematically from the intersection of the measured 11px Inter glyph widths across all seen labels in the Figma reference capture (`68%` zoom) and `figma-truncation-narrow-200pct.png` (`200%` zoom).
 - **40px `"Narrow frame name"` at `zoom = 2.0` vs `zoom = 3.0` (`FACT`):** The full string `"Narrow frame name"` measures `103.9375px` in 11px Inter (`theme::font_body()`), which exceeds the `40px` frame's `80.0px` on-screen width at `zoom = 2.0` even with zero inset (`103.9375 > 80.0`). In Figma's own 200% capture (`plans/reports/1197-evidence/figma-truncation-narrow-200pct.png`), `"Narrow frame name"` at 200% zoom renders `"Narrow fram…"` (`75.3438px`), while `"A frame with a very long name that overflows"` (`236.9375px <= 395.5px`), `"Second frame with a long name too"` (`185.1250px <= 395.5px`), `"Thirty"` (`30.9375px <= 55.5px`), and `"Tiny"` (`22.5000px <= 25.5px`) render their full names at `zoom = 2.0`, and `"Narrow frame name"` renders its full name at `zoom = 3.0` (`120.0px` on screen). Both `zoom = 2.0` and `zoom = 3.0` are asserted in `frame_label_r2_four_labels_match_figma_at_zoom_068_and_full_names_at_zoom_2`.
 
 ### 2. Conclusion & Epistemic Ledger
@@ -346,7 +346,7 @@ PASS: no count rose above the baseline
 
 All candidate strings were measured via `s.ctx.fonts_mut(|f| f.layout_no_wrap(cand.to_string(), theme::font_body(), Color32::WHITE).size().x)` (`Inter` 11px):
 
-| Frame (`w` world) | On-screen `w_px` at `zoom = 0.68` | Candidate String | Measured Width (`11px` Inter) | Figma `68%` String (`figma-fit-68pct.png`) | Condition on `max_w = w_px - inset` | Implied `inset` Bound |
+| Frame (`w` world) | On-screen `w_px` at `zoom = 0.68` | Candidate String | Measured Width (`11px` Inter) | Figma `68%` String (the Figma reference capture) | Condition on `max_w = w_px - inset` | Implied `inset` Bound |
 |---|---|---|---|---|---|---|
 | Ellipsis glyph | — | `"…"` | `9.7500 px` | — | — | — |
 | `"A frame with a very long name that overflows"` (`200px`) | `136.0 px` | `"A frame with a very lo…"`<br>`"A frame with a very lon…"`<br>`"A frame with a very long…"`<br>Full string | `123.8438 px`<br>**`130.3750 px`**<br>`137.1562 px`<br>`236.9375 px` | `"A frame with a very lon…"` | `130.3750 <= 136.0 - inset < 137.1562` | `-1.1562 < inset <= 5.6250` |
@@ -363,7 +363,7 @@ All candidate strings were measured via `s.ctx.fonts_mut(|f| f.layout_no_wrap(ca
   - `"Thirty"` (`w_px = 60.0`): full width `30.9375 <= 60.0 - 4.5 = 55.5` -> full name `"Thirty"` shows.
   - `"Tiny"` (`w_px = 30.0`): full width `22.5000 <= 30.0 - 4.5 = 25.5` -> full name `"Tiny"` shows.
   - `"Narrow frame name"` (`w_px = 80.0`): `"Narrow fram…"` is `75.34375 px` and `"Narrow frame…"` is `81.78125 px`, so `75.34375 <= 80.0 - inset < 81.78125` gives `inset <= 4.65625 px`.
-- **Chosen rule:** `const LABEL_RIGHT_INSET: f32 = 4.5;` (`max_w = (w_px - LABEL_RIGHT_INSET).max(0.0)`), which lies inside `(4.43125, 4.65625]` and reproduces **every single label** in both `figma-fit-68pct.png` and `figma-truncation-narrow-200pct.png` with zero exceptions.
+- **Chosen rule:** `const LABEL_RIGHT_INSET: f32 = 4.5;` (`max_w = (w_px - LABEL_RIGHT_INSET).max(0.0)`), which lies inside `(4.43125, 4.65625]` and reproduces **every single label** in both the Figma reference capture and `figma-truncation-narrow-200pct.png` with zero exceptions.
 
 ---
 
@@ -379,19 +379,19 @@ All candidate strings were measured via `s.ctx.fonts_mut(|f| f.layout_no_wrap(ca
 | 3d | `cargo test -p designos-app --bin designos --locked` | **PASS** | Exits `0` (`3,328` passed, `0` failed on first run; pasted below) |
 | 3e | `cargo test -p designos-gpu` | **PASS** | Exits `0` (`69` GPU tests passed, `0` failed; pasted below) |
 | 3f | `python3 scripts/zero_fake_ui_gate.py` | **PASS** | Exits `0` (`17/17` invariants satisfied; pasted below) |
-| 4 | `1440x900` capture at `68%` of the narrow-frame row next to Figma's | **PASS** | `plans/reports/agy-1197-frame-labels-evidence/r2-studio-narrow-68pct.png`, `r2-studio-fit-68pct.png` vs `figma-fit-68pct.png` |
+| 4 | `1440x900` capture at `68%` of the narrow-frame row next to Figma's | **PASS** | `plans/reports/agy-1197-frame-labels-evidence/r2-studio-narrow-68pct.png`, `r2-studio-fit-68pct.png` vs the Figma reference capture |
 | 5 | Commits `test(app): …` then `fix(app): …`, push branch, delete `out/cargo` | **PASS** | Branch `jangtrinh/agy-1197-frame-labels` pushed to `origin`; `out/cargo` deleted |
 
 ---
 
 ### 5. Visual Capture (`1440x900` at `68%` Zoom, `es-designer` Loaded)
 
-- **Figma Reference (`68%`):** `plans/reports/agy-1197-frame-labels-evidence/figma-fit-68pct.png` (`/Users/jangtrinh/Products/design-os-studio/plans/reports/1197-evidence/figma-fit-68pct.png`)
+- **Figma Reference (`68%`):** not kept in the repository
 - **Studio Round 2 Captures (`1440x900`, `--zoom 68`):**
   - `plans/reports/agy-1197-frame-labels-evidence/r2-studio-narrow-68pct.png` (`--size 1440x900 --zoom 68 --select "Left frame" --no-toast`, centering the long-frame row and narrow-frame row at 68% zoom with all narrow frames unselected)
   - `plans/reports/agy-1197-frame-labels-evidence/r2-studio-fit-68pct.png` (`--size 1440x900 --zoom 68 --select none --no-toast`)
 
-| Frame | World Size | On-Screen Width (`68%`) | Figma `68%` (`figma-fit-68pct.png`) | Studio Round 2 (`r2-studio-narrow-68pct.png`) | Verdict |
+| Frame | World Size | On-Screen Width (`68%`) | Figma `68%` (the Figma reference capture) | Studio Round 2 (`r2-studio-narrow-68pct.png`) | Verdict |
 |---|---|---|---|---|---|
 | `A frame with a very long name that overflows` | `200 × 100` | `136.0 px` | `"A frame with a very lon…"` | `"A frame with a very lon…"` | **Exact Match** |
 | `Second frame with a long name too` | `200 × 100` | `136.0 px` | `"Second frame with a lo…"` | `"Second frame with a lo…"` | **Exact Match** |
@@ -406,7 +406,7 @@ All candidate strings were measured via `s.ctx.fonts_mut(|f| f.layout_no_wrap(ca
 - **`/es:dev` -> `es:feature-dev`**: Executed each Round 2 item as a vertical red-then-green slice (`test(app): …` commit followed by `fix(app): …` commit) with seam-level tests in `crates/designos-app/src/shell/tests/canvas_label_rename.rs`.
 - **`es:rust`**: Followed Law 4 (non-reentrant `parking_lot::RwLock` discipline in `egui`) by ensuring `ctx.fonts_mut` in `measure_label` is never called inside `ctx.data_mut` or `ctx.memory_mut` and holds the font lock only across the pure `elide_with` width closure.
 - **`es:rust-gpu-canvas`**: Preserved `LABEL_RECTS_CACHE` key invariants and verified `canvas::draw::tests::large_page_label_rects_hit_marquee_and_snap_under_5ms` passes under the 5ms budget when measuring with `&egui::Context`.
-- **`es-designer`**: Loaded `design/principles.md`, `design/soul.md`, `craft-floor.md`, and `checklist.md`; verified `scripts/check_spacing_relationships.py` and `scripts/zero_fake_ui_gate.py` pass with zero literal count increases, and inspected `r2-studio-narrow-68pct.png` against `figma-fit-68pct.png`.
+- **`es-designer`**: Loaded `design/principles.md`, `design/soul.md`, `craft-floor.md`, and `checklist.md`; verified `scripts/check_spacing_relationships.py` and `scripts/zero_fake_ui_gate.py` pass with zero literal count increases, and inspected `r2-studio-narrow-68pct.png` against the Figma reference capture.
 - **`es:astra-work` & `es:fable-thinking`**: Measured exact glyph widths in `s.ctx` before choosing the inset rule, verified the mathematical intersection `(4.43125, 4.65625]`, and re-ran all verification gates after the final code edit.
 
 ---

@@ -673,7 +673,7 @@ test canvas::gpu::tests::a_chunk_that_never_reached_the_gpu_restarts_the_refine_
 test canvas::gpu::tests::a_compile_that_still_defers_is_warmed_for_again_but_only_so_often ... ok
 test canvas::gpu::tests::a_dropped_last_chunk_of_a_middle_slice_restarts_without_compiling_the_next_slice ... ok
 test canvas::gpu::tests::a_frame_that_is_one_chunk_is_not_spread ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::gpu::tests::a_refine_compile_that_left_geometry_deferred_goes_to_the_screen_as_nothing ... ok
 test canvas::gpu::tests::a_refine_that_cannot_go_out_in_chunks_gives_up_and_leaves_the_frame_on_screen ... ok
 test canvas::gpu::tests::a_refine_whose_chunks_keep_missing_the_gpu_gives_up_after_two_restarts ... ok

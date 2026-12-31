@@ -971,7 +971,7 @@ test check_designs::tests::painted_behind::a_stroke_band_hides_only_the_text_tha
 test check_designs::tests::painted_behind::a_fully_transparent_child_over_the_text_paints_nothing_so_the_finding_stays ... ok
 test check_designs::tests::painted_behind::a_thin_border_that_does_not_reach_the_text_leaves_the_finding_and_its_fix ... ok
 test check_designs::tests::painted_behind::text_over_a_painted_child_of_a_small_earlier_frame_that_does_not_clip_is_not_checked ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::reconnecting_swaps_the_frame_for_an_instance_in_place_and_undoes_in_one_step ... ok
 test check_designs::tests::resolved_styles::a_style_fix_found_in_dark_is_refused_once_the_frame_is_back_in_light ... ok
 test check_designs::tests::painted_behind::text_over_a_stroke_band_of_its_ancestor_is_not_checked ... ok

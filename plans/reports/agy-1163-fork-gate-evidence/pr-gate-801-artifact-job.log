@@ -132,7 +132,7 @@
 2026-10-26T02:09:55.3107674Z  * [new branch]      task/157-check-designs-incremental-scan -> origin/task/157-check-designs-incremental-scan
 2026-10-26T02:09:55.3108313Z  * [new branch]      task/158-check-designs-rules-thresholds-ignore -> origin/task/158-check-designs-rules-thresholds-ignore
 2026-10-26T02:09:55.3109265Z  * [new branch]      task/159-dev-mode-component-playground -> origin/task/159-dev-mode-component-playground
-2026-10-26T02:09:55.3109863Z  * [new branch]      task/160-verify-vsf-pcp-slots-fixture -> origin/task/160-verify-vsf-pcp-slots-fixture
+2026-10-26T02:09:55.3109863Z  * [new branch]      task/160-verify-enterprise-client-slots-fixture -> origin/task/160-verify-enterprise-client-slots-fixture
 2026-10-26T02:09:55.3110425Z  * [new branch]      task/240-shared-design-context-data -> origin/task/240-shared-design-context-data
 2026-10-26T02:09:55.3110897Z  * [new branch]      task/247-get-libraries  -> origin/task/247-get-libraries
 2026-10-26T02:09:55.3111324Z  * [new branch]      task/276-web-capture-script -> origin/task/276-web-capture-script

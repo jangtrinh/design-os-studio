@@ -12,12 +12,13 @@ import text_styles_plan  # noqa: E402
 import variables_plan as plan_mod  # noqa: E402
 from components.env import Env  # noqa: E402
 from rest_ir import walk  # noqa: E402
+from private_ban_tokens import banned_words  # noqa: E402
 
 PLAN = plan_mod.build_plan(str(REPO))
 ENV = Env(str(REPO), PLAN, icon_lib.IconLib(str(REPO)))
 SPECS = {s["name"]: s for s in components.discover()}
 STYLES = {f"{role} / {label}" for role, label, *_ in text_styles_plan.ROLES}
-KIT_WORDS = ("untitled", "vsf", "pcp", "olivia", "desktop", "mobile", "tabs and button", "dashboards", "swatch", "press logo", "logomark", "company logo", "cta")
+KIT_WORDS = banned_words("untitled", "olivia", "desktop", "mobile", "tabs and button", "dashboards", "swatch", "press logo", "logomark", "company logo", "cta")
 
 
 def build(name):

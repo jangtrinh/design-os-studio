@@ -1046,7 +1046,7 @@ test fig_export::comment_notice_tests::an_export_of_a_document_without_comments_
 test fig_export::tests::a_relative_file_path_still_exports_to_a_full_path ... ok
 test fig_export::tests::a_test_never_opens_a_real_file_manager ... ok
 test fig_export::comment_notice_tests::export_new_counts_the_comment_threads_the_file_leaves_out ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::subtree_bounds::the_bounds_never_change_what_is_found_behind_a_text ... ok
 test fig_export::tests::export_copy_reports_a_failed_write ... ok
 test fig_export::tests::a_second_palette_export_does_not_replace_the_first ... ok

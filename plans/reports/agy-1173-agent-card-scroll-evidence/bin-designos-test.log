@@ -1157,7 +1157,7 @@ test font_refit::tests::after_edits::undo_and_redo_after_the_refit_bring_back_th
 test font_refit::tests::an_edit_that_leaves_the_box_alone_does_not_make_a_file_text_ours ... ok
 test font_refit::tests::after_edits::a_text_whose_second_face_arrives_later_is_fitted_again ... ok
 test font_refit::tests::guards::a_face_landing_during_a_gesture_does_not_re_measure_a_hugging_text_the_layout_resized ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test font_refit::tests::guards::a_text_that_a_layout_resized_between_two_slices_is_left_alone ... ok
 test font_refit::tests::texts_in_other_families_are_left_alone ... ok
 test font_refit::tests::recorded_edits::a_refit_after_a_recorded_step_makes_its_undo_solve_layout_again ... ok

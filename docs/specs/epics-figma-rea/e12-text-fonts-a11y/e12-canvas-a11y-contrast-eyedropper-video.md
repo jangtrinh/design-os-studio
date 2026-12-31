@@ -12,7 +12,7 @@
 
 ## Answer first
 
-- **AccessKit Canvas A11y Tree Performance (`<= 1 ms`)**: Built directly from `SceneIndex::query_rect` viewport culling rather than walking the whole scene graph. Guarantees sub-millisecond tree generation even on massive 723,000-node documents (e.g. VSF - PCP). Adheres strictly to Studio invariants: **zero `doc.to_json()` in `doc_hash`**, and **zero `TileView::rev` bumps on focus/selection navigation** `[FACT - seen / ARCHITECTURE]`.
+- **AccessKit Canvas A11y Tree Performance (`<= 1 ms`)**: Built directly from `SceneIndex::query_rect` viewport culling rather than walking the whole scene graph. Guarantees sub-millisecond tree generation even on massive 723,000-node documents (e.g. the enterprise client file). Adheres strictly to Studio invariants: **zero `doc.to_json()` in `doc_hash`**, and **zero `TileView::rev` bumps on focus/selection navigation** `[FACT - seen / ARCHITECTURE]`.
 - **F6 5-Region Landmark Cycling & Keyboard Nudges**: Implements keyboard accessibility parity:
   - `F6` cycles forward: `Top Header` $\to$ `Left Pages/Layers` $\to$ `Canvas Viewport` $\to$ `Right Properties` $\to$ `Toolbar`. `Shift+F6` cycles backward.
   - Nudge steps: Arrow key = `1px`, `Shift` + Arrow = `10px`.
@@ -99,7 +99,7 @@ When `app.theme.enhanced_contrast` is enabled or OS reports high contrast:
 
 | Test Vector ID | Setup / Action | Expected Result | Epistemic Status |
 |---|---|---|---|
-| **V-E12-A11Y1**| Open 723,000-node document "VSF - PCP". Request AccessKit tree. | Tree generated in $< 1.0\text{ ms}$. `TileView::rev` is unchanged. | `[FACT - seen / BENCHMARK]` |
+| **V-E12-A11Y1**| Open 723,000-node document "enterprise-client". Request AccessKit tree. | Tree generated in $< 1.0\text{ ms}$. `TileView::rev` is unchanged. | `[FACT - seen / BENCHMARK]` |
 | **V-E12-A11Y2**| Focus in Top Header. Press `F6`. | Focus moves to Left Sidebar (Pages/Layers). | `[FACT - seen]` |
 | **V-E12-A11Y3**| Select layer on canvas. Press `ArrowRight`. Then `Shift + ArrowRight`. | Layer `x` increases by `1.0px`. Then increases by `10.0px`. | `[FACT - seen]` |
 | **V-E12-CONT1**| Enable Enhanced Contrast mode in Settings. | Selection ring switches to 2px dual halo; all text passes 7:1 contrast. | `[FACT - seen]` |
@@ -289,7 +289,7 @@ impl VideoTextureSlot {
 
 ```bash
 # Test 1: AccessKit tree generation benchmark (< 1ms on large document)
-cargo test -p designos-app test_accesskit_canvas_tree_generation_speed -- --skip vsf_pcp
+cargo test -p designos-app test_accesskit_canvas_tree_generation_speed -- --skip large_client
 
 # Test 2: F6 landmark navigation cycle
 cargo test -p designos-app test_f6_landmark_cycling_order

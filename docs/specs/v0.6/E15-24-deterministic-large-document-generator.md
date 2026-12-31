@@ -10,7 +10,7 @@ As the team, we want edit-task fixtures that are big (10k, 100k and 1M nodes), r
 
 ## 2. Current state
 
-- FACT: no generator exists. The large benchmark used for performance work is a client file (CLAUDE.md §3, "VSF - PCP.fig"), which the owner bans from the eval.
+- FACT: no generator exists. The large benchmark used for performance work is a client file (CLAUDE.md §3, "enterprise-client.fig"), which the owner bans from the eval.
 - FACT: the document model holds nodes in a `BTreeMap<NodeId, Node>`, pages in `Vec<NodeId>`, variables and collections in `BTreeMap`s (`crates/designos-doc/src/lib.rs:147-162`), so serialisation order is stable.
 - FACT: `apply_spec` builds subtrees from `NodeSpec` (`crates/designos-doc/src/spec.rs:360`); E15-1 adds instances and E15-3 variable references.
 - FACT: open kits allowed by licence: shadcn/ui (MIT) and IBM Carbon (Apache-2.0), recorded in E15-23.

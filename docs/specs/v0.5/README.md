@@ -17,7 +17,7 @@ These specs follow the spec-ready gate in `docs/releasing.md` (owner decision of
 
 | Issue | Title | Spec | Status (2026-10-18) |
 |---|---|---|---|
-| #160 | Verify VSF - PCP.fig slot data, synthetic fixture | [160](160-verify-vsf-pcp-slot-data-and-synthetic-fixture.md) | PR #495, changes requested (1 MAJOR); release session fixing |
+| #160 | Verify enterprise-client.fig slot data, synthetic fixture | [160](160-verify-enterprise-client-slot-data-and-synthetic-fixture.md) | PR #495, changes requested (1 MAJOR); release session fixing |
 | #111 | Reject raw-number slot-list fallback | [111](111-reject-raw-number-slot-list-fallback.md) | PR #492, not yet reviewed |
 | #112 | Slot doc-op semantics, unknown SlotPropConfig keys | [112](112-slot-doc-op-semantics-and-unknown-slot-config-keys.md) | PR #493, 1 MAJOR (Duplicate/Paste keep the guid); release session fixing |
 | #107 | Real preferredValues object (SLOT, INSTANCE_SWAP) | [107](107-real-preferred-values-object-for-slot-and-instance-swap.md) | PR #510, 2 open MAJORs (round 2); release session fixing |
@@ -87,7 +87,7 @@ Method: read-only string extraction (`rg -a`, `strings`) from the Figma 126.9.13
   - `SlotSettings.stretchChildOnInsert` = "apply counter-axis fill";
   - `displayEmptyByDefault` = "slot highlight is always shown on empty instances";
   - `SlotNode.limitViolations` ∈ {`BELOW_MIN`, `ABOVE_MAX`, `HAS_NON_PREFERRED`}; edits that break limits do not throw.
-- The owner's `VSF - PCP.fig` (124,453,334 bytes): measured on issue #160 with 0 slot records and 15 INSTANCE_SWAP `preferredValues` objects. Not re-decoded for these specs. The file was not copied, and no content from it is quoted.
+- The owner's `enterprise-client.fig` (124,453,334 bytes): measured on issue #160 with 0 slot records and 15 INSTANCE_SWAP `preferredValues` objects. Not re-decoded for these specs. The file was not copied, and no content from it is quoted.
 
 ## Unresolved questions
 

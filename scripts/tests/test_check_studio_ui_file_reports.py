@@ -20,6 +20,7 @@ import check_studio_ui_file as gate  # noqa: E402
 import studio_ui_gate_pair as pair  # noqa: E402
 import studio_ui_gate_size as size  # noqa: E402
 from studio_ui_gate_fixtures import GREY, REGISTRY, THEME_SRC, make_doc  # noqa: E402
+from private_ban_tokens import private_tokens  # noqa: E402
 
 STUB_TOKEN_MAP = {"BG_SECONDARY": "colors.surface", "SPACE_FACT": "spacing.space-1", "SPACE_INLINE": "spacing.space-2"}
 
@@ -85,10 +86,11 @@ class OpacityEntryTest(unittest.TestCase):
 
 
 class ContentLineTest(unittest.TestCase):
-    def test_the_gate_names_the_fourteen_deny_terms_it_scans_for(self):
+    def test_the_gate_names_how_many_deny_terms_it_scans_for(self):
         code, text = run_gate(make_doc())
         self.assertEqual(code, 0)
-        self.assertRegex(text, r"G4 content: \d+ strings and keys vs 14 deny terms, 0 hits")
+        terms = 13 + len(private_tokens())  # 12 static names and kit terms, the neutral token, then the private ones
+        self.assertRegex(text, rf"G4 content: \d+ strings and keys vs {terms} deny terms, 0 hits")
 
     def test_a_kit_only_name_fails_the_gate(self):
         doc = make_doc()

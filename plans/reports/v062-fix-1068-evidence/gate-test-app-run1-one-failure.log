@@ -1026,7 +1026,7 @@ test font_refit::tests::an_edit_that_leaves_the_box_alone_does_not_make_a_file_t
 test font_refit::tests::guards::a_face_landing_during_a_gesture_does_not_re_measure_a_hugging_text_the_layout_resized ... ok
 test font_refit::tests::one_pass_per_arrival_then_nothing_more ... ok
 test font_refit::tests::open_edit::a_refit_that_lands_while_an_edit_is_open_leaves_that_edit_unrecorded_and_its_undo_consistent ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test font_refit::tests::the_time_is_checked_before_each_text_so_a_slice_without_time_fits_one ... ok
 test font_refit::tests::recorded_edits::a_refit_after_a_recorded_step_makes_its_undo_solve_layout_again ... ok
 test font_refit::tests::undone_edits::a_letter_typed_into_a_wrapped_text_without_a_new_line_and_undone_leaves_the_files_box ... ok

@@ -4,7 +4,6 @@ gate data is complete (every measured region has a cap, every cap that is not th
 Run: python3 -B -m unittest scripts.tests.test_studio_ui_screens_w4b
 """
 import json
-import re
 import sys
 import unittest
 from pathlib import Path
@@ -21,9 +20,10 @@ import screens  # noqa: E402
 from components import dialogs_compare  # noqa: E402
 from regions_editor_fixtures import ENV  # noqa: E402
 from screens.gap_dialogs_data import DIALOG  # noqa: E402
+from private_ban_tokens import deny_regex  # noqa: E402
 
 REGISTRY = json.loads((REPO / "design/component-registry.json").read_text(encoding="utf-8"))
-DENY = re.compile(r"untitled|vsf|pcp|olivia|figma|❖", re.I)
+DENY = deny_regex("untitled", "olivia", "figma", "❖")
 EDITOR_DESIGN = ("f-edit-style-color", "f-effect-styles", "f-effects-menu", "f-picker", "f-picker-gradient", "f-stroke-settings", "f-type-details", "fill-d9", "edit-style-effect",
                  "edit-style-grid", "edit-style-text", "effect-glass", "effect-noise", "effect-texture", "grid-styles", "micro-inspector-math", "micro-typography-multiedit",
                  "micro-components-variables")

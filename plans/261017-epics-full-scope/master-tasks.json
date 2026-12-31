@@ -6,7 +6,7 @@
   },
   {
    "title": "v0.5 Components",
-   "description": "Headline: Slots (existing milestone). Adds slot canvas UX, migrate-to-slots, slots in codegen, Check designs numbers/libraries/scale/rule parity, component playground. Infra: E3-15 verify the owner's VSF - PCP.fig slot data."
+   "description": "Headline: Slots (existing milestone). Adds slot canvas UX, migrate-to-slots, slots in codegen, Check designs numbers/libraries/scale/rule parity, component playground. Infra: E3-15 verify the owner's enterprise-client.fig slot data."
   },
   {
    "title": "v0.6 Effects & Export",
@@ -525,8 +525,8 @@
   {
    "id": "E3-15",
    "epic": "E3",
-   "title": "Verify the owner's VSF - PCP.fig carries slot data and derive a synthetic slot fixture",
-   "body": "**Epic:** E3 (#16) | **Pack:** v0.5 Components | **Size/Prio:** S / P1\n\n### Context\nFeeds #107 (preferredValues shape) and #110 (Figma numbering, Figma.app open). 0 slot hits in 6,045 cached files per the PR #49 review.\n\n### Acceptance criteria\n1. Report counts of isSlot (463), isSlotContent (495) and SLOT props found in /Users/jang/Downloads/VSF - PCP.fig\n2. If zero: stop and report to the owner (no fixture invented)\n3. If present: a minimal synthetic fixture reproduces the structure with no owner content; any test that reads the real file is skipped when the path is absent\n\n### Test seam\nlocal scan + fixture test\n\n### Touches\ndesignos-fig testkit fixtures (synthetic only)\n\n### Deps\n#31\n\n### Owner rulings\nR2.6: VSF - PCP.fig is the slot reference; verify first; never commit the file (owner's private file, 124 MB).\n\n### Source\nplans/261017-epics-full-scope/owner-decisions-and-cross-check.md\n\nVisual evidence (screenshot or terminal capture) is required in the PR.",
+   "title": "Verify the owner's enterprise-client.fig carries slot data and derive a synthetic slot fixture",
+   "body": "**Epic:** E3 (#16) | **Pack:** v0.5 Components | **Size/Prio:** S / P1\n\n### Context\nFeeds #107 (preferredValues shape) and #110 (Figma numbering, Figma.app open). 0 slot hits in 6,045 cached files per the PR #49 review.\n\n### Acceptance criteria\n1. Report counts of isSlot (463), isSlotContent (495) and SLOT props found in /Users/jang/Downloads/enterprise-client.fig\n2. If zero: stop and report to the owner (no fixture invented)\n3. If present: a minimal synthetic fixture reproduces the structure with no owner content; any test that reads the real file is skipped when the path is absent\n\n### Test seam\nlocal scan + fixture test\n\n### Touches\ndesignos-fig testkit fixtures (synthetic only)\n\n### Deps\n#31\n\n### Owner rulings\nR2.6: enterprise-client.fig is the slot reference; verify first; never commit the file (owner's private file, 124 MB).\n\n### Source\nplans/261017-epics-full-scope/owner-decisions-and-cross-check.md\n\nVisual evidence (screenshot or terminal capture) is required in the PR.",
    "prio": "P1",
    "size": "S",
    "touches": "designos-fig testkit fixtures (synthetic only)",
@@ -805,7 +805,7 @@
    "id": "E4-8",
    "epic": "E4",
    "title": "Add the TransformGroup node with linear and radial repeat",
-   "body": "**Epic:** E4 (#17) | **Pack:** v0.15 Repeat & pattern | **Size/Prio:** L / P1\n\n### Acceptance criteria\n1. Radial x12 renders CPU = GPU\n2. 40x40 copies pan within 8 ms on the VSF page\n3. No new GPU Program\n\n### Test seam\nrender + hit tests\n\n### Touches\nnode.rs, index.rs, designos-render, designos-gpu compile.rs\n\n### Deps\nE4-1\n\n### Source\nplans/261017-epics-full-scope/full-scope-e4-e6-e9.md\n\nVisual evidence (screenshot or terminal capture) is required in the PR.",
+   "body": "**Epic:** E4 (#17) | **Pack:** v0.15 Repeat & pattern | **Size/Prio:** L / P1\n\n### Acceptance criteria\n1. Radial x12 renders CPU = GPU\n2. 40x40 copies pan within 8 ms on the client page\n3. No new GPU Program\n\n### Test seam\nrender + hit tests\n\n### Touches\nnode.rs, index.rs, designos-render, designos-gpu compile.rs\n\n### Deps\nE4-1\n\n### Source\nplans/261017-epics-full-scope/full-scope-e4-e6-e9.md\n\nVisual evidence (screenshot or terminal capture) is required in the PR.",
    "prio": "P1",
    "size": "L",
    "touches": "node.rs, index.rs, designos-render, designos-gpu compile.rs",
@@ -4005,7 +4005,7 @@
   },
   {
    "issue": 31,
-   "add_text": "Hot-file queue (2026-10-17): the PR #49 review fixes (H1, L1, M1) are position 11, the first v0.5 hot-file merge. Follow-ups are filed as #107-#112; slot reference file is the owner's VSF - PCP.fig, verified by E3-15 (never committed)."
+   "add_text": "Hot-file queue (2026-10-17): the PR #49 review fixes (H1, L1, M1) are position 11, the first v0.5 hot-file merge. Follow-ups are filed as #107-#112; slot reference file is the owner's enterprise-client.fig, verified by E3-15 (never committed)."
   },
   {
    "issue": 37,
@@ -4021,11 +4021,11 @@
   },
   {
    "issue": 107,
-   "add_text": "Owner ruling R2.6 (2026-10-17): use the real `preferredValues` shape found in the owner's `VSF - PCP.fig` once E3-15 verifies it contains slot data. Never commit that file; tests use the synthetic fixture from E3-15."
+   "add_text": "Owner ruling R2.6 (2026-10-17): use the real `preferredValues` shape found in the owner's `enterprise-client.fig` once E3-15 verifies it contains slot data. Never commit that file; tests use the synthetic fixture from E3-15."
   },
   {
    "issue": 110,
-   "add_text": "Owner ruling R2.6 (2026-10-17): the Figma.app open check uses the owner's `VSF - PCP.fig` as the slot reference, after E3-15 confirms it carries slot data (isSlot=463 / isSlotContent=495 / SLOT props). If it has none, E3-15 reports to the owner first. Never commit the file."
+   "add_text": "Owner ruling R2.6 (2026-10-17): the Figma.app open check uses the owner's `enterprise-client.fig` as the slot reference, after E3-15 confirms it carries slot data (isSlot=463 / isSlotContent=495 / SLOT props). If it has none, E3-15 reports to the owner first. Never commit the file."
   },
   {
    "issue": 43,
@@ -4065,7 +4065,7 @@
   },
   {
    "issue": 16,
-   "add_text": "Owner rulings: slot reference file = owner's VSF - PCP.fig, verify first, never commit (R2.6, task E3-15); Check designs number suggestions are exact matches only (R2.7); component playground is built (E3-14)."
+   "add_text": "Owner rulings: slot reference file = owner's enterprise-client.fig, verify first, never commit (R2.6, task E3-15); Check designs number suggestions are exact matches only (R2.7); component playground is built (E3-14)."
   },
   {
    "issue": 17,

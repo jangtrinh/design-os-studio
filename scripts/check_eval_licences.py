@@ -14,6 +14,9 @@ try:
 except ModuleNotFoundError:  # pragma: no cover
     tomllib = None  # type: ignore[assignment]
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from private_ban_tokens import private_tokens  # noqa: E402
+
 VALID_KINDS = {"dataset", "weights", "kit", "skills", "knowledge", "font"}
 VALID_USES = {"eval-only-cache", "eval-redistribute", "ship-in-app", "ship-in-skills", "excluded"}
 VALID_REVIEWS = {"approved", "pending", "rejected"}
@@ -246,10 +249,10 @@ def check_repo(root: pathlib.Path, write_third_party: bool = False) -> tuple[int
 
     findings: list[str] = []
     ban_regexes: list[tuple[str, re.Pattern[str]]] = []
-    for pat_str in ban_cfg["patterns"]:
+    for pat_str in [*ban_cfg["patterns"], *(rf"(?i)\b{re.escape(t)}\b" for t in private_tokens(root))]:
         try:
             raw_pat = str(pat_str)
-            # A token is bounded by non-alphanumeric characters (spec edge 3): `pcpx` is clean, `pcp-free.md` is not.
+            # A token is bounded by non-alphanumeric characters (spec edge 3): `acmecorpx` is clean, `acmecorp-free.md` is not.
             compiled_pat = re.sub(r"\\b(\w+)\\b", r"(?<![A-Za-z0-9])\1(?![A-Za-z0-9])", raw_pat)
             ban_regexes.append((raw_pat, re.compile(compiled_pat)))
         except re.error as exc:

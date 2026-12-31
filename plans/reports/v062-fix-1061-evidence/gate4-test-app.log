@@ -952,7 +952,7 @@ test comments::model::tests::rotated_parents_are_handled ... ok
 test clipboard::tests::undoing_a_figma_paste_keeps_an_image_the_document_already_held ... ok
 test clipboard::tests::undoing_a_figma_paste_takes_its_images_along_and_redo_brings_them_back ... ok
 test comments::settings::tests::a_v060_settings_file_still_loads_after_the_dock_was_removed ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test comments::settings::tests::os_user_is_never_empty ... ok
 test check_designs::tests::scale::sliced_audit_equals_synchronous_audit ... ok
 test comments::tests::each_undo_reverts_exactly_one_edit ... ok

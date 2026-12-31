@@ -144,6 +144,6 @@ All coding agents implementing fixes from these specifications must follow the i
 3. **Preserve `interactive()` Guard in `designos-gpu` (`crates/designos-gpu/src/compile.rs`):**
    Keep all LOD approximations strictly guarded by `self.interactive()` so headless reference tests (`cargo test -p designos-gpu`) remain bit-exact against CPU reference rendering.
 4. **Testing Invariant:**
-   Always append `-- --skip vsf_pcp` to all `cargo test -p designos-fig` invocations to skip the 1.05M-node enterprise fixture unless specifically benchmarking memory.
+   Always append `-- --skip large_client` to all `cargo test -p designos-fig` invocations to skip the 1.05M-node enterprise fixture unless specifically benchmarking memory.
 5. **Clean-Room Verification:**
    Zero proprietary Figma source code is included in these specs or implementations. All structures and algorithms are idiomatic clean-room Rust implementations based on observable binary behavior, schema fields, and runtime AST semantics.

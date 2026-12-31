@@ -1065,7 +1065,7 @@ test decks::tests::slide_order_and_layout_restore_together_on_undo ... ok
 test comments::settings::tests::in_progress_stale_minutes_roundtrip_and_clamp ... ok
 test dev::annot::tests::callout_moves_left_without_room_and_avoids_other_labels ... ok
 test dev::annot::tests::callout_sits_right_of_the_layer_and_connects_to_its_edge ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test dev::color::tests::css_values_include_combined_alpha_once ... ok
 test dev::color::tests::hsl_handles_achromatic_and_all_hue_sectors ... ok
 test dev::highlight::tests::a_line_is_as_wide_as_its_characters_and_keeps_its_indent ... ok

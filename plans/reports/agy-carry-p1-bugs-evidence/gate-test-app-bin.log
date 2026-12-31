@@ -695,7 +695,7 @@ test canvas::gpu::tests::deferred_geometry_is_built_from_the_list_and_the_page_i
 test canvas::gpu::tests::gpu_view_is_at_rest_only_once_the_refine_compile_has_run ... ok
 test canvas::gpu::tests::idle_sequence_refines_exactly_once_then_goes_silent ... ok
 test canvas::gpu::tests::key_change_restarts_the_idle_delay ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::gpu::tests::moving_the_view_abandons_a_refine_in_progress ... ok
 test canvas::gpu::tests::no_refine_before_the_idle_delay ... ok
 test canvas::gpu::tests::refine_chunks_stay_within_the_per_frame_budget ... ok

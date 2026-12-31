@@ -1,5 +1,4 @@
 """Shared by the editor-shell region tests (not a test module): the real Semantic plan, the discovered specs and small readers of the IR a builder returns."""
-import re
 import sys
 from pathlib import Path
 
@@ -13,6 +12,7 @@ import text_styles_plan  # noqa: E402
 import variables_plan as plan_mod  # noqa: E402
 from components.env import Env  # noqa: E402
 from rest_ir import walk  # noqa: E402
+from private_ban_tokens import deny_regex  # noqa: E402
 
 PLAN = plan_mod.build_plan(str(REPO))
 ENV = Env(str(REPO), PLAN, icon_lib.IconLib(str(REPO)))
@@ -20,7 +20,7 @@ SPECS = {s["name"]: s for s in components.discover()}
 STYLES = {f"{role} / {label}" for role, label, *_ in text_styles_plan.ROLES}
 SIZE = {"Navigation/TitleBar": (1440, 28), "Navigation/TopTabBar": (1440, 32), "Navigation/LeftRail": (49, 868), "Panel/LeftLayers": (241, 868), "Panel/RightInspector": (241, 868),
         "Navigation/BottomCanvasToolbar": (512, 48), "Navigation/Rulers": (909, 868)}
-DENY = re.compile(r"untitled|vsf|pcp|olivia|figma", re.I)
+DENY = deny_regex("untitled", "olivia", "figma")
 
 
 def build(name, **values):

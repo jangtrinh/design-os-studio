@@ -102,7 +102,7 @@ Shared files, merge one at a time in this order: `crates/designos-doc/src/spec.r
 - All AI goes through the user's agent CLI (R4.13). No model is bundled in the app.
 - Auto-fix makes safe fixes with a diff report and is configurable (E15-13/E15-14).
 - Skills: adopt the MIT `jakubkrehel/skills` with attribution, plus the design:os CLI skill and the ease-design knowledge set (`/Users/jang/Products/ease-design`: `knowledge/`, `prompts/`, its scoring scripts); write our own where needed; skip anything without a licence.
-- The eval never uses client files (no VSF-PCP). Open kits and self-generated large files only.
+- The eval never uses client files (no enterprise client files). Open kits and self-generated large files only.
 - Parallel agents are hard-locked to their frames (RD-3, #572).
 - Colour is Display P3 per document.
 - Variables JSON is two separate formats (owner ruling 2026-10-19, #138): `figma-native` exactly as Figma writes it, and strict W3C DTCG 2025.10 with our metadata only under `org.designos`. Never a hybrid.

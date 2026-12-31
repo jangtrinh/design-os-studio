@@ -86,7 +86,7 @@ test canvas::interact::tests::prepare_image_accepts_png_jpeg_webp ... ok
 test canvas::reorder::tests::indicator_is_a_vertical_line_in_the_gap ... ok
 test canvas::reorder::tests::non_auto_layout_parents_have_no_insertion ... ok
 test canvas::reorder::tests::vertical_frames_use_the_y_axis ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::rulers::tests::steps_are_nice_and_wide_enough ... ok
 test canvas::rulers::tests::values_format_without_noise ... ok
 test canvas::rulers::tests::ticks_cover_range_with_majors_on_steps ... ok
@@ -831,7 +831,7 @@ test canvas::rulers::tests::values_format_without_noise ... ok
 test canvas::interact::tests::prepare_image_accepts_png_jpeg_webp ... ok
 test canvas::snap::tests::no_snap_outside_threshold ... ok
 test canvas::snap::tests::picks_closest_candidate ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::snap::tests::snaps_centers ... ok
 test canvas::snap::tests::snaps_left_edge_to_other_right_edge ... ok
 test canvas::interact::tests::place_video_makes_a_poster_layer_with_a_video_sidecar ... ok

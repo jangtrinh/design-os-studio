@@ -1040,7 +1040,7 @@ test check_designs::tests::safety::a_detached_frame_whose_label_was_edited_is_re
 test check_designs::tests::safety::a_source_id_shared_by_two_components_resolves_to_the_lower_id ... ok
 test check_designs::tests::safety::an_ancestors_opacity_scales_the_text_alpha_too ... ok
 test check_designs::tests::safety::a_variable_that_holds_in_every_mode_wins_over_one_that_only_matches_in_this_mode ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::safety::an_ancestors_opacity_dims_the_backdrop_of_the_frames_inside_it ... ok
 test check_designs::tests::safety::detached_symbols_resolve_to_main_components_by_source_id_only ... ok
 test check_designs::tests::safety::a_page_scope_on_a_page_that_still_exists_is_not_moved ... ok

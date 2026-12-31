@@ -16,7 +16,7 @@
 ## User Stories & Gherkin Acceptance Criteria
 
 ### US-1: Lossless `.fig` Import & Instance Override Resolution
-**As a** product designer importing a complex Figma `.fig` file (`VSF - PCP.fig`),
+**As a** product designer importing a complex Figma `.fig` file (`enterprise-client.fig`),
 **I want** every Auto-Layout frame, variable-bound text/padding token, swapped nested icon instance, and overridden badge color to match Figma 100%,
 **So that** I can review and iterate on production design systems without visual regressions.
 

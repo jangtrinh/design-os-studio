@@ -4,7 +4,6 @@ kept rects are the capture's overlays, and the one pinned widget rect is a real 
 Run: python3 -B -m unittest scripts.tests.test_studio_ui_screens_w4a_gate
 """
 import json
-import re
 import sys
 import tempfile
 import unittest
@@ -19,12 +18,13 @@ import screen_masks as sm  # noqa: E402
 import studio_ui_gate_screen_data as gd  # noqa: E402
 from screens import w4a_menus  # noqa: E402,F401  (the screens import cleanly with the gate data)
 from evidence.capture_dirs import captures_dir  # noqa: E402
+from private_ban_tokens import deny_regex  # noqa: E402
 
 GATE = HERE.parent / "studio_ui_file" / "screens" / "w4a_gate.py"
 _MOD = gd._module(GATE)  # this batch's module alone: the other batches' states are theirs, and a merged tree holds all four
 DATA = {t: dict(getattr(_MOD, t, None) or {}) for t in gd.TABLES}
 STATES = sorted(DATA["REGIONS"])
-DENY = re.compile(r"untitled|vsf|pcp|olivia|figma|❖", re.I)
+DENY = deny_regex("untitled", "olivia", "figma", "❖")
 MENUS = {"d-menu-main": [(12, 44, 210, 581)], "d-menu-main-file": [(12, 44, 210, 581), (222, 142, 265, 434)], "d-menu-shape": [(619, 636, 246, 208)], "d-menu-zoom": [(1216, 44, 212, 453)],
          "picker-page": [(960, 123, 240, 498)], "micro-layer-picker": [(680, 410, 220, 294)]}
 VTOOLS = {"micro-vector-edit": [(618, 800, 252, 28)]}  # the capture's `vtool:Move` + `vtool:Bend` + `vtool:Paint bucket` named rects (618.5, 800, 252, 28), not an `overlays` entry
