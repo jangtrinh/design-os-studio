@@ -4,10 +4,10 @@
   "projectId": "designos-studio",
   "sources": [
     {
-      "id": "src-vsf-pcp-ui-audit",
+      "id": "src-enterprise-client-ui-audit",
       "projectId": "designos-studio",
       "learnedAt": "2026-10-15T10:00:00Z",
-      "evidenceRef": "plans/reports/audit-261016-vsf-pcp-ui-craft.md",
+      "evidenceRef": "plans/reports/audit-261016-enterprise-client-ui-craft.md",
       "lesson": "Enforce a 4-step Zinc dark hierarchy, strict Purple Ban (#06B6D4 Cyan for components, #E36323 Brand Orange), 24x24px pointer targets (28px controls D12, uniform 28px header tabs D116), concentric radii (D92), and separate monospace count pills (D6, D85)."
     },
     {
@@ -35,7 +35,7 @@
   "applications": [
     {
       "id": "app-token-authority-cyan",
-      "sourceIds": ["src-vsf-pcp-ui-audit"],
+      "sourceIds": ["src-enterprise-client-ui-audit"],
       "appliedAt": "2026-10-16T01:20:00Z",
       "relevance": "Unifies single token authority between Rust egui theme constants and DTCG tokens while eliminating purple accents and WCAG AA contrast gaps.",
       "decisionRef": "design/principles.md",
@@ -44,16 +44,16 @@
     },
     {
       "id": "app-home-data-truth",
-      "sourceIds": ["src-home-section-truth", "src-vsf-pcp-ui-audit"],
+      "sourceIds": ["src-home-section-truth", "src-enterprise-client-ui-audit"],
       "appliedAt": "2026-10-16T01:21:00Z",
       "relevance": "Applies truthful per-section filtering, dedicated empty states, interactive starter templates, and concentric 8px/4px thumbnail card radii in the Home workspace.",
       "decisionRef": "design/soul.md",
       "artifactRef": "crates/designos-app/src/home/mod.rs",
-      "outcomeRef": "plans/reports/audit-261016-vsf-pcp-ui-craft.md"
+      "outcomeRef": "plans/reports/audit-261016-enterprise-client-ui-craft.md"
     },
     {
       "id": "app-inspector-craft-footer",
-      "sourceIds": ["src-vsf-pcp-ui-audit", "src-figma-wasm-re"],
+      "sourceIds": ["src-enterprise-client-ui-audit", "src-figma-wasm-re"],
       "appliedAt": "2026-10-16T01:22:00Z",
       "relevance": "Normalizes right-inspector segmented tabs to 28px (D116), extracts layer/property counts into monospace Badge/StatusCount pills (D6, D85), and adds a dedicated 36px status/telemetry footer.",
       "decisionRef": "design/principles.md",
@@ -86,7 +86,7 @@
     },
     {
       "id": "def-purple-component-inline-colors",
-      "sourceId": "src-vsf-pcp-ui-audit",
+      "sourceId": "src-enterprise-client-ui-audit",
       "escapedAt": "2026-10-15T12:10:00Z",
       "correctedAt": "2026-10-16T01:24:00Z",
       "rootCause": "Legacy component badges and inspector rows used inline #9747FF/#8755E9 purple literals and #71717A neutral text that fell below 4.5:1 AA contrast.",

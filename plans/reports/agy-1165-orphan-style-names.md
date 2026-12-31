@@ -343,7 +343,7 @@ Running tests/mask_band.rs
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 Running tests/multi_style_text.rs
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
-Running tests/pcp_text_line_height.rs
+Running tests/client_text_line_height.rs
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
 Running tests/rest_import.rs
 test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s

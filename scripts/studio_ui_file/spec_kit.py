@@ -56,6 +56,6 @@ def row(name, children, gap="space/inline", pad=None, **kw):
 
 
 def section(name, content, x, y, width, height):
-    """Dark section holding one content column at the 200 px section padding (VSF canvas rule)."""
+    """Dark section holding one content column at the 200 px section padding (house canvas rule)."""
     content = dict(content, x=200, y=200)
     return box(name, kind="section", fill="color/bg", width=width, height=height, x=x, y=y, children=[content])

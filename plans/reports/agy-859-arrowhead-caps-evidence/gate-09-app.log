@@ -809,7 +809,7 @@ test canvas::textsession::tests::an_edit_that_adds_a_face_does_not_refetch_or_re
 test agent_turn_ledger::tests::user_drag_of_auto_layout_frame_between_two_agent_writes_survives_revert ... ok
 test canvas::textsession::tests::ctrl_a_and_clipboard_text ... ok
 test canvas::textsession::tests::ctrl_b_requests_the_bold_face_of_a_downloaded_family ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test agent_turn_ledger::tests::user_resizes_sibling_between_two_agent_writes_to_same_child_still_reverts_both_agent_writes ... ok
 test canvas::gpu::tests::a_one_chunk_refine_waits_for_prepare_and_restarts_when_prepare_is_dropped ... ok
 test canvas::textsession::tests::entering_selects_all_and_typing_replaces ... ok

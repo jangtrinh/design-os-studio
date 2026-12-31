@@ -612,7 +612,7 @@ test exported_fig_uses_figmas_real_kiwi_numbering_for_component_prop_type_and_no
 test preferred_component_survives_import_export_import_when_an_instance_repeats_its_key ... ok
 test per_property_slot_assignments_and_the_node_field_stay_separate_through_fig ... ok
 test a_key_carried_only_by_the_symbol_key_field_round_trips_through_fig_export ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test preferred_components_without_a_slot_config_survive_a_fig_round_trip ... ok
 test fig_instance_slot_with_instance_child_and_cleared_slot_survive_main_edit ... ok
 test slot_flags_config_and_instance_content_survive_a_fig_round_trip ... ok

@@ -12,7 +12,7 @@ Code baseline: `origin/main@42a0d027`. Re-anchor every cited line against HEAD a
 
 ## 1. Summary and user story
 
-As the owner of a large kit (Untitled UI, VSF PCP), I want Studio to tell me which components nobody uses, which share a name, which sets are empty, which variants are dead and which masters repeat another one's layers, without 1,469 icons and a dozen screens drowning the list, so that I can clean the library with evidence. The same verdicts are available to agents through `designos_lint` and to designers as one group in Check designs.
+As the owner of a large kit (Untitled UI, an enterprise client kit), I want Studio to tell me which components nobody uses, which share a name, which sets are empty, which variants are dead and which masters repeat another one's layers, without 1,469 icons and a dozen screens drowning the list, so that I can clean the library with evidence. The same verdicts are available to agents through `designos_lint` and to designers as one group in Check designs.
 
 ## 2. Current state (FACT unless labelled)
 
@@ -28,7 +28,7 @@ As the owner of a large kit (Untitled UI, VSF PCP), I want Studio to tell me whi
   - junk-name: TRUE for names. `default-layer-name` runs on every visited node including `Component` and `ComponentSet`, with no kind filter (`rules/mod.rs:641-643`); `is_default_layer_name` matches empty, and `Frame|Group|Rectangle|Ellipse|Line|Polygon|Star|Vector|Text|Section|Component|Instance|Layer` plus optional digits (`:32-52`), a superset of P's `component|frame|group` (`audit-ds-detect.ts:93`). But the rule is in `Recommended` and `Strict` only (`registry.rs:261-267`): not `agent`, not `check-designs`, and Check designs never shows it. FALSE for P's "every variant axis is `Property N`" (`:94`, `:155`): nothing checks `ComponentPropDef` names, and INFERENCE: Studio does not create such a name (no `"Property 1"` literal in `crates/*/src`), so it appears only after a `.fig` import.
   - token-violation: TRUE only for the narrow case. `hardcoded-value` reports a value that equals an existing variable or style (`rules/scale.rs:831-880`); P flags any unbound SOLID paint on the master and its direct children (`audit-ds-detect.ts:195`). The wider check is `hardcoded-color`, `Strict` only (`registry.rs:390`, `rules/mod.rs:686-742`). Neither is ported.
 - P facts ported (pure functions over raw facts): segmentation `classifyAll` (`audit-ds-structure.ts:87-101`; constants `:17,:64`), `unitHash` / `comparable` (`:104-122`), `detectStructure` incl. dead variants (`:138-212`), the detector bodies (`audit-ds-detect.ts:142-200`), tombstone normalisation (`audit-ds-families.ts:18-20`). P's facts gatherer caps a unit at 300 nodes, depth 10, 2,000 text characters and does not descend into instances (`executor-audit-units.ts:13-16,105-107`). P's other detectors (deprecated, misfiled, redundant-family) are not in the issue and are listed in section 9.
-- UNKNOWN: how many masters the 112,474-node "VSF - PCP" benchmark holds (P saw about 1,590 on its VSF file). Closing check: a throwaway `#[ignore]` test that counts `Component|ComponentSet` nodes on the opened benchmark.
+- UNKNOWN: how many masters the 112,474-node enterprise client benchmark holds (P saw about 1,590 on its client file). Closing check: a throwaway `#[ignore]` test that counts `Component|ComponentSet` nodes on the opened benchmark.
 - UNKNOWN: whether an imported `Instance { component: None }` can stand for a local master (the importer resolves by guid, so INFERENCE: no). Closing check: import the benchmark `.fig`, count top instances with `component: None`, compare their symbol ids with local masters' `source_id`.
 
 ## 3. Behaviour rules
@@ -166,7 +166,7 @@ No dependency. Order: (1) the library module and its tests; (2) registry, preset
 ## 13. Owner rulings that apply
 
 - 2026-10-22: "Cái gì hữu ích thì plan đi spec driven rồi tạo task" (whatever is useful: plan it spec-driven, then create tasks); lint rules through `designos_lint` and a new group in Check designs (controller ruling the same day).
-- 2026-10-21: "DESIGN:OS Studio adopts VSF PCP's UX writing standard as-is, enforced by a gate + review." Messages, group title and note follow `design/ux-writing.md`; a reviewer PASS is saved under `plans/reports/`.
+- 2026-10-21: "DESIGN:OS Studio adopts an enterprise client's UX writing standard as-is, enforced by a gate + review." Messages, group title and note follow `design/ux-writing.md`; a reviewer PASS is saved under `plans/reports/`.
 - Owner default: responsive checks only on request. 2026-10-13: update Figma from the first verified capture, gates after.
 - Releases are verified on macOS. The performance invariants of CLAUDE.md section 4 are non-negotiable. `main` is protected: PR and squash.
 

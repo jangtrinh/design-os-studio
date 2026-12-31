@@ -23,7 +23,7 @@
 | **Component Slots & Variable Scopes** | Native Instance Slot holes & binding picker scope filtering | **P1 Gap (Partial)** | `crates/designos-doc/src/components.rs`, `variables.rs` |
 | **Variable Expressions AST** | Full arithmetic/string expression formulas in `SetVariable` / `Conditional` | **P1 Gap (Partial)** | `crates/designos-doc/src/prototype_expr.rs`, `crates/designos-app/src/protovars.rs` |
 | **OpenType & Variable Font Axes** | Arbitrary OpenType features (`liga`, `ss01`, `tnum`) & continuous `wght`/`opsz`/`wdth` axes | **P2 Gap** | `crates/designos-doc/src/textmodel.rs`, `crates/designos-app/src/fonts.rs` |
-| **Native DESIGN:OS AI Bridge** | In-canvas AI prompt bar, EaseUI + Laya/JEV integration, `vsf-reviewer` gate overlay | **P2 Gap** | `crates/designos-app/src/panels/`, `crates/designos-mcp/` |
+| **Native DESIGN:OS AI Bridge** | In-canvas AI prompt bar, EaseUI + Laya/JEV integration, `design-reviewer` gate overlay | **P2 Gap** | `crates/designos-app/src/panels/`, `crates/designos-mcp/` |
 
 ---
 
@@ -174,10 +174,10 @@
 - **Current Evidence**:
   - External AI orchestration works today via `crates/designos-mcp/` (136 MCP tools).
 - **Gap**:
-  - No native in-canvas `Cmd+K` AI prompt bar or direct integration with the DESIGN:OS Generative UI stack (`EaseUI`, `Laya-MLX` sub-10ms local classifier, `JEV` typed judgment, and `vsf-reviewer` automated visual/design-gate scoring).
+  - No native in-canvas `Cmd+K` AI prompt bar or direct integration with the DESIGN:OS Generative UI stack (`EaseUI`, `Laya-MLX` sub-10ms local classifier, `JEV` typed judgment, and `design-reviewer` automated visual/design-gate scoring).
 - **Implementation Plan**:
   - Add an in-canvas `Cmd+K` AI command bar in `crates/designos-app/src/` supporting:
     1. **Generate Variant / Screen**: streaming Zod-validated component trees directly into `designos_doc::Command` batches.
     2. **Extract Design System**: auto-clustering unstyled colors/type into `VariableCollection`s and `Component`s.
     3. **Bidirectional HTML/React <-> Canvas Cast**: one-click sync with `designos-export`.
-    4. **Live `vsf-reviewer` Gate Overlay**: on-canvas badge audit for spacing rhythm, contrast, tap targets, and token compliance.
+    4. **Live `design-reviewer` Gate Overlay**: on-canvas badge audit for spacing rhythm, contrast, tap targets, and token compliance.

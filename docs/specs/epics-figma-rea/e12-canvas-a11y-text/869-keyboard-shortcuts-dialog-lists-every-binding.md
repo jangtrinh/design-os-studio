@@ -109,4 +109,4 @@ Help → Keyboard shortcuts (and Ctrl+Shift+? if Q3 a) opens a list that:
 - Test first: each new test is red on the base commit, and that red output goes in the PR body.
 - Visual evidence goes in the PR: an app capture, or a terminal render for test-only proof.
 - Keep plan ids, issue numbers and finding codes out of code comments and test names. Use conventional commits with no AI trailers.
-- UI leg: load `es-designer` before UI code. New or changed strings follow the PCP ux-writing rule (actions of 3 words or fewer, messages of about 8 words).
+- UI leg: load `es-designer` before UI code. New or changed strings follow the ux-writing rule (actions of 3 words or fewer, messages of about 8 words).

@@ -841,7 +841,7 @@ fn large_fixture_off_thread_budget() {
     use std::sync::Arc;
     use std::time::Instant;
 
-    // 112,474 scene nodes (the 723,136-Kiwi-record VSF-PCP / Figma Design System v2 benchmark scale).
+    // 112,474 scene nodes (the 723,136-Kiwi-record enterprise client / Figma Design System v2 benchmark scale).
     const FIXTURE_NODES: usize = 112_474;
     let (doc, page) = build_synthetic_design_system_page(FIXTURE_NODES);
     let full_cfg = LintConfig::from_preset(LintPreset::Agent);

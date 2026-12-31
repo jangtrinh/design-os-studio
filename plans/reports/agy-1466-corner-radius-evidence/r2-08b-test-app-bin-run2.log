@@ -801,7 +801,7 @@ test canvas::textsession::tests::arrows_follow_the_screen_in_right_to_left_text 
 test canvas::textsession::tests::a_bold_typing_style_moves_the_wght_axis ... ok
 test canvas::textsession::tests::backspace_at_item_start_unlists ... ok
 test canvas::textsession::tests::backspace_deletes_graphemes_and_words ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::textsession::tests::arrows_shift_select_and_collapse ... ok
 test agent_session_files::inner_link_race_tests::no_byte_lands_in_the_target_of_a_link_swapped_in_while_studio_rewrites_the_session_files ... ok
 test canvas::textsession::tests::bold_leaves_text_without_a_wght_axis_free_of_axes ... ok

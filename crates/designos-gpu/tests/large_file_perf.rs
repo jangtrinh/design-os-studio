@@ -1,6 +1,6 @@
 //! Large-file performance benchmark for `SceneCompiler::compile` and `SceneIndex`.
 //! Tests both a synthetic 50,000-node hierarchical design system page and
-//! `/Users/jangtrinh/Downloads/VSF - PCP.fig` (112,474 nodes) when present on disk.
+//! the client file (112,474 nodes; `DESIGNOS_CLIENT_FIG`, else `$HOME/Downloads/enterprise-client.fig`) when present.
 
 use designos_doc::*;
 use designos_gpu::SceneCompiler;
@@ -389,13 +389,16 @@ fn large_file_compile_benchmarks() {
     assert!(doc_50k.nodes.len() >= 50_000, "expected >= 50k nodes, got {}", doc_50k.nodes.len());
     let res_50k = run_benchmark_suite("Synthetic 50k Design System", &mut doc_50k, page_50k, drag_50k);
 
-    // 2. Real-World 112k-Node File (`/Users/jangtrinh/Downloads/VSF - PCP.fig`) if present
-    let fig_path = std::path::Path::new("/Users/jangtrinh/Downloads/VSF - PCP.fig");
+    // 2. Real-World 112k-Node File (`DESIGNOS_CLIENT_FIG`, else `$HOME/Downloads/enterprise-client.fig`) if present
+    let fig_path = std::env::var_os("DESIGNOS_CLIENT_FIG")
+        .map(std::path::PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| std::path::PathBuf::from(h).join("Downloads").join("enterprise-client.fig")))
+        .unwrap_or_default();
     let mut res_fig_opt = None;
     if fig_path.exists() {
         let t_load = Instant::now();
-        let bytes = std::fs::read(fig_path).expect("read VSF - PCP.fig");
-        let mut doc_fig = designos_fig::import_fig(&bytes).expect("import VSF - PCP.fig");
+        let bytes = std::fs::read(&fig_path).expect("read enterprise-client.fig");
+        let mut doc_fig = designos_fig::import_fig(&bytes).expect("import enterprise-client.fig");
         let load_ms = t_load.elapsed().as_secs_f64() * 1000.0;
 
         // Find the page with the largest subtree node count
@@ -403,7 +406,7 @@ fn large_file_compile_benchmarks() {
             doc_fig.pages.iter().copied().map(|p| (p, doc_fig.page_node_count(p))).max_by_key(|&(_, count)| count).expect("at least one page");
         let page_name = doc_fig.get(largest_page).map(|n| n.name.clone()).unwrap_or_default();
         eprintln!(
-            "Loaded VSF - PCP.fig in {:.1} ms: {} total nodes across {} pages; largest page {:?} ({:?}) has {} nodes",
+            "Loaded enterprise-client.fig in {:.1} ms: {} total nodes across {} pages; largest page {:?} ({:?}) has {} nodes",
             load_ms,
             doc_fig.nodes.len(),
             doc_fig.pages.len(),
@@ -428,9 +431,9 @@ fn large_file_compile_benchmarks() {
         let center = Vec2::new(bb.0 + (bb.2 - bb.0) * 0.35, bb.1 + (bb.3 - bb.1) * 0.35);
         let drag_fig = find_good_drag_target(&doc_fig, largest_page, center);
 
-        res_fig_opt = Some(run_benchmark_suite("VSF - PCP.fig (Largest Page)", &mut doc_fig, largest_page, drag_fig));
+        res_fig_opt = Some(run_benchmark_suite("enterprise-client.fig (Largest Page)", &mut doc_fig, largest_page, drag_fig));
     } else {
-        eprintln!("NOTE: /Users/jangtrinh/Downloads/VSF - PCP.fig not found; skipping real-file benchmark");
+        eprintln!("NOTE: client file not found (set DESIGNOS_CLIENT_FIG); skipping real-file benchmark");
     }
 
     // Unoptimized debug builds (`cargo test` without `--release`) and shared CI VMs
@@ -453,13 +456,13 @@ fn large_file_compile_benchmarks() {
     }
     if let Some(res_fig) = &res_fig_opt {
         for m in res_fig {
-            assert!(m.p50_ms < frame_budget_ms, "VSF-PCP {} p50 {:.2} ms exceeded {:.1} ms budget", m.label, m.p50_ms, frame_budget_ms);
+            assert!(m.p50_ms < frame_budget_ms, "Client {} p50 {:.2} ms exceeded {:.1} ms budget", m.label, m.p50_ms, frame_budget_ms);
             if m.label == "Create+Resize+Delete (10f)" {
-                assert!(m.p50_ms < crud_p50_budget_ms, "VSF-PCP Create+Resize+Delete p50 {:.2} ms exceeded {:.1} ms budget", m.p50_ms, crud_p50_budget_ms);
-                assert!(m.p95_ms < crud_p95_budget_ms, "VSF-PCP Create+Resize+Delete p95 {:.2} ms exceeded {:.1} ms budget", m.p95_ms, crud_p95_budget_ms);
+                assert!(m.p50_ms < crud_p50_budget_ms, "Client Create+Resize+Delete p50 {:.2} ms exceeded {:.1} ms budget", m.p50_ms, crud_p50_budget_ms);
+                assert!(m.p95_ms < crud_p95_budget_ms, "Client Create+Resize+Delete p95 {:.2} ms exceeded {:.1} ms budget", m.p95_ms, crud_p95_budget_ms);
             }
             if m.label == "Top-Section Drag (rev+1)" {
-                assert!(m.p50_ms < drag_p50_budget_ms, "VSF-PCP Top-Section Drag p50 {:.2} ms exceeded {:.1} ms budget", m.p50_ms, drag_p50_budget_ms);
+                assert!(m.p50_ms < drag_p50_budget_ms, "Client Top-Section Drag p50 {:.2} ms exceeded {:.1} ms budget", m.p50_ms, drag_p50_budget_ms);
             }
         }
     }

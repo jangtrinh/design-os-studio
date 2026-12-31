@@ -784,7 +784,7 @@ mod tests {
     #[test]
     fn legitimate_160mib_stream_opens_cleanly() {
         // Build a 160 MiB message stream with realistic ~4:1 compression ratio (64-byte varied pattern)
-        // plus 20 MiB of embedded images, matching real enterprise .fig files (e.g. VSF - PCP 182 MiB, Hugeicons 143 MiB).
+        // plus 20 MiB of embedded images, matching real enterprise .fig files (e.g. an enterprise client file of 182 MiB, Hugeicons 143 MiB).
         let msg_len = 160 << 20;
         let mut msg = vec![0u8; msg_len];
         let mut state = 0x9E37_79B9_7F4A_7C15u64;

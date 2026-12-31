@@ -118,7 +118,7 @@ All artifacts were analyzed using **`morluto/rea` (`v6.8.0`)** at `/Users/jangtr
   - Clamping order: Local `minWidth`/`maxWidth` and `minHeight`/`maxHeight` clamp $(w_{\text{local}}, h_{\text{local}})$ *before* evaluating the bounding box $W_{\text{slot}}, H_{\text{slot}}$. The layout slot does not invert arbitrary rotation trigonometry.
 
 ### 1.6 Solver Discrepancy: `layout_node` vs. `relayout_subtree` (#997)
-- **Problem Statement:** On imported documents (Untitled UI "❖ Landing pages" and VSF - PCP "V-Builder"), the editor solver `layout_node` (`crates/designos-app/src/layout.rs:29`) and headless solver `relayout_subtree` (`crates/designos-doc/src/layout_apply.rs:12`) produced conflicting node positions (e.g. "plus" icon at $y = 4$ vs. $y = -4$, VSF Check icon at $(8, 8)$ vs. $(0, 0)$).
+- **Problem Statement:** On imported documents (Untitled UI "❖ Landing pages" and the enterprise client file, client page A), the editor solver `layout_node` (`crates/designos-app/src/layout.rs:29`) and headless solver `relayout_subtree` (`crates/designos-doc/src/layout_apply.rs:12`) produced conflicting node positions (e.g. "plus" icon at $y = 4$ vs. $y = -4$, client Check icon at $(8, 8)$ vs. $(0, 0)$).
 - **Codebase Discrepancies Located `[FACT - seen]`:**
   1. **Large Document Recursion Pruning:**
      `crates/designos-app/src/layout.rs:32-48`:

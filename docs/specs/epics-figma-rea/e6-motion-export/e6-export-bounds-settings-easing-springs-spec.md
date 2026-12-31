@@ -323,7 +323,7 @@ cargo test -p designos-doc -- easing
 cargo test -p designos-doc -- spring
 
 # 4. Verify Kiwi ExportSettings serialization round-trip
-cargo test -p designos-fig -- export_settings --skip vsf_pcp
+cargo test -p designos-fig -- export_settings --skip large_client
 ```
 
 **Acceptance Gate:**

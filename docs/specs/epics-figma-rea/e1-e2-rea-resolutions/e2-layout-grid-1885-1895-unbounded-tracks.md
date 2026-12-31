@@ -267,9 +267,9 @@ cargo test -p designos-doc test_rotated_child_fill_fallback
 
 # Test 3: CSS Grid dynamic tracks > 64 round-trip and placement
 cargo test -p designos-doc test_grid_unbounded_tracks_beyond_64
-cargo test -p designos-fig test_grid_track_guid_map_roundtrip -- --skip vsf_pcp
+cargo test -p designos-fig test_grid_track_guid_map_roundtrip -- --skip large_client
 
 # Test 4: Full layout suite
-cargo test -p designos-doc layout_solver -- --skip vsf_pcp
-cargo test -p designos-app layout -- --skip vsf_pcp
+cargo test -p designos-doc layout_solver -- --skip large_client
+cargo test -p designos-app layout -- --skip large_client
 ```

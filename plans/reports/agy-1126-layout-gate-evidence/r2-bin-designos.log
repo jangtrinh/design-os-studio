@@ -950,7 +950,7 @@ test font_refit::tests::a_text_edited_while_a_gesture_holds_the_pass_joins_it ..
 test font_refit::tests::a_run_in_the_arrived_family_counts ... ok
 test font_refit::tests::a_text_typed_while_its_face_was_missing_is_re_fitted_on_arrival ... ok
 test font_refit::tests::a_wrapped_text_takes_the_lines_of_the_arrived_face ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test font_refit::tests::after_edits::a_colour_change_on_a_file_text_whose_box_is_the_stand_in_measure_records_nothing ... ok
 test font_refit::tests::after_edits::a_colour_change_that_measures_the_text_again_is_fitted_when_the_face_arrives ... ok
 test font_refit::tests::after_edits::a_face_landing_during_a_gesture_does_not_re_measure_a_text_the_layout_resized ... ok

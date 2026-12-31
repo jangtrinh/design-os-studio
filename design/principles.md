@@ -91,7 +91,7 @@ The viewport engine preserves a locked 60fps (`16.6ms` frame budget) on 100k+ no
 **Test:** A unit test in `theme.rs` asserts the inset order. The ratchet's per-file baseline stops a surface from growing a new local padding value.
 
 ## P11 — Name the action, say less (`design/ux-writing.md`)
-**Statement:** UI copy follows the Studio UX writing standard, adopted as-is from VSF PCP by owner ruling 2026-10-21. It helps the user understand the content, choose an action and know its result.
+**Statement:** UI copy follows the Studio UX writing standard, adopted as-is from an enterprise client by owner ruling 2026-10-21. It helps the user understand the content, choose an action and know its result.
 
 **Always:**
 - Action labels (buttons, menu items) are verb + object, at most three words (rule 1).

@@ -870,7 +870,7 @@ test canvas::vector::tests::dragging_a_vertex_is_one_undo_step ... ok
 test canvas::vector::tests::marquee_selects_the_vertices_inside_and_shift_adds ... ok
 test canvas::vector::tests::midpoint_snap_cmd_click_toggle_and_delete_and_heal ... ok
 test canvas::textsession::tests::the_family_picker_keeps_its_face_on_a_large_document ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::vector::tests::pressing_a_scale_handle_that_covers_a_tangent_handle_scales_instead_of_bending ... ok
 test canvas::vector::tests::scale_box_respects_shift_aspect_and_alt_center_and_scales_tangents ... ok
 test canvas::vector::tests::scale_handles_lie_outside_the_box_and_clear_of_its_points_under_any_node_transform ... ok

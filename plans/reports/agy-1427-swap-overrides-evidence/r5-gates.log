@@ -1989,7 +1989,7 @@ test dev::playground::tests::a_nested_instance_keeps_what_its_card_customised_wh
 test dev::playground::tests::a_nested_instance_is_the_playground_target ... ok
 test check_designs::tests::instances::mirror_heavy_page_still_reaches_the_later_frame ... ok
 test check_designs::tests::instances::quiet_mirror_predicate_keeps_the_ancestor_opacity_row ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test shell::tests::components::editing_inside_an_instance_records_overrides ... ok
 test shell::tests::components_main_copies::a_main_pasted_into_a_layer_of_its_own_instance_is_a_real_copy_that_an_edit_of_the_main_keeps ... ok
 test shell::tests::components::alt_drag_duplicate_of_an_instance_stays_an_instance ... ok

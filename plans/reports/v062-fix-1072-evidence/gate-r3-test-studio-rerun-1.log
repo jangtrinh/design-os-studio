@@ -1005,7 +1005,7 @@ test clipboard::tests::a_clip_from_an_older_build_has_no_origin_and_copies_for_r
 test clipboard::tests::a_main_copied_in_its_own_file_becomes_an_instance_where_the_original_stood ... ok
 test clipboard::tests::a_main_pasted_into_itself_or_a_set_stays_a_copy_and_a_paste_moves_out_of_the_main ... ok
 test clipboard::tests::a_clip_names_the_document_it_came_from_in_its_json ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test clipboard::tests::a_main_that_was_cut_or_changed_since_the_copy_is_copied_for_real ... ok
 test clipboard::tests::clipboard_json_roundtrips_non_finite_numbers_and_repairs_legacy_nulls ... ok
 test clipboard::tests::instantiate_assigns_fresh_ids_and_links ... ok

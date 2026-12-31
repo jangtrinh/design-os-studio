@@ -2,7 +2,7 @@
 
 Role: DEV (Argon). Controller: Claude Code session (Opus), 2026-11-08. Your "done" is not evidence: the controller reruns the gates and Claude Opus reviews your change. Every symbol, file:line and SHA you cite must exist.
 - Work in the Orca worktree you were started in (named agy-t5b-mcp-table-op). Create branch `jangtrinh/tables-t5b-mcp` from `origin/main` (T1, T1b and T2 are merged there). Run `git branch --show-current` first and before every commit. Never commit on `main`. Never rebase, amend or force-push.
-- **Read and follow `/Users/jangtrinh/Products/design-os-studio/plans/261030-2041-e1-wave-1/brief-common-argon.txt` in full** (test harness with sibling HOME/TMPDIR, disk check, never the VSF-PCP file). Do NOT run `brv`. Never end your turn while a cargo task you started is still running.
+- **Read and follow `/Users/jangtrinh/Products/design-os-studio/plans/261030-2041-e1-wave-1/brief-common-argon.txt` in full** (test harness with sibling HOME/TMPDIR, disk check, never the enterprise client file). Do NOT run `brv`. Never end your turn while a cargo task you started is still running.
 - The spec is the whole of `/Users/jangtrinh/Products/design-os-studio/plans/261106-2245-epic-waves/specs/tables-0710/T5b-mcp-batch-table-op.md`. Also read `controller-rulings.md` in the same folder (R-T1-2: commit paths call `check_table_positions`; `NoChange` = no-op, no undo step). Load `/es:rust`.
 - Files you may modify: `crates/designos-mcp` only (plus its tests and the tool description text). Other builders are working in designos-app (T4), designos-render/designos-doc table layout/designos-export (T2b). If you need a change outside designos-mcp, stop and report it.
 

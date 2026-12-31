@@ -832,7 +832,7 @@ test canvas::textsession::tests::picking_the_family_again_retries_a_failed_face_
 test canvas::textsession::tests::size_shortcuts_change_by_one ... ok
 test agent_turn_ledger::tests::user_drag_of_auto_layout_frame_between_two_agent_writes_survives_revert ... ok
 test canvas::textsession::tests::ctrl_b_fetches_the_bold_face_after_the_regular_face_of_its_family_is_registered ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test agent_session_files::inner_link_race_tests::no_byte_lands_in_the_target_of_a_link_swapped_in_while_studio_rewrites_the_session_files ... ok
 test canvas::textsession::tests::typography_edit_detaches_a_linked_text_style_in_the_same_undo_step ... ok
 test canvas::textsession::tests::typography_edit_detaches_a_linked_text_style_in_an_active_text_session ... ok

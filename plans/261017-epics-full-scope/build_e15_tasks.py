@@ -349,7 +349,7 @@ task("E15-23", "Review dataset, model-weight and skill licences for the eval and
      "Eval data and adopted skills must be legally usable; client files are banned.",
      ["Register per source: Design2Code, WebSight, UICrit, UIClip weights, CLIP weights, open UI kits (shadcn and others), jakubkrehel/skills, transitions.dev",
       "Records licence, allowed use (eval only / redistribute), attribution text, pinned version",
-      "Anything without a licence is excluded; no client file (VSF-PCP) is ever listed"],
+      "Anything without a licence is excluded; no client file is ever listed"],
      ["Every source used by E15 eval tasks appears in the register with a licence",
       "Unlicensed sources are marked excluded and no task fetches them",
       "A CI grep fails if a client fixture path appears under eval/"],

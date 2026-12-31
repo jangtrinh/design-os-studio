@@ -88,15 +88,15 @@
 
 Every slice must pass the standard quality gates:
 ```bash
-# 1. Workspace Unit & Integration Tests (excluding heavy VSF benchmark)
-cargo test --workspace --lib -- --skip vsf_pcp
+# 1. Workspace Unit & Integration Tests (excluding heavy client benchmark)
+cargo test --workspace --lib -- --skip large_client
 
 # 2. Text & Font Specific Tests
-cargo test -p designos-render text -- --skip vsf_pcp
+cargo test -p designos-render text -- --skip large_client
 cargo test -p designos-fonts
 
 # 3. Accessibility & A11y Tree Tests
-cargo test -p designos-app a11y -- --skip vsf_pcp
+cargo test -p designos-app a11y -- --skip large_client
 
 # 4. Zero Fake UI Gate
 python3 scripts/zero_fake_ui_gate.py

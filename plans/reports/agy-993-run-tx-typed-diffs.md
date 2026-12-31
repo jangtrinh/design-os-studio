@@ -10,8 +10,8 @@
 
 ## 1. What Could NOT Be Verified
 
-1. **Untitled UI PRO v8.0 kit & VSF client file measurements (`AC-01` kit copy & `AC-04` VSF):**
-   - Per Controller Rulings 3 and 5 ("You must never open the Untitled UI kit or a client file. Make a synthetic document of 21,978 nodes yourself... The controller re-measures on a kit copy" and "AC-04 (VSF) is the controller's"), neither the Untitled UI kit nor any VSF client file was opened. All `AC-01` and `AC-04` measurements in this worker run were taken on a deterministic synthetic 21,978-node kit page (`build_synthetic_kit_page_21978_nodes` in [`field_diff_tests.rs`](file:///Users/jangtrinh/orca/workspaces/design-os-studio/agy-993-run-tx-typed-diffs/crates/designos-app/src/agent_busy_frames/field_diff_tests.rs#L728-L872)).
+1. **Untitled UI PRO v8.0 kit & enterprise client file measurements (`AC-01` kit copy & `AC-04` client file):**
+   - Per Controller Rulings 3 and 5 ("You must never open the Untitled UI kit or a client file. Make a synthetic document of 21,978 nodes yourself... The controller re-measures on a kit copy" and "AC-04 (client file) is the controller's"), neither the Untitled UI kit nor any enterprise client file was opened. All `AC-01` and `AC-04` measurements in this worker run were taken on a deterministic synthetic 21,978-node kit page (`build_synthetic_kit_page_21978_nodes` in [`field_diff_tests.rs`](file:///Users/jangtrinh/orca/workspaces/design-os-studio/agy-993-run-tx-typed-diffs/crates/designos-app/src/agent_busy_frames/field_diff_tests.rs#L728-L872)).
 2. **Everything else in `US-08` / `#993` (`R1`–`R4`, `AC-01`–`AC-04` on the synthetic 21,978-node page, and all 5 edge cases)** was verified with automated unit tests, counting-allocator assertions, and release-profile benchmarks.
 
 ---
@@ -253,8 +253,8 @@ Status: DONE — Dropped unchanged and deleted nodes before the `run_tx` record 
 ## Round 2
 
 ### 1. What Could NOT Be Verified
-1. **Real Untitled UI PRO v8.0 kit and VSF client file measurements (`AC-01` & `AC-04` on real files):**
-   - **FACT:** Per the Round 2 task specification ("**Never** point it at the Untitled UI kit or a client file; the controller does that"), neither the Untitled UI kit nor any VSF client file was opened during this worker run.
+1. **Real Untitled UI PRO v8.0 kit and enterprise client file measurements (`AC-01` & `AC-04` on real files):**
+   - **FACT:** Per the Round 2 task specification ("**Never** point it at the Untitled UI kit or a client file; the controller does that"), neither the Untitled UI kit nor any enterprise client file was opened during this worker run.
    - **FACT:** The opt-in harness `ac01_ac04_measure_on_a_real_file` ([`crates/designos-app/src/agent_busy_frames/field_diff_tests.rs:699-760`](file:///Users/jangtrinh/orca/workspaces/design-os-studio/agy-993-run-tx-typed-diffs/crates/designos-app/src/agent_busy_frames/field_diff_tests.rs#L699-L760)) was verified end-to-end in `--release` on a 21,978-node synthetic `.designos` file written to `/tmp/synthetic-kit-page.designos` on both base `6f0c3bb2` (via cherry-pick on a temporary branch that was deleted immediately after) and `HEAD` (`86fc6d56c`).
 
 ### 2. Conclusion & Epistemic Ledger
@@ -264,7 +264,7 @@ Status: DONE — Dropped unchanged and deleted nodes before the `run_tx` record 
   - **FACT:** The test was placed in `field_diff_tests.rs` immediately before `record_user_node_update_sets_both_changed_when_the_agent_wrote_the_same_field_this_turn` so its surrounding context is identical between `6f0c3bb2` and `HEAD`, allowing conflict-free `git cherry-pick` onto `6f0c3bb2`.
   - **INFERENCE:** On the real 21,978-node Untitled UI kit page (where nodes carry heavier vector geometry and component instances than the synthetic page), dropping the ~21k unchanged nodes before cloning/reverting/recording in `App::run_tx` will eliminate the same ~97%+ unchanged-node overhead observed here.
   - **ASSUMPTION:** None (`0` unverified assumptions).
-- **Weakest Link:** The real Untitled UI kit and VSF `.fig` files could not be opened by this worker per controller rule, so the final real-file millisecond numbers depend on the controller running the command in Section 4 below.
+- **Weakest Link:** The real Untitled UI kit and client `.fig` files could not be opened by this worker per controller rule, so the final real-file millisecond numbers depend on the controller running the command in Section 4 below.
 
 ### 3. Synthetic `.designos` Release Measurements (`6f0c3bb2` vs `HEAD`)
 - **Base (`6f0c3bb2` with `86fc6d56c` cherry-picked onto temporary branch `tmp-bench-6f0c3bb2`, then deleted):**

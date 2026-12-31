@@ -67,7 +67,7 @@ The right-sidebar "Create component options" dropdown (Figma's location); "Creat
 ## 9. Undecided user-visible details → README owner questions
 
 - Q1: does Ctrl+Alt+K switch to Figma's wrap-into-one for multi-selection (and the per-layer behaviour move to the new item)?
-- Toast wording: decided "Created {n} components" (PCP ux-writing: ≤ 8 words).
+- Toast wording: decided "Created {n} components" (ux-writing: ≤ 8 words).
 - Whether "Create multiple components" gets a shortcut: decided none (Figma has none).
 
 ## 10. Builder tier

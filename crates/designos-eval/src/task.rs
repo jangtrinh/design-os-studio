@@ -151,7 +151,23 @@ impl SourceRegister {
             return Err(format!("register_missing: '{}' does not exist; the E15-23 licence register is required to run tasks", md_path.display()));
         }
         let raw = std::fs::read_to_string(&md_path).map_err(|e| format!("cannot read {}: {e}", md_path.display()))?;
-        Self::from_markdown(&raw)
+        let mut register = Self::from_markdown(&raw)?;
+        register.ban_private_tokens(root)?;
+        Ok(register)
+    }
+
+    /// Adds names that are banned but not written in this public repository: `DESIGNOS_PRIVATE_BAN_TOKENS` and the
+    /// untracked `.private-ban-tokens` file at the repository root, words separated by commas or spaces.
+    /// `scripts/private_ban_tokens.py` reads the same two sources.
+    fn ban_private_tokens(&mut self, root: &Path) -> Result<(), String> {
+        let mut text = std::fs::read_to_string(root.join(".private-ban-tokens")).unwrap_or_default();
+        text.push(' ');
+        text.push_str(&std::env::var("DESIGNOS_PRIVATE_BAN_TOKENS").unwrap_or_default());
+        for token in text.split(|c: char| c == ',' || c.is_whitespace()).filter(|t| !t.is_empty()) {
+            let pattern = format!(r"(?i)\b{}\b", regex::escape(token));
+            self.ban_regexes.push(Regex::new(&pattern).map_err(|e| format!("register_parse_error: invalid private ban token: {e}"))?);
+        }
+        Ok(())
     }
 
     /// Parses the fenced `toml` register block from `docs/eval-licences.md`.
@@ -219,5 +235,23 @@ impl SourceRegister {
             ));
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn load_bans_the_tokens_of_the_untracked_file() {
+        let root = std::env::temp_dir().join(format!("designos-eval-ban-{}", std::process::id()));
+        std::fs::create_dir_all(root.join("docs")).unwrap();
+        std::fs::write(root.join("docs/eval-licences.md"), "```toml\n[ban]\npatterns = ['unused-pattern']\n```\n").unwrap();
+        std::fs::write(root.join(".private-ban-tokens"), "Quokka, zebrafish\n").unwrap();
+        let register = SourceRegister::load(Some(&root)).unwrap();
+        let banned = |text: &str| register.ban_regexes.iter().any(|re| re.is_match(text));
+        assert!(banned("fixtures/quokka.fig") && banned("open zebrafish-kit"));
+        assert!(!banned("quokkas"));
+        std::fs::remove_dir_all(&root).unwrap();
     }
 }

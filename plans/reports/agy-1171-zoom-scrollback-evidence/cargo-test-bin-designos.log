@@ -1118,7 +1118,7 @@ test fig_export::tests::export_new_creates_a_missing_folder ... ok
 test fig_export::tests::export_new_cuts_a_name_that_is_too_long_for_the_file_system ... ok
 test fig_export::tests::export_new_names_the_file_it_cannot_write ... ok
 test fig_export::tests::export_new_names_the_folder_it_cannot_create ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test fig_export::tests::export_new_takes_the_next_free_name_and_keeps_what_is_there ... ok
 test fig_export::tests::palette_export_leaves_the_open_fig_file_untouched ... ok
 test fig_export::tests::palette_export_reports_a_failed_write ... ok

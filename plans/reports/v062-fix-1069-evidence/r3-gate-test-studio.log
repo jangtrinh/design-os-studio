@@ -1105,7 +1105,7 @@ test fig_export::tests::export_new_names_the_folder_it_cannot_create ... ok
 test agent_turn_ledger::tests::user_resizes_sibling_between_two_agent_writes_to_same_child_still_reverts_both_agent_writes ... ok
 test fig_export::tests::export_new_takes_the_next_free_name_and_keeps_what_is_there ... ok
 test check_designs::tests::scale::no_layer_cut_off_on_large_page ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test fig_export::tests::palette_export_reports_a_failed_write ... ok
 test fig_export::tests::reveal_command_selects_the_file_in_each_file_manager ... ok
 test fig_export::tests::the_toast_says_what_the_format_could_not_carry_without_a_parenthesised_count ... ok

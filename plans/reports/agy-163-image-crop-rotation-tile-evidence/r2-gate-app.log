@@ -1140,7 +1140,7 @@ test cli_resolve::tests::hermetic_startup_refuses_relative_or_dotdot_dir ... ok
 test cli_resolve::tests::search_dirs_precedence_is_hermetic_scoped_explicit_host ... ok
 test cli_resolve::tests::simulated_agent_cli_dir_does_not_leak_across_threads ... ok
 test cli_resolve::tests::hermetic_startup_dir_is_pinned_after_symlink_retarget ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test clipboard::tests::a_clip_from_an_older_build_has_no_origin_and_copies_for_real ... ok
 test clipboard::tests::a_clip_names_the_document_it_came_from_in_its_json ... ok
 test cli_resolve::tests::version_warmer_resolves_on_the_calling_thread ... ok

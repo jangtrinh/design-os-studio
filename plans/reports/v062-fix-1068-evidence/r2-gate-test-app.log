@@ -1017,7 +1017,7 @@ test check_designs::tests::scale::a_bounds_walk_paused_between_slices_gives_the_
 test check_designs::tests::scale::a_large_detached_frame_does_not_stall_one_slice ... ignored, release perf
 test check_designs::tests::scale::a_text_after_a_large_group_does_not_stall_one_slice ... ignored, release perf
 test check_designs::tests::scale::each_slice_respects_budget_on_112k_page ... ignored, release perf
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::text_just_under_aa_is_flagged_and_just_over_is_not ... ok
 test check_designs::tests::text_equal_to_a_text_style_apart_from_its_colour_suggests_the_style ... ok
 test check_designs::tests::libraries::two_libraries_with_same_value_are_ambiguous ... ok

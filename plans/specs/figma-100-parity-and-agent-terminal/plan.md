@@ -11,7 +11,7 @@
 ### Workstream B (`agent-terminal-and-cmdk`) — `designos-app` Independent Modules
 - [x] **Task B1**: Add `portable-pty = "0.8"` and `vt100 = "0.15"` to `crates/designos-app/Cargo.toml` + `terminal.svg` & `grid-2x2.svg`.
 - [x] **Task B2**: Implement `crates/designos-app/src/terminal.rs` — real PTY multi-tab runtime (`+ Shell`, `+ Claude CLI`, `+ Codex CLI`, `+ Grok CLI`) with `DESIGNOS_*` env injection, VT100 TrueColor screen renderer, raw keyboard/paste forwarding, Selection & Pin-Comment stdin bridge, and JSON `NodeSpec` stdout extractor.
-- [x] **Task B3**: Implement `crates/designos-app/src/cmdk.rs` — floating In-Canvas `Cmd+K` Agent Bar (`synthesize_spec_from_prompt`) + Live VSF/EaseUI Design Gate Audit (`run_design_gate_audit`) with 1-click Auto-Fix.
+- [x] **Task B3**: Implement `crates/designos-app/src/cmdk.rs` — floating In-Canvas `Cmd+K` Agent Bar (`synthesize_spec_from_prompt`) + live EaseUI Design Gate Audit (`run_design_gate_audit`) with 1-click Auto-Fix.
 
 ### Workstream C (`studio-integration-and-qa`) — UI Wiring & GPU Visual Verification
 - [x] **Task C1**: Wire `LayoutDirection::Grid` solver into `crates/designos-app/src/layout.rs` and expose Grid / Variable Axes / OpenType / Scoped Variable controls in `crates/designos-app/src/panels/inspector/`.

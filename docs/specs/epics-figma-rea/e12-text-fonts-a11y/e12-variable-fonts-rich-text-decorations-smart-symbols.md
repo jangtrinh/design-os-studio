@@ -294,7 +294,7 @@ cargo test -p designos-export test_variable_fonts_css_output
 
 # Test 2: Text run overrides and Kiwi round-trip
 cargo test -p designos-doc test_text_runs_character_style_ids_roundtrip
-cargo test -p designos-fig test_rich_text_style_override_table_roundtrip -- --skip vsf_pcp
+cargo test -p designos-fig test_rich_text_style_override_table_roundtrip -- --skip large_client
 
 # Test 3: Skip-ink underline clipping geometry
 cargo test -p designos-render test_skip_ink_underline_cutting

@@ -95,7 +95,7 @@ Plain-swap size/name policy (done in #1427); slots (E3); MCP component tools (#1
 - Where a drop count shows (toast, MCP reply, both, log only) → Q3.
 - Whether to apply the variant gate now (behaviour change: overrides users keep today will reset) → Q4.
 - Whether R4/R5 wait for live Figma probes → Q5.
-- Toast wording, if chosen: decided default "Couldn't keep {n} changes" (≤ 8 words, PCP ux-writing rule) — owner may override in Q3.
+- Toast wording, if chosen: decided default "Couldn't keep {n} changes" (≤ 8 words, ux-writing rule) — owner may override in Q3.
 
 ## 12. Builder tier
 

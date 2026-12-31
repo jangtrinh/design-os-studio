@@ -1124,7 +1124,7 @@ test cli_resolve::tests::hermetic_mode_refuses_background_redirect_and_unexpande
 test cli_resolve::tests::every_resolver_uses_resolve_in ... ok
 test cli_resolve::tests::grok_usage_caller_with_no_grok_stub_spawns_nothing ... ok
 test cli_resolve::tests::hermetic_codex_expansion_uses_tab_env_not_parent_env ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test cli_resolve::tests::hermetic_pty_env_is_stub_path_only ... ok
 test cli_resolve::tests::hermetic_mode_is_denied_without_every_requirement ... ok
 test cli_resolve::tests::hermetic_mode_refuses_symlink_outside_stub_dir ... ok

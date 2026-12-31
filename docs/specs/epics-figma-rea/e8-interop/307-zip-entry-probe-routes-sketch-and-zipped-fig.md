@@ -61,7 +61,7 @@ Sketch import itself (#308). `.jam` / `.deck` routing (#320; probe leaves `fig-j
 
 ## 8. User-visible details not settled by the issue
 
-Error wording for R3/R4 and the edge cases — decided above, ≤ 8-word style where possible; reviewer checks against the PCP ux-writing rule.
+Error wording for R3/R4 and the edge cases — decided above, ≤ 8-word style where possible; reviewer checks against the ux-writing rule.
 
 ## 9. Rollback
 

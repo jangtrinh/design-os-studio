@@ -2,7 +2,7 @@
 
 ## 1. Press Release (Amazon Method)
 **DESIGN:OS Studio Now Opens, Saves, and Renders 700,000+ Node Figma Files at 60 FPS on Apple Silicon**
-Designers and AI agents working with production enterprise Figma files (such as `VSF - PCP.fig`, 17 MB binary / 723,136 expanded nodes) previously experienced multi-second freezes on every pan/zoom gesture and 6.8 GB disk bloat when importing into the local library. Today, DESIGN:OS Studio introduces Compact Native Serialization, Zero-Allocation Revision Hashing, Spatial Hit-Testing via `SceneIndex`, and Virtualized Layer Tree Caching — shrinking library disk usage by ~50x and making pan, zoom, hover, and autosave instantaneous on Apple Silicon Metal GPUs.
+Designers and AI agents working with production enterprise Figma files (such as `enterprise-client.fig`, 17 MB binary / 723,136 expanded nodes) previously experienced multi-second freezes on every pan/zoom gesture and 6.8 GB disk bloat when importing into the local library. Today, DESIGN:OS Studio introduces Compact Native Serialization, Zero-Allocation Revision Hashing, Spatial Hit-Testing via `SceneIndex`, and Virtualized Layer Tree Caching — shrinking library disk usage by ~50x and making pan, zoom, hover, and autosave instantaneous on Apple Silicon Metal GPUs.
 
 ## 2. User Stories
 - **US-1 (Designer — Import & Disk Footprint):** As a product designer importing a 17 MB enterprise `.fig` file (`723,136` nodes), I want the saved `.designos` / `.designos` library file to stay compact (< 180 MB instead of 6.8 GB) and not re-parse from disk on import, so my SSD does not fill up and import completes quickly.
@@ -28,7 +28,7 @@ Designers and AI agents working with production enterprise Figma files (such as 
   2. Do **not** introduce new external crate dependencies when `std` + `serde` solve the problem directly.
   3. Do **not** change visual rendering output or break the `designos-gpu` Metal pipeline.
 
-## 5. First-Principles Root-Cause Matrix (Verified on `VSF - PCP.fig`, 723,136 nodes)
+## 5. First-Principles Root-Cause Matrix (Verified on `enterprise-client.fig`, 723,136 nodes)
 
 | # | Symptom Observed | Root Cause in Code | Fix Strategy |
 |---|------------------|--------------------|--------------|

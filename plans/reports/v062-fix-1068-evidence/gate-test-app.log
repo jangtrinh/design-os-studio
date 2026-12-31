@@ -780,7 +780,7 @@ test check_designs::tests::rules::disabled_rule_is_not_evaluated ... ok
 test check_designs::tests::rules::ignore_persists_in_document_undoes_and_restores ... ok
 test check_designs::tests::rules::ignored_finding_never_reappears_after_rescan_and_reload ... ok
 test check_designs::tests::rules::rule_figma_ids_match_table ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::rules::library_assets_rule_flags_instance_style_and_variable_from_disabled_library ... ok
 test check_designs::tests::rules::text_styles_rule_flags_unstyled_text_and_offers_fix_when_style_matches ... ok
 test check_designs::tests::rules::two_text_styles_that_equal_the_text_offer_no_fix ... ok

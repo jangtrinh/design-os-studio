@@ -82,7 +82,7 @@ None. RESOLVED.
 
 1. A Button instance nested in a Card: the target is the Button, the props are the Button's, and the code is the Button's (MAJOR 2).
 2. A main Button component: swap Icon and the code shows the new icon (MAJOR 3).
-3. A large `.fig` (VSF scale): selecting a component allocates only the scratch subset. No whole-document clone happens (verified by a test on node counts).
+3. A large `.fig` (client-file scale): selecting a component allocates only the scratch subset. No whole-document clone happens (verified by a test on node counts).
 4. A 2000×400 component: preview scale 0.084, fully visible, no 0.5 floor.
 5. Instance-swap with an empty `preferred` on a big document: the dropdown lists only components already in the scratch document.
 6. The document changes underneath (another edit): scratch rebuilt on the next frame, and values reset to the target's.

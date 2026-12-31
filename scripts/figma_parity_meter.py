@@ -3,7 +3,7 @@
 Figma 1:1 Parity Benchmark & Scorecard Engine (`scripts/figma_parity_meter.py`)
 ===============================================================================
 Deterministic, machine-executable benchmark measuring the exact `%` parity between
-`design-os-studio` and Figma Desktop `126.9.13` (`app.asar` + `VSF - PCP.fig` v106)
+`design-os-studio` and Figma Desktop `126.9.13` (`app.asar` + `enterprise-client.fig` v106)
 across 5 quantitative pillars:
 
   1. Pillar 1 (25% weight): `.fig` v106 Kiwi Binary Schema & Node Instance Fidelity
@@ -38,7 +38,7 @@ SCORECARD_MD_PATH = RESEARCH_DIR / "parity-scorecard.md"
 TARGET_FIGMA_VERSION = "126.9.13"
 TARGET_FIG_SCHEMA_VERSION = 106
 
-# 7 internal Figma compiler/layout-cache version numbers in VSF - PCP.fig
+# 7 internal Figma compiler/layout-cache version numbers in enterprise-client.fig
 INTERNAL_COMPILER_METADATA_FIELDS = {
     "derivedSymbolDataLayoutVersion",
     "textUserLayoutVersion",
@@ -326,14 +326,14 @@ def evaluate_pillar_1() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     for entry in sorted(unmapped_semantic_fields, key=lambda e: -e["total_occurrences"]):
         fname = entry["field"]
         occ = entry["total_occurrences"]
-        nc_cnt = entry["node_count_in_vsf_pcp"]
-        ov_cnt = entry["override_count_in_vsf_pcp"]
+        nc_cnt = entry["node_count_in_client_file"]
+        ov_cnt = entry["override_count_in_client_file"]
         occ_share = occ / max(1, total_occurrences_semantic)
         impact = round((occ_share * 0.50 + (1.0 / semantic_fields_total) * 0.30) * 25.0, 4)
         remaining_gaps.append(
             {
                 "id": f"P1-FIELD-{fname}",
-                "title": f"Map/preserve Kiwi NodeChange.{fname} (tag={entry['tag']}, type={entry['kiwi_type']}; {nc_cnt} nodes, {ov_cnt} overrides in VSF-PCP)",
+                "title": f"Map/preserve Kiwi NodeChange.{fname} (tag={entry['tag']}, type={entry['kiwi_type']}; {nc_cnt} nodes, {ov_cnt} overrides in the client file)",
                 "pillar": "Pillar 1: .fig v106 Kiwi Schema & Node Fidelity",
                 "impact_pct": impact,
                 "file_hint": "crates/designos-fig/src/fig.rs & crates/designos-fig/src/fig_export.rs",
@@ -342,10 +342,10 @@ def evaluate_pillar_1() -> Tuple[Dict[str, Any], Dict[str, Any]]:
 
     kiwi_field_stats = {
         "total_defined_on_node_change": kiwi_diff["schema_totals"]["node_change_defined_fields"],
-        "total_observed_in_vsf_pcp": len(field_matrix),
+        "total_observed_in_client_file": len(field_matrix),
         "internal_compiler_metadata_fields_count": len(INTERNAL_COMPILER_METADATA_FIELDS),
         "internal_compiler_metadata_fields": sorted(INTERNAL_COMPILER_METADATA_FIELDS),
-        "semantic_observed_in_vsf_pcp": semantic_fields_total,
+        "semantic_observed_in_client_file": semantic_fields_total,
         "mapped_in_import": mapped_in_import_all,
         "mapped_in_export": mapped_in_export_all,
         "semantic_mapped_in_import": semantic_fields_mapped_import,
@@ -1048,7 +1048,7 @@ def generate_markdown_report(scorecard: Dict[str, Any]) -> str:
         "",
         f"- **Generated At:** `{scorecard['generated_at']}`",
         f"- **Target Figma Desktop Version:** `{scorecard['target_figma_version']}` (`app.asar` + UI3 Reference Corpus)",
-        f"- **Target `.fig` Kiwi Schema Version:** `v{scorecard['target_fig_schema_version']}` (`VSF - PCP.fig`: `155,297` nodes, `165,671` overrides, `653` definitions)",
+        f"- **Target `.fig` Kiwi Schema Version:** `v{scorecard['target_fig_schema_version']}` (`enterprise-client.fig`: `155,297` nodes, `165,671` overrides, `653` definitions)",
         f"- **Overall Weighted 1:1 Parity Score:** **`{overall:.2f}%`** (**`{rem:.2f}%` remaining to `100.00%`**)",
         "",
         "---",
@@ -1078,10 +1078,10 @@ def generate_markdown_report(scorecard: Dict[str, Any]) -> str:
             "",
             "| Metric | Value | Notes |",
             "|---|---:|---|",
-            f"| **Total `NodeChange` Fields in Kiwi v106 Schema** | `{kstats['total_defined_on_node_change']}` | Extracted from `VSF - PCP.fig` Chunk 0 (`schema.bin`) |",
-            f"| **Observed `NodeChange` Fields in `VSF - PCP.fig`** | `{kstats['total_observed_in_vsf_pcp']}` | Across `155,297` nodes and `165,671` `symbolOverrides` |",
+            f"| **Total `NodeChange` Fields in Kiwi v106 Schema** | `{kstats['total_defined_on_node_change']}` | Extracted from `enterprise-client.fig` Chunk 0 (`schema.bin`) |",
+            f"| **Observed `NodeChange` Fields in `enterprise-client.fig`** | `{kstats['total_observed_in_client_file']}` | Across `155,297` nodes and `165,671` `symbolOverrides` |",
             f"| **Internal Compiler/Cache Version Fields Excluded** | `{kstats['internal_compiler_metadata_fields_count']}` | `{', '.join(kstats['internal_compiler_metadata_fields'])}` |",
-            f"| **Semantic Design Fields Observed in `VSF - PCP.fig`** | `{kstats['semantic_observed_in_vsf_pcp']}` | Mapped on import: **`{kstats['semantic_mapped_in_import']} / {kstats['semantic_observed_in_vsf_pcp']}` (`{kstats['semantic_schema_field_import_pct']:.2f}%`)** |",
+            f"| **Semantic Design Fields Observed in `enterprise-client.fig`** | `{kstats['semantic_observed_in_client_file']}` | Mapped on import: **`{kstats['semantic_mapped_in_import']} / {kstats['semantic_observed_in_client_file']}` (`{kstats['semantic_schema_field_import_pct']:.2f}%`)** |",
             f"| **Node-Instance-Weighted Import Fidelity (Semantic)** | **`{kstats['node_instance_weighted_import_pct']:.2f}%`** | Share of all node + override field instances mapped in `designos-fig` |",
             f"| **Node-Instance-Weighted Import Fidelity (Raw 203)** | `{kstats['node_instance_weighted_raw_import_pct']:.2f}%` | Including internal compiler version numbers |",
             f"| **7 Production Fidelity Gates (`GAP-01..GAP-07`)** | **`{kstats['production_gaps_passed']} / {kstats['production_gaps_total']}`** | Verified directly against `crates/designos-fig/src/fig.rs` |",
@@ -1212,7 +1212,7 @@ def main() -> int:
         )
         print("=" * 94)
         print(
-            f" Kiwi v106 Field Stats (VSF - PCP.fig): {kiwi_field_stats['semantic_mapped_in_import']}/{kiwi_field_stats['semantic_observed_in_vsf_pcp']} semantic fields "
+            f" Kiwi v106 Field Stats (enterprise-client.fig): {kiwi_field_stats['semantic_mapped_in_import']}/{kiwi_field_stats['semantic_observed_in_client_file']} semantic fields "
             f"({kiwi_field_stats['semantic_schema_field_import_pct']:.2f}%), "
             f"{kiwi_field_stats['node_instance_weighted_import_pct']:.2f}% node-instance-weighted fidelity, "
             f"GAP-01..07: {kiwi_field_stats['production_gaps_passed']}/{kiwi_field_stats['production_gaps_total']}"

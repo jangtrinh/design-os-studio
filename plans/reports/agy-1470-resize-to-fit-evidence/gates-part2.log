@@ -2889,7 +2889,7 @@ test font_refit::tests::a_drag_in_progress_holds_the_pass_and_the_text_is_fitted
 test font_refit::tests::a_family_picked_for_a_file_text_is_measured_again_when_it_arrives ... ok
 test font_refit::tests::a_run_in_the_arrived_family_counts ... ok
 test font_refit::tests::a_script_face_matches_the_texts_that_use_the_script ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test font_refit::tests::a_frame_is_laid_out_once_per_slice_not_once_per_text ... ok
 test font_refit::tests::a_text_edited_while_a_gesture_holds_the_pass_joins_it ... ok
 test font_refit::tests::a_text_from_the_file_is_untouched_when_its_family_arrives ... ok

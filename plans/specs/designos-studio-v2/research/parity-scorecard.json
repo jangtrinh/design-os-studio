@@ -8,7 +8,7 @@
   "total_evaluated_items": 387,
   "kiwi_field_stats": {
     "total_defined_on_node_change": 616,
-    "total_observed_in_vsf_pcp": 203,
+    "total_observed_in_client_file": 203,
     "internal_compiler_metadata_fields_count": 7,
     "internal_compiler_metadata_fields": [
       "derivedSymbolDataLayoutVersion",
@@ -19,7 +19,7 @@
       "textExplicitLayoutVersion",
       "textUserLayoutVersion"
     ],
-    "semantic_observed_in_vsf_pcp": 196,
+    "semantic_observed_in_client_file": 196,
     "mapped_in_import": 196,
     "mapped_in_export": 148,
     "semantic_mapped_in_import": 196,

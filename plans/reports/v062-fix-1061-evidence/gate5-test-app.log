@@ -881,7 +881,7 @@ test check_designs::tests::scale::a_large_detached_frame_does_not_stall_one_slic
 test check_designs::tests::scale::a_text_after_a_large_group_does_not_stall_one_slice ... ignored, release perf
 test check_designs::tests::scale::each_slice_respects_budget_on_112k_page ... ignored, release perf
 test check_designs::tests::scale::a_bounds_walk_paused_between_slices_gives_the_same_report ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::libraries::pinned_version_is_used_not_latest ... ok
 test check_designs::tests::scale::a_detached_comparison_paused_between_slices_gives_the_same_report ... ok
 test agent_turn_ledger::tests::user_resizes_sibling_between_two_agent_writes_to_same_child_still_reverts_both_agent_writes ... ok

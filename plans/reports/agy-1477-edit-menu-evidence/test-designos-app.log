@@ -1129,7 +1129,7 @@ test cli::tests::web_capture_cli_flags_parse ... ok
 test agent_turn_ledger::tests::user_resizes_sibling_between_two_agent_writes_to_same_child_still_reverts_both_agent_writes ... ok
 test cli_resolve::tests::every_resolver_uses_resolve_in ... ok
 test cli_resolve::tests::hermetic_mode_refuses_background_redirect_and_unexpanded_vars ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test cli_resolve::tests::hermetic_mode_is_denied_without_every_requirement ... ok
 test cli_resolve::tests::hermetic_mode_refuses_compound_or_unknown_commands ... ok
 test cli_resolve::tests::hermetic_mode_refuses_symlink_outside_stub_dir ... ok

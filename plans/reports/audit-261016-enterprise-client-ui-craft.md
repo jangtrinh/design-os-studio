@@ -1,12 +1,12 @@
-# Audit Report: VSF-PCP 124-Rule UI Craft, Home Data Truth & Zero Fake UI Gate (`261016`)
+# Audit Report: 124-Rule UI Craft, Home Data Truth & Zero Fake UI Gate (`261016`)
 
 - **Date:** 2026-10-16
 - **Project:** `designos-studio` (`/Users/jangtrinh/Products/design-os-studio`)
-- **Auditors:** `curator-jang-designos-studio` & VSF-PCP UI Craft Gate
+- **Auditors:** `curator-jang-designos-studio` & UI Craft Gate
 - **Scope:** `crates/designos-app/src/theme.rs`, `crates/designos-app/src/home/mod.rs`, `crates/designos-app/src/panels/right.rs`, `crates/designos-app/src/terminal.rs`, `scripts/zero_fake_ui_gate.py`
 
 ## 1. Executive Summary
-A comprehensive 124-rule VSF-PCP UI craft and behavioral truthfulness audit was executed across `design:os studio`. Initial control baselines scored `48–52/100` due to silent Home section fallbacks, inline purple (`#9747FF`) component accents violating the studio Purple Ban, inline count strings (`"Layers (4)"`), cramped `<24px` pointer targets, and floating status chrome. After systematic remediation and token unification in `theme.rs` ↔ `design/design.tokens.json`, treatment screens achieved `95–97/100` with `0` regressions and `12/12` `zero_fake_ui_gate.py` (`Z01..Z12`) checks passing.
+A comprehensive 124-rule UI craft and behavioral truthfulness audit was executed across `design:os studio`. Initial control baselines scored `48–52/100` due to silent Home section fallbacks, inline purple (`#9747FF`) component accents violating the studio Purple Ban, inline count strings (`"Layers (4)"`), cramped `<24px` pointer targets, and floating status chrome. After systematic remediation and token unification in `theme.rs` ↔ `design/design.tokens.json`, treatment screens achieved `95–97/100` with `0` regressions and `12/12` `zero_fake_ui_gate.py` (`Z01..Z12`) checks passing.
 
 ## 2. Verbatim Findings & Remediations
 

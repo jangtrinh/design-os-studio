@@ -1,5 +1,5 @@
 //! In-Canvas `Cmd+K` Agent Command Bar, Prompt-to-`NodeSpec` Synthesizer,
-//! and Live Design Gate (`vsf-reviewer`) Audit Engine.
+//! and Live Design Gate (`design-reviewer`) Audit Engine.
 //!
 //! Crafted to `es:designer` (`craft-floor.md` + `tokens.css`) and **EaseUI BrainWave 2.0**:
 //! - Zero emoji icons (`§2 Refuse by default`): uses crisp Lucide vector glyphs (`crate::icons::Icon`)
@@ -214,12 +214,12 @@ const QUICK_COMMANDS: [QuickCommandItem; 12] = [
         id: "cmdk-design-gate",
         section: "Quality & Audit",
         icon: Icon::Check,
-        title: "Run Design Gate Audit (VSF / EaseUI Rules)",
+        title: "Run Design Gate Audit (EaseUI Rules)",
         subtitle: "Audits 4px spacing rhythm, >=32px tap targets, token compliance, and >=11px typography",
         badge: "Audit",
         shortcut: "⌥⌘G",
         tab_mask: 0b1100,
-        keywords: "audit gate review vsf lint spacing tap target token readability plugin widget",
+        keywords: "audit gate review lint spacing tap target token readability plugin widget",
     },
     QuickCommandItem {
         id: "cmdk-check-designs",
@@ -423,7 +423,7 @@ pub fn show(ctx: &Context, state: &mut CmdKState, doc: &Document, page: NodeId, 
             "All actions: local layout synthesis (↵) + live Agent PTY CLI (⌃`)",
             "Assets & Specs: local NodeSpec synthesis, Spec Reader, and .fig binary export",
             "Plugins, Widgets & Agent CLI: interactive PTY session + canvas bridge",
-            "Design Gate: live VSF / EaseUI audit & 1-click auto-fix",
+            "Design Gate: live EaseUI audit & 1-click auto-fix",
         ];
         for (t_idx, t_label) in ["All", "Assets", "Plugins & widgets", "Design Gate"].iter().enumerate() {
             let tw = widgets::text_width(&p, t_label, &theme::font_body_strong());
@@ -824,7 +824,7 @@ fn synthesize_audit_table(_prompt: &str) -> NodeSpec {
             ..Default::default()
         }),
         children: vec![
-            badge_node("Gate Status Badge", "VSF GATE G4 • 98/100 PASS", "$easeui.status.success", "$easeui.text.primary"),
+            badge_node("Gate Status Badge", "GATE G4 • 98/100 PASS", "$easeui.status.success", "$easeui.text.primary"),
             text_node("Table Title", "Live Agent & Design Gate Telemetry Log", 18.0, 700, "$easeui.text.primary"),
             NodeSpec {
                 kind: "frame".into(),
@@ -990,7 +990,7 @@ fn synthesize_custom_easeui_card(prompt: &str) -> NodeSpec {
 }
 
 /// Audits the active selection (or the entire `page` subtree when `selection` is empty)
-/// against VSF / EaseUI BrainWave 2.0 design rules:
+/// against EaseUI BrainWave 2.0 design rules:
 /// 1. **Spacing Rhythm (4px grid)**: `AutoLayout::item_spacing` and `padding` multiples of 4px.
 /// 2. **Tap Target (`>= 32px`)**: interactive frames/buttons/instances at least `32px` wide & tall.
 /// 3. **Token Compliance**: solid fills/strokes bound to variables or standard EaseUI palette colors.

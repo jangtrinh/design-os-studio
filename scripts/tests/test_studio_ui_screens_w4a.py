@@ -3,7 +3,6 @@
 Run: python3 -B -m unittest scripts.tests.test_studio_ui_screens_w4a
 """
 import json
-import re
 import sys
 import unittest
 from pathlib import Path
@@ -15,12 +14,13 @@ sys.path.insert(0, str(HERE.parent))
 import screens  # noqa: E402
 from screens import editor_design  # noqa: E402
 from evidence.capture_dirs import captures_dir  # noqa: E402
+from private_ban_tokens import deny_regex  # noqa: E402
 
 REGISTRY = json.loads((REPO / "design/component-registry.json").read_text(encoding="utf-8"))
 HOME = ("h-home",)
 EDITOR = ("d-window-chrome", "d-menu-main", "d-menu-main-file", "d-menu-shape", "d-menu-zoom", "d-editor-selected", "e-no-selection", "e-layers-selected", "picker-page", "kit-editor",
          "micro-layer-picker", "micro-smart-selection", "micro-selection-corner", "micro-scale-tool", "micro-vector-edit", "micro-shape-controls", "micro-autolayout", "micro-css-grid")
-DENY = re.compile(r"untitled|vsf|pcp|olivia|figma|❖", re.I)
+DENY = deny_regex("untitled", "olivia", "figma", "❖")
 
 
 def mine():

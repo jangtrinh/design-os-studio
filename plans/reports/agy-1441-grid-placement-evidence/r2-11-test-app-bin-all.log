@@ -1303,7 +1303,7 @@ test font_refit::tests::after_edits::the_colour_of_a_run_is_not_what_a_measure_r
 test font_refit::tests::after_edits::an_edit_undone_while_offline_leaves_the_files_box_when_the_face_comes_later ... ok
 test font_refit::tests::after_edits::a_text_whose_second_face_arrives_later_is_fitted_again ... ok
 test font_refit::tests::after_edits::undo_and_redo_after_the_refit_bring_back_the_fitted_size ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test font_refit::tests::after_edits::redoing_the_edit_before_the_face_arrives_is_fitted_when_it_does ... ok
 test font_refit::tests::after_edits::undoing_the_edit_leaves_the_files_box_when_the_face_arrives ... ok
 test font_refit::tests::an_edit_that_leaves_the_box_alone_does_not_make_a_file_text_ours ... ok

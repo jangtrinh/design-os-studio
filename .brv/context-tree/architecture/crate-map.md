@@ -77,7 +77,7 @@ flowchart TD
   - `rest` & `rest_import` (`rest.rs`, `rest_import.rs`): Blocking Figma REST API client and JSON importer.
   - `export` (`export.rs`): Exports `Document` back to `.fig` binary container.
 - **Hot Paths:**
-  - `fig::import_fig_bytes` (`fig.rs`): Multi-hundred-thousand node decoding, `vectorNetworkBlob` parsing, and component instance expansion (`VSF - PCP.fig`: 17 MB archive, `723,136` Kiwi records -> `112,474` scene nodes on the 7-page benchmark / `1,082,324` scene nodes across all 31 pages).
+  - `fig::import_fig_bytes` (`fig.rs`): Multi-hundred-thousand node decoding, `vectorNetworkBlob` parsing, and component instance expansion (`enterprise-client.fig`: 17 MB archive, `723,136` Kiwi records -> `112,474` scene nodes on the 7-page benchmark / `1,082,324` scene nodes across all 31 pages).
 
 ---
 

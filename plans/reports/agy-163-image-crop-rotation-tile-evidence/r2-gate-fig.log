@@ -534,7 +534,7 @@ test two_slot_props_on_one_node_round_trip_separate_slot_content_ids_through_fig
 test slot_flags_config_and_instance_content_survive_a_fig_round_trip ... ok
 test real_preferred_values_object_round_trips_for_slot_and_instance_swap_and_keeps_legacy_guid_list ... ok
 test only_the_slot_fields_the_file_wrote_come_back ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 
 test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.90s
 

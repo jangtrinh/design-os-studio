@@ -130,7 +130,7 @@ Run: `cargo test -p designos-doc copy_properties`, `cargo test -p designos-rende
 
 - Per target: a clone of the fills, effects and text runs of the snapshot; no geometry. 200 targets of plain nodes under 50 ms (ASSUMPTION; measure). The batch already clones the whole document once (`batch.rs:1437`); the op adds no clone of it.
 - Text re-fit is shaping: one `fit_text_size` per text target, budget 2 ms each (ASSUMPTION; measure on a 200-target batch of two-line labels).
-- Editor: Paste properties stays one `Tx` and one `run_tx`; it is not a viewport operation and never runs per frame. No `doc.to_json()`; the snapshot is a field clone. On the "VSF - PCP" benchmark (112,474 nodes) paste onto 100 selected layers must not stall a frame (CLAUDE.md section 4); record the frame time.
+- Editor: Paste properties stays one `Tx` and one `run_tx`; it is not a viewport operation and never runs per frame. No `doc.to_json()`; the snapshot is a field clone. On the enterprise client benchmark (112,474 nodes) paste onto 100 selected layers must not stall a frame (CLAUDE.md section 4); record the frame time.
 
 ## 12. Dependencies and build order
 

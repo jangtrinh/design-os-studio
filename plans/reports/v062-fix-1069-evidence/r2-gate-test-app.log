@@ -1084,7 +1084,7 @@ test fig_export::tests::a_relative_file_path_still_exports_to_a_full_path ... ok
 test fig_export::tests::a_test_never_opens_a_real_file_manager ... ok
 test demo::tests::demo_has_pages_and_laid_out_card ... ok
 test demo::tests::demo_has_a_two_screen_prototype ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test fig_export::comment_notice_tests::export_new_counts_the_comment_threads_the_file_leaves_out ... ok
 test fig_export::tests::export_copy_reports_a_failed_write ... ok
 test fig_export::tests::export_new_cuts_a_name_that_is_too_long_for_the_file_system ... ok

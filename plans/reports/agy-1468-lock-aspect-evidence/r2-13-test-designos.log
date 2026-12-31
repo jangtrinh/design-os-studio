@@ -815,7 +815,7 @@ test canvas::textsession::tests::bold_leaves_text_without_a_wght_axis_free_of_ax
 test canvas::textsession::tests::bold_set_before_typing_requests_the_face_once_the_bold_text_exists ... ok
 test canvas::textsession::tests::bold_on_bundled_inter_starts_no_load_while_another_face_has_failed ... ok
 test canvas::textsession::tests::an_edit_that_adds_a_face_does_not_refetch_or_report_a_failed_face_of_another_text ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::textsession::tests::ctrl_b_requests_the_bold_face_of_a_downloaded_family ... ok
 test canvas::textsession::tests::entering_selects_all_and_typing_replaces ... ok
 test canvas::textsession::tests::finish_commits_one_document_undo_step ... ok

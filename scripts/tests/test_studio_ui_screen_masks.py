@@ -3,7 +3,6 @@
 
 Run: python3 -B -m unittest scripts.tests.test_studio_ui_screen_masks
 """
-import re
 import sys
 import unittest
 from pathlib import Path
@@ -11,13 +10,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "studio_ui_file" / "evidence"))
 import screen_masks as sm  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+from private_ban_tokens import deny_regex  # noqa: E402
 
 STATE = "d-editor-default"
 # Studio's own chrome in that capture (layout.json): the toolbar, both ruler strips, the headers, the tabs, the type label column of the layer rows, the style sizes and weights.
 CHROME = {"toolbar": (464, 840, 512, 48), "ruler top strip": (310, 32, 889, 20), "ruler left strip": (290, 52, 20, 848), "tab-bar-home": (8, 4, 72, 24),
           "pages-toggle": (49, 97, 240, 40), "layers header": (49, 305, 240, 40), "left-header-subtitle": (63, 71, 124, 18), "right-tab-Design": (1208, 80, 56, 24),
           "share-button": (1384, 40, 48, 24), "layer type label column": (183, 345, 50, 576), "style weight column": (1255, 313, 100, 32), "style size column": (1380, 313, 45, 32)}
-DENY = re.compile(r"untitled|vsf|pcp|olivia|figma", re.I)
+DENY = deny_regex("untitled", "olivia", "figma")
 
 
 def overlaps(a, b):

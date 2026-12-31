@@ -16,7 +16,7 @@ SRC = {
 # ---------------------------------------------------------------- packs
 PACKS = [
     ("v0.4 Layout 2.0", "Headline: Grid 2.0 and auto layout v1 (existing milestone). Adds grid track editing, cell alignment, layout guide parity, real-track grid codegen, presets. Infra: X1 typed kiwi passthrough (first in the hot-file queue). #106 is eligible to ship earlier as a v0.4.x hotfix."),
-    ("v0.5 Components", "Headline: Slots (existing milestone). Adds slot canvas UX, migrate-to-slots, slots in codegen, Check designs numbers/libraries/scale/rule parity, component playground. Infra: E3-15 verify the owner's VSF - PCP.fig slot data."),
+    ("v0.5 Components", "Headline: Slots (existing milestone). Adds slot canvas UX, migrate-to-slots, slots in codegen, Check designs numbers/libraries/scale/rule parity, component playground. Infra: E3-15 verify the owner's enterprise-client.fig slot data."),
     ("v0.6 Effects & Export", "Headline: progressive blur and glass/noise/texture parity incl. .fig round trip (existing milestone). Adds shadow blend modes, effect count limits, image fill adjustments/crop. Vector PDF (#40) stays here."),
     ("v0.7 Agent design context", "Headline: agents get Figma-MCP-grade design context (screenshot, metadata, get_design_context, selection default configurable per ruling R1.4). Follow-ups: parity matrix vs Figma's 41 tools, whoami/create_new_file/get_libraries/create_design_system_rules, Vue/HTML/Web Components/Flutter codegen. Infra: X3 licence gate, plugin corpus approval, non-shipping plugin runtime spike T8.3. Needs live-sync issues #75-#81 settled."),
     ("v0.8 Variables everywhere", "Headline: variables inside styles and bindable on every Figma-bindable property. Follow-ups: delete/order/describe styles, extended collections, Display P3 + OKLCH, Figma JSON + DTCG tokens, Figma paste merges styles/variables (T8.4)."),
@@ -223,10 +223,10 @@ t("E3-14", "E3", "v0.5", "Add a read-only component playground in Dev Mode", "M"
   "designos-app/src/dev/", "shell test + screenshot",
   "Prop toggles on the scratch instance never mutate the document (doc_hash unchanged)|Codegen updates live",
   rul="D-E3-2: build it (owner round 7 note: full-scope ruling answers it).", ui=True)
-t("E3-15", "E3", "v0.5", "Verify the owner's VSF - PCP.fig carries slot data and derive a synthetic slot fixture", "S", "P1",
+t("E3-15", "E3", "v0.5", "Verify the owner's enterprise-client.fig carries slot data and derive a synthetic slot fixture", "S", "P1",
   "designos-fig testkit fixtures (synthetic only)", "local scan + fixture test",
-  "Report counts of isSlot (463), isSlotContent (495) and SLOT props found in /Users/jang/Downloads/VSF - PCP.fig|If zero: stop and report to the owner (no fixture invented)|If present: a minimal synthetic fixture reproduces the structure with no owner content; any test that reads the real file is skipped when the path is absent",
-  deps=["#31"], rul="R2.6: VSF - PCP.fig is the slot reference; verify first; never commit the file (owner's private file, 124 MB).",
+  "Report counts of isSlot (463), isSlotContent (495) and SLOT props found in /Users/jang/Downloads/enterprise-client.fig|If zero: stop and report to the owner (no fixture invented)|If present: a minimal synthetic fixture reproduces the structure with no owner content; any test that reads the real file is skipped when the path is absent",
+  deps=["#31"], rul="R2.6: enterprise-client.fig is the slot reference; verify first; never commit the file (owner's private file, 124 MB).",
   ctx="Feeds #107 (preferredValues shape) and #110 (Figma numbering, Figma.app open). 0 slot hits in 6,045 cached files per the PR #49 review.", src="D")
 
 # ================================================================ E5 Effects & Shaders
@@ -326,7 +326,7 @@ t("E4-7", "E4", "v0.10", "Export Draw geometry as outlines in SVG, PDF and codeg
   deps=["E4-2", "#40"], ctx="Conflicts with PR #88 in pdf.rs; wait for it to merge. Extended as later Draw features land.", src="B")
 t("E4-8", "E4", "v0.15", "Add the TransformGroup node with linear and radial repeat", "L", "P1",
   "node.rs, index.rs, designos-render, designos-gpu compile.rs", "render + hit tests",
-  "Radial x12 renders CPU = GPU|40x40 copies pan within 8 ms on the VSF page|No new GPU Program",
+  "Radial x12 renders CPU = GPU|40x40 copies pan within 8 ms on the client page|No new GPU Program",
   deps=["E4-1"], src="B")
 t("E4-9", "E4", "v0.15", "Add symmetry and skew modifiers, stacking up to two", "M", "P1",
   "node.rs, index.rs, render, gpu compile.rs", "render tests",
@@ -1124,12 +1124,12 @@ NEW_EPICS = [
 AMEND = [
     (25, "Owner-ruled full scope (2026-10-17): also map `gridAutoTracks` (fig.rs:729, metadata-only today) to the model and back. Acceptance: (1) auto-track sizes round-trip through .fig; (2) REA confirms the gridAutoTracks string format. HOT FILE: position {#25} in the single hot-file queue."),
     (26, "Owner ruling R2.5 (D-E2-1, 2026-10-17): NEW frames default to auto layout version 1 (CSS-aligned, border inside the box). Imported frames keep their own version. Acceptance add: (1) a frame created in Studio has version 1; (2) an imported version-0 frame stays version 0 until 'Update layout'. HOT FILE: position {#26}."),
-    (31, "Hot-file queue (2026-10-17): the PR #49 review fixes (H1, L1, M1) are position {#31}, the first v0.5 hot-file merge. Follow-ups are filed as #107-#112; slot reference file is the owner's VSF - PCP.fig, verified by E3-15 (never committed)."),
+    (31, "Hot-file queue (2026-10-17): the PR #49 review fixes (H1, L1, M1) are position {#31}, the first v0.5 hot-file merge. Follow-ups are filed as #107-#112; slot reference file is the owner's enterprise-client.fig, verified by E3-15 (never committed)."),
     (37, "Full-scope audit (2026-10-17): acceptance must say the round trip is through `.fig` kiwi (`convert_effect` fig.rs:1849 + `encode_effect` fig_export.rs:1640), that effect styles carry progressive blur, and record the offset units (REA E5-a). HOT FILE: position {#37}, after #38."),
     (38, "Full-scope audit (2026-10-17): acceptance must name the `.fig` kiwi round trip for splay and the noise/texture fields, and add independent noise/texture X/Y size (`size: f32` scalar today, paint.rs:328). The base data loss is fixed by #106; this issue builds on it. Fixture: NOISE/GRAIN/GLASS keep every field through .fig; effect styles carry them. REA E5-b (noise X/Y fields, PaintType NOISE=9 vs NOISE effect). HOT FILE: position {#38}, after #106 merges."),
     (39, "Owner ruling R2.8 (2026-10-17): custom shaders are user-authored WGSL (E5-5/E5-6, pack v0.24). Figma shader source is server-side, so imported Figma shaders stay preserve-only here. May use X1 typed passthrough if it lands first. HOT FILE: position {#39}."),
-    (107, "Owner ruling R2.6 (2026-10-17): use the real `preferredValues` shape found in the owner's `VSF - PCP.fig` once E3-15 verifies it contains slot data. Never commit that file; tests use the synthetic fixture from E3-15."),
-    (110, "Owner ruling R2.6 (2026-10-17): the Figma.app open check uses the owner's `VSF - PCP.fig` as the slot reference, after E3-15 confirms it carries slot data (isSlot=463 / isSlotContent=495 / SLOT props). If it has none, E3-15 reports to the owner first. Never commit the file."),
+    (107, "Owner ruling R2.6 (2026-10-17): use the real `preferredValues` shape found in the owner's `enterprise-client.fig` once E3-15 verifies it contains slot data. Never commit that file; tests use the synthetic fixture from E3-15."),
+    (110, "Owner ruling R2.6 (2026-10-17): the Figma.app open check uses the owner's `enterprise-client.fig` as the slot reference, after E3-15 confirms it carries slot data (isSlot=463 / isSlotContent=495 / SLOT props). If it has none, E3-15 reports to the owner first. Never commit the file."),
     (43, "Blocks T7.36 (MCP create_new_file, pack v0.7 Agent design context): create_new_file must create a library file without replacing the open document."),
     (75, "Blocks T7.5 (selection default for MCP tools, pack v0.7 Agent design context, ruling R1.4). Proposed: move to milestone v0.7."),
     (76, "Blocks T7.5 (pack v0.7 Agent design context, ruling R1.4). Proposed: move to milestone v0.7."),
@@ -1139,7 +1139,7 @@ AMEND = [
     (81, "Blocks T7.5 (pack v0.7 Agent design context, ruling R1.4). Proposed: move to milestone v0.7."),
     (14, "Owner rulings 2026-10-17: Display P3 per document + OKLCH/OKLAB (R3.9); variables JSON in Figma-native and W3C DTCG (R3.10). E1-10 animation styles and E1-11 easing/timing variables absorb the duplicate E6 drafts (E6-19 model half, E6-20) and ship in v0.17 Motion toolkit. Main E1 pack: v0.8 Variables everywhere."),
     (15, "Owner ruling R2.5: new frames use auto layout version 1; imported frames keep theirs. New tasks E2-1..E2-6 join v0.4 Layout 2.0; device presets (iPhone 17) belong to E2."),
-    (16, "Owner rulings: slot reference file = owner's VSF - PCP.fig, verify first, never commit (R2.6, task E3-15); Check designs number suggestions are exact matches only (R2.7); component playground is built (E3-14)."),
+    (16, "Owner rulings: slot reference file = owner's enterprise-client.fig, verify first, never commit (R2.6, task E3-15); Check designs number suggestions are exact matches only (R2.7); component playground is built (E3-14)."),
     (17, "Owner rulings: copy Figma's 25 built-in brushes behind the X4 licence-review gate (R5.20); vectorize goes through the agent CLI, no bundled tracer (R4.13). X1 typed kiwi passthrough is filed here as first consumer."),
     (18, "Owner rulings: custom shaders = user-authored WGSL, GPU render, CPU/headless via cached GPU readback, excluded from bit-exact suite (R2.8); video fills via OS codecs (R3.11), split into E5-4a (shared OS video decode, also used by E11/E12/E13/E14) and E5-4b (video fill model and round trip); 3D = REA of Spline/Rive + 126.9.13 schema, our own implementation, align at Figma GA (R3.12, E5-7/8/9); AI image tools through the agent CLI, no bundled model (R4.13, E5-10)."),
     (19, "Owner rulings: MP4 via OS encoders, Linux AV1 + Opus (R3.11); MPL-2.0 symphonia allowed via X3 (R4.16); React motion export = Figma's flavour after REA, CSS-in-JSX interim (R6.23). E6-20 merged into E1-11; E6-19 now covers library publish/consume only. E6-30 timeline audio plays through the shared E11-6 audio output service."),

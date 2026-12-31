@@ -1689,8 +1689,8 @@ mod tests {
     const TERM_SYNC_MAX_REFERENCE_RATIO: f64 = 2.25;
 
     #[test]
-    fn vsf_pcp_single_container_instance_and_multi_selection_under_2ms() {
-        // The real "VSF - PCP.fig" bench is opt-in through DESIGNOS_BENCH_FIG. A hard-coded home path
+    fn large_client_single_container_instance_and_multi_selection_under_2ms() {
+        // The real "enterprise-client.fig" bench is opt-in through DESIGNOS_BENCH_FIG. A hard-coded home path
         // ties the test to one machine, and probing ~/Downloads blocks on the macOS privacy prompt.
         let fig_path = std::env::var_os("DESIGNOS_BENCH_FIG").map(std::path::PathBuf::from);
         let real_fixture = fig_path.is_some();
@@ -1699,7 +1699,7 @@ mod tests {
             designos_fig::import_fig(&bytes).expect("import DESIGNOS_BENCH_FIG")
         } else {
             let mut d = Document::new("synth-multi");
-            let p = d.add_page("V-Builder");
+            let p = d.add_page("client page A");
             let sec_id = d.alloc_id();
             let mut sec = Node::new(sec_id, NodeKind::Section);
             sec.name = "Section".into();
@@ -1720,7 +1720,7 @@ mod tests {
             d
         };
 
-        // Pick the largest page (e.g., "V-Builder" with 159,644 nodes in VSF - PCP.fig).
+        // Pick the largest page (e.g., "client page A" with 159,644 nodes in enterprise-client.fig).
         let largest_page = doc.pages.iter().copied().max_by_key(|&pid| doc.get(pid).map_or(0, |p| p.children.len())).unwrap_or(doc.pages[0]);
 
         let mut app = App::new(doc);
@@ -1769,7 +1769,7 @@ mod tests {
         let _rows1 = crate::panels::layers::visible_rows(&app);
         let single_leaf_ms = t0.elapsed().as_secs_f64() * 1000.0;
 
-        // 2. Massive Container / Section Selection (30,000+ descendants in VSF - PCP.fig)
+        // 2. Massive Container / Section Selection (30,000+ descendants in enterprise-client.fig)
         let t1 = std::time::Instant::now();
         app.select_only(big_container);
         let _top2 = app.top_selection();

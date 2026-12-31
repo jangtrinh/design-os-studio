@@ -459,7 +459,7 @@ test preferred_key_resolves_to_the_component_even_when_an_instance_of_it_comes_l
 test raw_numeric_slot_entries_are_rejected_and_do_not_bind_unrelated_nodes ... ok
 test slot_scan_counts_only_the_exact_key ... ok
 test a_key_from_the_rest_component_maps_round_trips_through_fig_export ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test unknown_slot_prop_config_keys_are_preserved_in_native_format ... ok
 test an_instance_key_never_replaces_the_key_its_component_already_has ... ok
 test fig_instance_slot_with_instance_child_and_cleared_slot_survive_main_edit ... ok

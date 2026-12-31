@@ -1,6 +1,6 @@
 """G2 overrides: an instance, and every node inside one, differs from its main only in what the editor lets an instance own.
 
-VSF rule S5 ("no style overrides on instances; instances take data only") with the exceptions the Studio file needs. A node that mirrors a
+House rule S5 ("no style overrides on instances; instances take data only") with the exceptions the Studio file needs. A node that mirrors a
 main node (`component.source`) is compared with that node by value and by variable binding, never by the `component.overrides` flags
 (3 of the 25 Focus rings pin a corner radius that differs from their main's, yet the import flags only `Layout`). The non-style fields never count (`OverrideField`,
 designos-doc/src/node.rs): Name, Visible, Locked, Size, Transform, Characters, MainComponent and SlotContent. `layout_child`, `constraints` and

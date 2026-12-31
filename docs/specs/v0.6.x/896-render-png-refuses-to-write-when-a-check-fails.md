@@ -26,7 +26,7 @@ As an agent that renders a frame to prove it is right, I pass `checks` to `desig
 - Rules pack budget: `MAX_RULES_TOKENS 6000`, so 24,000 chars (`rules.rs:21-22`). `generated/rules.md` is 23,968 chars (measured this session: Python `len` of the file), headroom 32. A tool's Args line lists its top-level keys only (`rules.rs:443-470`), its Errors line is `tool_error_codes` (`:547-549`), its purpose is the first sentence cut at 106 chars (`:475-492`). The guard is `rules_under_token_budget` (`:843`); the drift guard is `drift_check_fails_on_schema_change` (`:809`).
 - `designos_get_screenshot` is `execute_get_screenshot(doc, raw_args)` (`tools/screenshot.rs:592`): it takes only a `Document` and returns an inline image. It writes no file.
 - UNKNOWN: whether other code assumes the query scope root is never a candidate. Closing check: `cargo test -p designos-doc query` after the flag, plus the new test.
-- UNKNOWN: cost of `has-problem` over a large frame. Closing check: measure on the "VSF - PCP" benchmark (section 11).
+- UNKNOWN: cost of `has-problem` over a large frame. Closing check: measure on the enterprise client benchmark (section 11).
 - UNKNOWN: whether the `QueryOptions { .. }` literals at `openpencil.rs:625`, `query/mod.rs:1159` and `:1228` use `..Default::default()`. Closing check: compile.
 
 ## 3. Behaviour rules
@@ -112,7 +112,7 @@ Run: `cargo test -p designos-doc query`, `cargo test -p designos-mcp render_png`
 ## 11. Performance budgets
 
 - Checks add at most 8 query scans (each capped at 200,000 nodes) and one lint scan (100,000 nodes, 2 s). The reply adds at most about 4 KB.
-- Stress case: the "VSF - PCP" benchmark (112,474 scene nodes). Render the largest frame with `lint_clean` and one `has-problem` selector; record the wall time. Beyond the budgets the verdict is `incomplete`, never a hang; the headless server has no UI thread.
+- Stress case: the enterprise client benchmark (112,474 scene nodes). Render the largest frame with `lint_clean` and one `has-problem` selector; record the wall time. Beyond the budgets the verdict is `incomplete`, never a hang; the headless server has no UI thread.
 - No `doc.to_json()` and no document mutation (CLAUDE.md section 4). Idle cost: none, no background work.
 
 ## 12. Dependencies and build order

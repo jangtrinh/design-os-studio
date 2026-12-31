@@ -29,7 +29,7 @@ The issue also asks to close the remaining backlog of the PR #1 full review.
 
 ## 3. Behaviour rules
 
-1. **Global clone budget.** One import allows at most `MAX_IMPORT_CLONES = 8_000_000` cloned nodes in total, across every `expand_instance` and `swap_nested`. That is 7.4 times the largest legitimate file measured: VSF, 1,082,324 full scene nodes (`CLAUDE.md` §3).
+1. **Global clone budget.** One import allows at most `MAX_IMPORT_CLONES = 8_000_000` cloned nodes in total, across every `expand_instance` and `swap_nested`. That is 7.4 times the largest legitimate file measured: the enterprise client file, 1,082,324 full scene nodes (`CLAUDE.md` §3).
    - The per-instance 50,000 cap stays.
    - When the global budget runs out, the remaining instances stay unexpanded (no children). Each one counts in `ImportNotes.skipped_instance_expansions` (struct from #111).
    - The import still succeeds. Correctness is degraded but visible.
@@ -67,7 +67,7 @@ One error toast (rule 2), on the existing toast surface. Evidence: a terminal ca
 ## 8. Edge cases
 
 1. A chain of 5,000 components, each instancing the previous one: expansion stops at 8M clones and the import finishes. Time is bounded: test budget below 10 s in release.
-2. The VSF file (owner machine): opens with `skipped_instance_expansions == 0`.
+2. The client file (owner machine): opens with `skipped_instance_expansions == 0`.
 3. A kiwi message with 100,000 zero-size structs: decodes. Before the change it fails with `"zero-size struct count exceeds budget"`.
 4. A file with a node id `18446744073709551615`: import fails with `"node id space exhausted"`, with no panic and no wrap.
 5. `subtree_doc` on a document whose max id is `u64::MAX`: returns an empty document, and the smart-animate path draws without a morph.

@@ -16,7 +16,7 @@ Evidence: REA Dossier `evidence/rea-e13-e7-e10-e20-sites-dev-branch-io.md` (Figm
   2. `Styles`: Text, color, effect, and grid style definitions.
   3. `Variables`: Variable collections, modes, and variable aliases.
   4. `Annotation categories`: Dev mode category additions and property renames.
-- **High-Performance 3-Way Diff Engine (`crates/designos-doc/src/branch_diff.rs`)**: Diffing 723k-node files (like the VSF - PCP enterprise benchmark) cannot walk entire scene graphs naively. Studio uses hierarchical FNV-1a subtree hashes to prune unchanged branches in `O(1)` time, executing purely off the UI thread via `rayon`.
+- **High-Performance 3-Way Diff Engine (`crates/designos-doc/src/branch_diff.rs`)**: Diffing 723k-node files (like the enterprise client benchmark) cannot walk entire scene graphs naively. Studio uses hierarchical FNV-1a subtree hashes to prune unchanged branches in `O(1)` time, executing purely off the UI thread via `rayon`.
 - **Exhaustive `NodeId` Remap on Merge**: Merging two branches renumbers newly created nodes to guarantee global uniqueness, exhaustively rewriting all cross-references: instance `component_id`, prototype interactions (`destination`), style references (`text_style_id`), variable bindings (`VariableAlias`), annotations, and measurements.
 - **Git Merge Driver & CLI Diff**: Implements `designos merge-driver %O %A %B` and `designos diff <fileA> <fileB>`, allowing git repositories to automatically resolve or flag design file merge conflicts cleanly in CI or terminal workflows.
 

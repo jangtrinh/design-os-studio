@@ -1,7 +1,7 @@
 //! Slots in `.fig`: the `isSlot` / `isSlotContent` flags, the SLOT component property with its
 //! `SlotPropConfig` and preferred values, the `SLOT_CONTENT_ID` binding, and the instance
 //! `slot-content-id`. Fixtures are hand-written and content-free; the last tests scan the owner's
-//! private `VSF - PCP.fig` (never committed, skipped when absent) and assert only counts.
+//! private `enterprise-client.fig` (never committed, skipped when absent) and assert only counts.
 
 use designos_doc::*;
 use designos_fig::{export_fig, import_fig, import_fig_node_changes, import_rest_json};
@@ -1217,39 +1217,39 @@ fn slot_scan_counts_only_the_exact_key() {
     assert_eq!(count_carried_slot_content_ids(&root), 1);
 }
 
-/// Where the owner's private `VSF - PCP.fig` lives: `DESIGNOS_VSF_PCP`, else `$HOME/Downloads`.
-fn vsf_pcp_path() -> Option<std::path::PathBuf> {
-    if let Some(p) = std::env::var_os("DESIGNOS_VSF_PCP") {
+/// Where the owner's private `enterprise-client.fig` lives: `DESIGNOS_CLIENT_FIG`, else `$HOME/Downloads`.
+fn client_fig_path() -> Option<std::path::PathBuf> {
+    if let Some(p) = std::env::var_os("DESIGNOS_CLIENT_FIG") {
         let p = std::path::PathBuf::from(p);
-        assert!(p.is_file(), "DESIGNOS_VSF_PCP is set but {} is not a file", p.display());
+        assert!(p.is_file(), "DESIGNOS_CLIENT_FIG is set but {} is not a file", p.display());
         return Some(p);
     }
-    let p = std::path::PathBuf::from(std::env::var_os("HOME")?).join("Downloads").join("VSF - PCP.fig");
+    let p = std::path::PathBuf::from(std::env::var_os("HOME")?).join("Downloads").join("enterprise-client.fig");
     p.is_file().then_some(p)
 }
 
-/// #160 AC1/AC2 on the owner's `VSF - PCP.fig` (209 MB export of 2026-10-14; the 124 MB
-/// `VSF - PCP (1).fig` measures the same slot counts). Measured: no slot record of any kind in
+/// #160 AC1/AC2 on the owner's `enterprise-client.fig` (209 MB export of 2026-10-14; the 124 MB
+/// `enterprise-client (1).fig` measures the same slot counts). Measured: no slot record of any kind in
 /// 155,297 node changes, although the file carries 4,481 other component property definitions.
 /// Zero is the AC2 outcome: the file is not a slot reference and no fixture is derived from it
 /// (the hand-written slot fixtures above stay the only slot data). If a newer export of the file
 /// carries slots this fails, which is the cue to derive a content-free fixture of that shape.
 /// Skipped when the file is absent (CI). Only counts are asserted; nothing from the file is committed.
 #[test]
-fn vsf_pcp_fig_slot_counts_are_the_measured_ones() {
-    let Some(path) = vsf_pcp_path() else {
-        eprintln!("SKIPPED: VSF - PCP.fig not found (set DESIGNOS_VSF_PCP or place it in ~/Downloads)");
+fn large_client_fig_slot_counts_are_the_measured_ones() {
+    let Some(path) = client_fig_path() else {
+        eprintln!("SKIPPED: enterprise-client.fig not found (set DESIGNOS_CLIENT_FIG or place it in ~/Downloads)");
         return;
     };
-    let bytes = std::fs::read(&path).expect("read VSF - PCP.fig");
+    let bytes = std::fs::read(&path).expect("read enterprise-client.fig");
     let (schema, msg) = decode_fig_for_scan(&bytes);
     assert_eq!(schema_tag(&schema, "NodeChange", "isSlot"), Some(463));
     assert_eq!(schema_tag(&schema, "NodeChange", "isSlotContent"), Some(495));
     assert_eq!(schema_tag(&schema, "ComponentPropType", "SLOT"), Some(7));
     let counts = scan_slots(&msg);
-    eprintln!("VSF - PCP.fig slot counts: {counts:?}");
+    eprintln!("enterprise-client.fig slot counts: {counts:?}");
     let measured = SlotCounts { node_changes: 155_297, prop_defs: 4_481, ..Default::default() };
-    assert_eq!(counts, measured, "VSF - PCP.fig changed; re-measure and apply #160 AC2/AC3");
+    assert_eq!(counts, measured, "enterprise-client.fig changed; re-measure and apply #160 AC2/AC3");
 }
 
 #[test]

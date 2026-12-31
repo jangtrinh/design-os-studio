@@ -18,6 +18,7 @@ import text_styles_plan  # noqa: E402
 import variables_plan as plan_mod  # noqa: E402
 from components.env import Env  # noqa: E402
 from rest_ir import pads, walk  # noqa: E402
+from private_ban_tokens import banned_words  # noqa: E402
 
 PLAN = plan_mod.build_plan(str(REPO))
 ENV = Env(str(REPO), PLAN, icon_lib.IconLib(str(REPO)))
@@ -101,7 +102,7 @@ class VariablesWindowTest(unittest.TestCase):
                 self.assertIn(k["style"], STYLES)
                 self.assertIn(k["color"], names)
                 texts.append(k["text"])
-        self.assertTrue(all(w not in t.lower() for t in texts for w in ("untitled", "vsf", "pcp", "olivia")))
+        self.assertTrue(all(w not in t.lower() for t in texts for w in banned_words("untitled", "olivia")))
 
 
 if __name__ == "__main__":

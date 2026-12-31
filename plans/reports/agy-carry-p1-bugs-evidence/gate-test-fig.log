@@ -629,7 +629,7 @@ test preferred_components_without_a_slot_config_survive_a_fig_round_trip ... ok
 test a_key_carried_only_by_the_symbol_key_field_round_trips_through_fig_export ... ok
 test fig_instance_slot_with_instance_child_and_cleared_slot_survive_main_edit ... ok
 test the_slot_scan_finds_every_slot_record_a_fig_export_writes ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test slot_flags_config_and_instance_content_survive_a_fig_round_trip ... ok
 test two_slot_props_on_one_node_round_trip_separate_slot_content_ids_through_fig ... ok
 test only_the_slot_fields_the_file_wrote_come_back ... ok

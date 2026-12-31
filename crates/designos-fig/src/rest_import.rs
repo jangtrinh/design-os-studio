@@ -817,7 +817,7 @@ fn auto_resize(s: &str) -> TextAutoResize {
 
 /// Document-wide cap on cloned nodes created while expanding component instances during a single import.
 ///
-/// Kept well above any real design kit (`Simple Design System`, `Polaris`, `Material 3`, `iOS 26`, and `VSF - PCP.fig`
+/// Kept well above any real design kit (`Simple Design System`, `Polaris`, `Material 3`, `iOS 26`, and `enterprise-client.fig`
 /// stay under 450,000 cloned nodes) while bounding a 5,000-link chain to a deterministic ceiling.
 pub const MAX_IMPORT_CLONES: usize = 8_000_000;
 

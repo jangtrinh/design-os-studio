@@ -37,7 +37,7 @@ Decided (technical):
 - R4 Prototype links. Remap `dest` through `map`; a reaction whose `dest` is outside the payload is dropped and counted. Flows (starting points) of the payload are added only when their `start` frame is pasted.
 - R5 Library refs. Instance whose main is in an enabled library of this file (same key): link to that library component (`library_ops::link_remote_component`, `designos-doc/src/library_ops.rs:1300`) instead of dropping. Otherwise unchanged (dropped + counted).
 - R6 One undo step: `SetStyles`, `SetVariables`, `SetFlows`, `SetImages`, `Insert` in one `Tx` (the existing `tx` in `place_figma`).
-- R7 Report: the existing toast lists counts only when something was not kept: "Pasted from Figma (3 styles not linked, 1 link dropped)". Copy follows the PCP ux-writing rule (≤ ~8 words of microcopy).
+- R7 Report: the existing toast lists counts only when something was not kept: "Pasted from Figma (3 styles not linked, 1 link dropped)". Copy follows the ux-writing rule (≤ ~8 words of microcopy).
 
 Needs owner (Q-289): a **name collision** — the payload has local style "Brand/Primary" (no key match) and the file already has a different "Brand/Primary".
 

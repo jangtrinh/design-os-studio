@@ -1187,7 +1187,7 @@ test comments::model::tests::reply_edit_resolve_delete ... ok
 test comments::model::tests::rotated_parents_are_handled ... ok
 test cli_resolve::tests::no_source_file_sets_or_removes_agent_cli_dir_env ... ok
 test agent_turn_ledger::tests::user_drag_of_auto_layout_frame_between_two_agent_writes_survives_revert ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::scale::no_layer_cut_off_on_large_page ... ok
 test comments::settings::tests::os_user_is_never_empty ... ok
 test comments::settings::tests::a_v060_settings_file_still_loads_after_the_dock_was_removed ... ok

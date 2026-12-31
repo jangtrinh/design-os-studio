@@ -1161,7 +1161,7 @@ test canvas::textsession::tests::enter_continues_lists_and_toggles_work ... ok
 test canvas::textsession::tests::size_shortcuts_change_by_one ... ok
 test canvas::textsession::tests::typing_in_a_face_the_text_already_uses_requests_nothing ... ok
 test canvas::textsession::tests::edit_menu_bold_requests_the_bold_face_in_a_session_and_on_a_selected_layer ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test canvas::textsession::tests::the_inspector_weight_moves_the_wght_axis_in_a_session ... ok
 test canvas::textsession::tests::typing_right_to_left_text_keeps_the_caret_after_the_new_letters ... ok
 test canvas::textsession::tests::the_inspector_weight_moves_the_wght_axis_on_a_selected_layer ... ok

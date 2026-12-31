@@ -169,7 +169,7 @@ Concerns/Blockers: The gap check was a keyword grep, not a full read. Questions 
 
 ### Round 2 (2026-10-17)
 5. D-E2-1. New frames use **auto layout version 1 (CSS-aligned)**. Imported frames keep their own version.
-6. D-E3-1. The owner supplied the real file `/Users/jang/Downloads/VSF - PCP.fig` (124 MB) as the reference for slots.
+6. D-E3-1. The owner supplied the real file `/Users/jang/Downloads/enterprise-client.fig` (124 MB) as the reference for slots.
    - **Verify first that it contains slot data** (`isSlot=463` / `isSlotContent=495` / SLOT props).
    - If it has none, report back to the owner.
    - Do not commit this file to the repo; it is the owner's private file.

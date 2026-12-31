@@ -951,7 +951,7 @@ test check_designs::tests::instances::measure_mirror_and_large_page_audit_perf .
 test check_designs::tests::grey_on_gradient_fails_where_old_check_passed ... ok
 test check_designs::tests::instances::overridden_instance_child_text_or_fill_is_reported_on_the_instance_child ... ok
 test check_designs::tests::instances::overridden_sibling_behind_label_in_opaque_instance_reports_contrast_on_instance_text ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test check_designs::tests::instances::raw_value_matching_no_variable_is_not_listed ... ok
 test check_designs::tests::instances::same_opacity_on_the_main_is_reported_once_on_the_main ... ok
 test check_designs::tests::instances::transparent_instance_over_a_different_backdrop_reports_contrast_failure_on_instance_child ... ok

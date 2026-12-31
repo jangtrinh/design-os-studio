@@ -1,8 +1,8 @@
 {
   "harvested": {
-    "plans/reports/audit-261016-vsf-pcp-ui-craft.md": {
+    "plans/reports/audit-261016-enterprise-client-ui-craft.md": {
       "recorded": 0,
-      "sha256": "233a0a738b3bc1dfccce13e86b27adaa339e5486263f762cd94897b979e0970b"
+      "sha256": "9abc920d7108c3e146802ee21f01bc73ab1634e48b07d12c7ccc1ae8012ea9d6"
     },
     "plans/reports/perf-261016-figma-wasm-re.md": {
       "recorded": 3,

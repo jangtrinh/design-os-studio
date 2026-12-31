@@ -472,7 +472,7 @@ test preferred_key_resolves_to_the_component_even_when_an_instance_of_it_comes_l
 test raw_numeric_slot_entries_are_rejected_and_do_not_bind_unrelated_nodes ... ok
 test per_property_slot_assignments_and_the_node_field_stay_separate_through_fig ... ok
 test unknown_slot_prop_config_keys_are_preserved_in_native_format ... ok
-test vsf_pcp_fig_slot_counts_are_the_measured_ones ... ok
+test large_client_fig_slot_counts_are_the_measured_ones ... ok
 test a_legacy_native_file_keeps_its_node_slot_content_id_and_gains_no_property_assignment ... ok
 test slot_flags_config_and_instance_content_survive_a_fig_round_trip ... ok
 test preferred_components_without_a_slot_config_survive_a_fig_round_trip ... ok

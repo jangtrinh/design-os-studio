@@ -1101,7 +1101,7 @@ test edit::tests::retain_changed_ignores_a_change_of_place_in_the_tree ... ok
 test edit::tests::tx_cancel_restores ... ok
 test edit::tests::retain_changed_keeps_only_what_changed_and_commits_the_same_step ... ok
 test edit::tests::tx_structural_plus_props_undo_together ... ok
-test canvas::draw::tests::vsf_pcp_single_container_instance_and_multi_selection_under_2ms ... ok
+test canvas::draw::tests::large_client_single_container_instance_and_multi_selection_under_2ms ... ok
 test demo::tests::demo_has_pages_and_laid_out_card ... ok
 test demo::tests::demo_has_a_two_screen_prototype ... ok
 test clipboard::tests::a_figma_payload_over_the_clipboard_budget_toasts_instead_of_aborting ... ok
