@@ -1,5 +1,7 @@
 # DESIGN:OS Studio (`design-os-studio`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jangtrinh-design-os-studio-9b316f1b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jangtrinh-design-os-studio-9b316f1b)
+
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/cover-dark.png">
